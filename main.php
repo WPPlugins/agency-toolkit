@@ -2,7 +2,7 @@
 /*
 Plugin Name: Agency Toolkit
 Description: Lightweight and modular client site tools to empower your agency.
-Version: 1.0.1
+Version: 1.0.2
 Author: Inspry
 Author URI: https://www.inspry.com/
 License: GPL v2 or later
@@ -46,8 +46,11 @@ include( plugin_dir_path( __FILE__ ) . 'options.php' );
 foreach ( $toolkit_options as $option ) {
     // Check if the option is enabled
     if ( get_option( 'inspry_toolkit_' . $option[ "name" ] ) == 1 ) {
-        // Include the file that option is located in
-        include( plugin_dir_path( __FILE__ ) . 'functions/' . $option[ "name" ] . '.php' );
+        // Exclude limit admins file since there is none
+        if ( $option[ "name" ] != 'limit_admins' ) {
+            // Include the file that option is located in
+            include( plugin_dir_path( __FILE__ ) . 'functions/' . $option[ "name" ] . '.php' );
+        }
     }
     else {
         // Check for hard-coded options that we need to disable
