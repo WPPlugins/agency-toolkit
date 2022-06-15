@@ -31,6 +31,10 @@ $toolkit_options = array(
         'description' => 'Enable a custom agency logo on the WordPress login screen',
     ),
     array(
+        'name' => 'remove_site_health',
+        'description' => 'Hide Site Health from the WordPress backend',
+    ),
+    array(
         'name' => 'disable_editors',
         'description' => 'Disable theme and plugin editors',
     ),

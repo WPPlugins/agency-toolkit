@@ -4,7 +4,7 @@ Tags: debug, maintenance, disable, email, notification, automatic, revisions, xm
 Tested up to: 6.0
 Requires at least: 5.5
 Requires PHP: 7.2
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,6 +19,7 @@ Each option can be enabled or disabled as needed to keep things light and custom
 * Limit or disable post revisions
 * Enable a custom agency footer with a name, URL and email in the WordPress Dashboard
 * Enable a custom agency logo on the WordPress login screen
+* Hide Site Health from the WordPress backend
 * Disable theme and plugin editors
 * Disable plugin and theme installs and updates
 * Disable automatic update notification emails
@@ -40,6 +41,9 @@ See an option or tweak that you would find useful? Just email us and let us know
 3. Customize to your needs in your WordPress Dashboard's left sidebar under 'Agency Toolkit'.
 
 == Changelog ==
+
+= 1.0.3 =
+* New Feature: Hide Site Health from the WordPress backend
 
 = 1.0.2 =
 * Bug Fix: Limit Admins PHP warning if admins are selected in the options
