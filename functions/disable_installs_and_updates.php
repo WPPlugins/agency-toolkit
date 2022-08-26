@@ -39,6 +39,8 @@ if ( function_exists( 'is_wpe' ) ) {
     }
 }
 
-// Disable any file modifications; installs and updates for plugins/themes
-define( 'DISALLOW_FILE_MODS', true );
+// Disable any file modifications; installs and updates for plugins/themes, check if defined already
+if ( ! defined( 'DISALLOW_FILE_MODS' ) ) {
+    define( 'DISALLOW_FILE_MODS', true );
+}
 ?>

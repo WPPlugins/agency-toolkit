@@ -4,7 +4,7 @@ Tags: debug, maintenance, disable, email, notification, automatic, revisions, xm
 Tested up to: 6.0
 Requires at least: 5.5
 Requires PHP: 7.2
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,6 +41,9 @@ See an option or tweak that you would find useful? Just email us and let us know
 3. Customize to your needs in your WordPress Dashboard's left sidebar under 'Agency Toolkit'.
 
 == Changelog ==
+
+= 1.0.6 =
+* Bug Fix: Removed PHP warnings
 
 = 1.0.5 =
 * Bug Fix: Disable emoticons option no longer removes classic editor features

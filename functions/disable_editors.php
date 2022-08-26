@@ -39,6 +39,8 @@ if ( function_exists( 'is_wpe' ) ) {
     }
 }
 
-// Disable theme and plugin editors
-define( 'DISALLOW_FILE_EDIT', true );
+// Disable theme and plugin editors if not already defined
+if ( ! defined( 'DISALLOW_FILE_EDIT' ) ) {
+    define( 'DISALLOW_FILE_EDIT', true );
+}
 ?>
