@@ -145,7 +145,7 @@ function inspry_toolkit_match_checksums( $checksums ) {
 // Admin notification mail.
 function inspry_toolkit_notify_admin( $matches ) {
 	// Get recipient email address.
-	$to = get_option( 'inspry_toolkit_checksum_verification_for_wordpress_core_files' ) ;
+	$to = get_option( 'inspry_toolkit_checksum_verification_for_wordpress_core_files_email_send' ) ;
 
 	// Get admin email address if nothing is stored.
 	if ( ! is_email( $to ) ) {

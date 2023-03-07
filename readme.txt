@@ -4,7 +4,7 @@ Tags: health, maintenance, disable, email, notification, automatic, revisions, x
 Tested up to: 6.1
 Requires at least: 5.5
 Requires PHP: 7.2
-Stable tag: 1.0.7
+Stable tag: 1.0.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,9 @@ See an option or tweak that you would find useful? Just email us and let us know
 3. Customize to your needs in your WordPress Dashboard's left sidebar under 'Agency Toolkit'.
 
 == Changelog ==
+
+= 1.0.8 =
+* Bug Fix: Wrong option called on admin notify function, corrected to use proper option
 
 = 1.0.7 =
 * New Feature: Limit the users who can install and update plugins and themes (rather than being disabled for all users as a previous feature)
