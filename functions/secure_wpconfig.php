@@ -9,7 +9,7 @@ function inspry_toolkit_show_file_error() {
     ?>
     <div class="notice notice-error">
         <p style="font-weight: bold;">ERROR: Agency Toolkit</p>
-        <p>Unable to secure the wp-config.php file due to .htaccess file permissions. Please change your file permissions and try again. This notice will disappear on refresh if successful.</p>
+        <p>Unable to stop user enumeration due to .htaccess file permissions. Please change your file permissions and try again. This notice will disappear on refresh if successful.</p>
     </div>
     <?php
 }

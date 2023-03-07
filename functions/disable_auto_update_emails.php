@@ -18,4 +18,18 @@ function inspry_toolkit_stop_update_emails( $send, $type, $core_update, $result 
     }
     return true;
 }
+
+//Disable Admin Notification of User Password Change
+if ( ! function_exists( 'wp_password_change_notification' ) ){
+    function wp_password_change_notification( $user ){
+        return;
+    }
+}
+
+// Disable Admin Notification of User User notification
+if ( !function_exists('wp_new_user_notification' ) ) :
+    function wp_new_user_notification( $user_id, $deprecated = null, $notify = '' ){
+        return;
+    }
+endif;
 ?>

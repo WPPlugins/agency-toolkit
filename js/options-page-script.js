@@ -46,8 +46,15 @@ jQuery( document ).ready( function( $ ) {
         'limit_post_revisions',
         'enable_wp_debugger',
         'limit_admins',
+        'disable_installs_and_updates',
         'maintenance_mode',
         'change_email_sender',
+        'enable_plugin_update_admin_notifications',
+        'change_user_notifications_email',
+        'remove_site_health',
+        'checksum_verification_for_wordpress_core_files',
+        'limit_users_modify_admin_email',
+        'disable_admin_notice',
     ];
 
     // Run function on form change

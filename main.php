@@ -2,7 +2,7 @@
 /*
 Plugin Name: Agency Toolkit
 Description: Lightweight and modular client site tools to empower your agency.
-Version: 1.0.6
+Version: 1.0.7
 Author: Inspry
 Author URI: https://www.inspry.com/
 License: GPL v2 or later
@@ -41,6 +41,8 @@ function inspry_toolkit_activation_notification_notice() {
 
 // Include the options page file
 include( plugin_dir_path( __FILE__ ) . 'options.php' );
+include( plugin_dir_path( __FILE__ ) . 'tools.php' );
+
 
 // Loop through options and enable what is enabled
 foreach ( $toolkit_options as $option ) {
@@ -57,6 +59,15 @@ foreach ( $toolkit_options as $option ) {
         if ( $option[ "name" ] == 'secure_wpconfig' ) {
             // Include the disable function file
             include( plugin_dir_path( __FILE__ ) . 'functions/disable_secure_wpconfig.php' );
+        }
+
+        if ( $option[ "name" ] == 'stop_user_enumeration' ) {
+            // Include the disable function file
+            include( plugin_dir_path( __FILE__ ) . 'functions/disable_stop_user_enumeration.php' );
+        }
+        if ( $option[ "name" ] == 'disable_admin_notice' ) {
+            // Include the disable function file
+            include( plugin_dir_path( __FILE__ ) . 'functions/disable_override_admin_notices.php' );
         }
     }
 }
