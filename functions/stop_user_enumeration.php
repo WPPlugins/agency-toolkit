@@ -10,7 +10,8 @@ function inspry_toolkit_show_error() {
     ?>
     <div class="notice notice-error">
         <p style="font-weight: bold;">ERROR: Agency Toolkit</p>
-        <p>Unable to stop user enumeration due to .htaccess file permissions. Please change your file permissions and try again. This notice will disappear on refresh if successful.</p>
+        <!-- <p>Unable to stop user enumeration due to .htaccess file permissions. Please change your file permissions and try again. This notice will disappear on refresh if successful.</p> -->
+        <p>Failed to save settings for <b>Stop User Enumeration</b>.  Please check the wp-config.php and .htaccess permissions on your web server'.</p>
     </div>
     <?php
 }
@@ -21,7 +22,7 @@ function inspry_toolkit_stop_user_enumeration_rule() {
     $htaccess_file = fopen( $htaccess_file_path, 'a' );
     $site_url = site_url();
     // Make sure we can write to file
-    if ( $htaccess_file ) {
+    if ( $htaccess_file && is_writable($htaccess_file_path)  ) {
         fwrite( $htaccess_file, "\n\n" . '# AGENCY TOOLKIT - STOP USER ENUM' . "\n" . '<IfModule mod_rewrite.c>' . "\n" . 'RewriteCond %{REQUEST_URI}  ^/$' . "\n" . 'RewriteCond %{QUERY_STRING} ^/?author=([0-9]*)' . "\n" . 'RewriteRule ^(.*)$ ' . $site_url . '? [L,R=301]' . "\n" . '</IfModule>' );
         fclose( $htaccess_file );
     } else {

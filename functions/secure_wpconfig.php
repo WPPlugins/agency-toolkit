@@ -9,7 +9,8 @@ function inspry_toolkit_show_file_error() {
     ?>
     <div class="notice notice-error">
         <p style="font-weight: bold;">ERROR: Agency Toolkit</p>
-        <p>Unable to stop user enumeration due to .htaccess file permissions. Please change your file permissions and try again. This notice will disappear on refresh if successful.</p>
+        <!-- <p>Unable to stop user enumeration due to .htaccess file permissions. Please change your file permissions and try again. This notice will disappear on refresh if successful.</p> -->
+        <p>Failed to save settings for <b>Secure the wp-config.php file using .htaccess</b>.  Please check the wp-config.php and .htaccess permissions on your web server'.</p>
     </div>
     <?php
 }
@@ -20,7 +21,7 @@ function inspry_toolkit_write_config_rule() {
     $htaccess_file = fopen( $htaccess_file_path, 'a' );
 
     // Make sure we can write to file
-    if ( $htaccess_file ) {
+    if ( $htaccess_file && is_writable($htaccess_file_path) ) {
         fwrite( $htaccess_file, PHP_EOL . '# AGENCY TOOLKIT - SECURE WP CONFIG' . "\n" . '<files wp-config.php>' . "\n" . 'order allow,deny' . "\n" . 'deny from all' . "\n" . '</files>' );
         fclose( $htaccess_file );
     } else {
