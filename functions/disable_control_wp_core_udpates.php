@@ -29,9 +29,8 @@ add_action( 'admin_init', 'inspry_toolkit_disable_control_wp_core_updates' );
 function inspry_toolkit_show_wp_config_write_error_disabling_core_updates() {
     ?>
     <div class="notice notice-error">
-        <p style="font-weight: bold;">ERROR: Agency Toolkit</p>
-        <p>Please check the wp-config.php permissions on your web server.</p>
+        <p style="font-weight: bold;"><?php esc_html_e('ERROR: Agency Toolkit', 'inspry-toolkit'); ?></p>
+        <p><?php esc_html_e('Please check the wp-config.php permissions on your web server.', 'inspry-toolkit'); ?></p>
     </div>
     <?php
 }
-?>

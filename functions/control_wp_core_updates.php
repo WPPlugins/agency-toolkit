@@ -1,5 +1,4 @@
 <?php
-
 // Standard WP check if direct
 if (!function_exists('add_action')) {
     exit();
@@ -70,11 +69,16 @@ function inspry_toolkit_config_wp_core_updates() {
 }
 
 // Display error if we can't write to file
-function inspry_toolkit_show_wp_config_write_error() {
-    ?>
+function inspry_toolkit_show_wp_config_write_error() {  ?>
+
     <div class="notice notice-error">
-        <p style="font-weight: bold;">ERROR: Agency Toolkit</p>
-        <p>Failed to save settings for <b>WordPress Core Updates</b>. Please check the wp-config.php permissions on your web server.</p>
+
+        <p style="font-weight: bold;"><?php esc_html_e('ERROR: Agency Toolkit', 'inspry-toolkit'); ?></p>
+
+        <p><?php esc_html_e('Failed to save settings for', 'inspry-toolkit'); ?> <b><?php esc_html_e('WordPress Core Updates', 'inspry-toolkit'); ?></b>. 
+
+        <?php esc_html_e('Please check the wp-config.php permissions on your web server.', 'inspry-toolkit'); ?></p>
+        
     </div>
     <?php
 }

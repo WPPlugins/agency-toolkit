@@ -1,5 +1,4 @@
 <?php
-
 // Standard WP check if direct
 if (!function_exists('add_action')) {
     exit();

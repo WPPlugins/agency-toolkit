@@ -17,4 +17,3 @@ function inspry_toolkit_disable_override_disable_admin_notice() {
     }
 }
 add_action( 'admin_init', 'inspry_toolkit_disable_override_disable_admin_notice' );
-?>

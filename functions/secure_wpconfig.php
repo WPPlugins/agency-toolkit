@@ -8,16 +8,18 @@ if ( ! function_exists( 'add_action' ) ) {
 function inspry_toolkit_show_file_error() {
     ?>
     <div class="notice notice-error">
-        <p style="font-weight: bold;">ERROR: Agency Toolkit</p>
-        <!-- <p>Unable to stop user enumeration due to .htaccess file permissions. Please change your file permissions and try again. This notice will disappear on refresh if successful.</p> -->
-        <p>Failed to save settings for <b>Secure the wp-config.php file using .htaccess</b>.  Please check the wp-config.php and .htaccess permissions on your web server'.</p>
+        <p style="font-weight: bold;"><?php esc_html_e('ERROR: Agency Toolkit', 'inspry-toolkit'); ?></p>
+        <p><?php esc_html_e('Failed to save settings for', 'inspry-toolkit'); ?> <b><?php esc_html_e('Secure the wp-config.php file using .htaccess', 'inspry-toolkit'); ?></b>. <?php esc_html_e("Please check the wp-config.php and .htaccess permissions on your web server'", 'inspry-toolkit'); ?>.</p>
     </div>
     <?php
 }
 
+
 // Set up write to file rule function
 function inspry_toolkit_write_config_rule() {
+
     $htaccess_file_path = ABSPATH . '.htaccess';
+    
     $htaccess_file = fopen( $htaccess_file_path, 'a' );
 
     // Make sure we can write to file
@@ -50,4 +52,3 @@ function inspry_toolkit_run_custom_config_rule() {
     }
 }
 add_action( 'init', 'inspry_toolkit_run_custom_config_rule' );
-?>

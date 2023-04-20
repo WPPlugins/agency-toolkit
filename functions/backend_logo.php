@@ -20,4 +20,3 @@ function inspry_toolkit_backend_logo() {
     <?php
 }
 add_action( 'login_enqueue_scripts', 'inspry_toolkit_backend_logo' );
-?>

@@ -1,6 +1,6 @@
 <?php
 // Standard WP check if direct
-if (!function_exists('add_action')) {
+if ( !function_exists( 'add_action' ) ) {
     exit();
 }
 
@@ -9,7 +9,7 @@ function inspry_toolkit_process_settings_export()
 {
     global $toolkit_options;
 
-    if (isset($_POST['export'])) {
+    if ( isset( $_POST[ 'export' ] ) ) {
         $export_data = [];
 
         // Option Sub Fields
@@ -54,42 +54,42 @@ function inspry_toolkit_process_settings_export()
         ];
 
         // EXPORT: option value
-        foreach ($toolkit_options as $option) {
+        foreach ( $toolkit_options as $option ) {
             $option_name = 'inspry_toolkit_' . $option["name"];
-            $option_value = get_option($option_name);
+            $option_value = get_option( $option_name );
 
-            if ($option_value) {
+            if ( $option_value ) {
                 $export_data[] = [
                     'option_name' =>  $option_name,
                     'option_value' => $option_value
                 ];
 
                 // Option Have sub field
-                if (array_key_exists($option_name, $sub_option_array)) {
+                if ( array_key_exists( $option_name, $sub_option_array ) ) {
 
                     $option_sub_field_name = $sub_option_array[$option_name];
 
                     $sub_field_value  = array();
-                    foreach ($option_sub_field_name  as $sub_field_name) {
+                    foreach ( $option_sub_field_name  as $sub_field_name ) {
 
 
-                        if ($sub_field_name == 'inspry_toolkit_limit_admins_list' || $sub_field_name == 'inspry_toolkit_remove_site_health_user_list' || $sub_field_name == 'inspry_toolkit_disable_installs_and_updates_list' || $sub_field_name == 'inspry_toolkit_enable_plugin_update_admin_notifications_list' || $sub_field_name == 'inspry_toolkit_limit_users_modify_admin_email_user_list') {
+                        if ( $sub_field_name == 'inspry_toolkit_limit_admins_list' || $sub_field_name == 'inspry_toolkit_remove_site_health_user_list' || $sub_field_name == 'inspry_toolkit_disable_installs_and_updates_list' || $sub_field_name == 'inspry_toolkit_enable_plugin_update_admin_notifications_list' || $sub_field_name == 'inspry_toolkit_limit_users_modify_admin_email_user_list' ) {
 
                             $user_info = array();
 
-                            $user_ids = get_option($sub_field_name);
+                            $user_ids = get_option( $sub_field_name );
 
-                            if (!empty($user_ids)) {
-                                foreach ($user_ids as $user_id) {
-                                    $user_info  = get_userdata($user_id);
+                            if ( !empty( $user_ids ) ) {
+                                foreach ( $user_ids as $user_id ) {
+                                    $user_info  = get_userdata( $user_id );
 
-                                    if ($user_info) {
+                                    if ( $user_info ) {
                                         $sub_field_value[] = $user_info->user_login;
                                     }
                                 }
                             }
                         } else {
-                            $sub_field_value = get_option($sub_field_name);
+                            $sub_field_value = get_option( $sub_field_name );
                         }
 
                         $export_data[] = [
@@ -101,49 +101,49 @@ function inspry_toolkit_process_settings_export()
             }
         }
 
-        $json = json_encode($export_data);
-        header('Content-disposition: attachment; filename=agency-toolkit.json');
-        header('Content-type: application/json');
-        file_put_contents('php://output', $json);
+        $json = json_encode( $export_data );
+        header( 'Content-disposition: attachment; filename=agency-toolkit.json' );
+        header( 'Content-type: application/json' );
+        file_put_contents( 'php://output', $json );
         exit;
     }
 }
-add_action('init', 'inspry_toolkit_process_settings_export');
+add_action( 'init', 'inspry_toolkit_process_settings_export' );
 
 // settings import file
 function inspry_toolkit_import_options_settings()
 {
 
-    if (isset($_POST['import'])) {
+    if ( isset( $_POST['import'] ) ) {
 
-        $filename =  file_get_contents($_FILES['import_file']['tmp_name']);
+        $filename =  file_get_contents( $_FILES['import_file']['tmp_name'] );
 
-        $option_settings = json_decode($filename);
+        $option_settings = json_decode( $filename );
 
-        foreach ($option_settings as $option) {
+        foreach ( $option_settings as $option ) {
 
-            if ($option->option_name == 'inspry_toolkit_limit_admins_list' || $option->option_name == 'inspry_toolkit_remove_site_health_user_list' || $option->option_name == 'inspry_toolkit_disable_installs_and_updates_list' || $option->option_name == 'inspry_toolkit_enable_plugin_update_admin_notifications_list' || $option->option_name == 'inspry_toolkit_limit_users_modify_admin_email_user_list') {
+            if ( $option->option_name == 'inspry_toolkit_limit_admins_list' || $option->option_name == 'inspry_toolkit_remove_site_health_user_list' || $option->option_name == 'inspry_toolkit_disable_installs_and_updates_list' || $option->option_name == 'inspry_toolkit_enable_plugin_update_admin_notifications_list' || $option->option_name == 'inspry_toolkit_limit_users_modify_admin_email_user_list' ) {
 
                 $user_logins  = $option->option_value;
                 
-                foreach ($user_logins as $user_login) {
-                    $user =  get_user_by('login', $user_login);
-                    if (!empty($user)) {
-                        $user_info = get_userdata($user->ID);
-                        if (in_array('administrator', $user_info->roles)) {
+                foreach ( $user_logins as $user_login ) {
+                    $user =  get_user_by( 'login', $user_login );
+                    if ( !empty( $user ) ) {
+                        $user_info = get_userdata( $user->ID );
+                        if ( in_array( 'administrator', $user_info->roles ) ) {
                             $option->option_value[] = $user->ID;
                         }
                     }
                 }
-                if (empty($option->option_value)) {
+                if ( empty( $option->option_value ) ) {
                     continue;
                 }
             }
 
             $option_name = $option->option_name;
 
-            update_option($option_name, $option->option_value);
+            update_option( $option_name, $option->option_value );
         }
     }
 }
-add_action('init', 'inspry_toolkit_import_options_settings');
+add_action( 'init', 'inspry_toolkit_import_options_settings' );

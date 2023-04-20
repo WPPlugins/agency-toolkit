@@ -4,7 +4,7 @@ Tags: health, maintenance, disable, email, notification, automatic, revisions, x
 Tested up to: 6.2
 Requires at least: 5.5
 Requires PHP: 7.2
-Stable tag: 1.0.9
+Stable tag: 1.0.10
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -71,6 +71,12 @@ Enjoy!
 3. Customize to your needs in your WordPress Dashboard's left sidebar under 'Agency Toolkit'.
 
 == Changelog ==
+
+= 1.0.10 =
+* Security Fix: Escaped all PHP strings that are printed out to the page. 
+* Bug Fix: Labels corrected and minor styling changes.
+* Bug Fix: Debug log and display now works on WP Engine hosted websites.
+* Bug Fix: Replaced PHP short tags with normal tags. Servers with short tags disabled can now activate the plugin.
 
 = 1.0.9 =
 * New Feature: Updated plugin logo and user interface with settings now categorized by the type of setting

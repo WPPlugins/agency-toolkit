@@ -5,12 +5,10 @@ if ( ! function_exists( 'add_action' ) ) {
 }
 
 // check if rescue secret link is called
-if ( ( isset( $_GET[ 'page' ] ) && $_GET[ 'page' ] == 'inspry-agency-toolkit' ) 
-    && ( ( isset( $_GET[ 'rescue' ] ) && filter_var( $_GET[ 'rescue' ], FILTER_VALIDATE_EMAIL ) )
-        || ( isset( $_GET ['rescue_verify' ] ) && $_GET[ 'rescue_verify' ] != '' ) ) 
-    ) {
+if ( ( isset( $_GET[ 'page' ] ) && $_GET[ 'page' ] == 'inspry-agency-toolkit' ) && ( ( isset( $_GET[ 'rescue' ] ) && filter_var( $_GET[ 'rescue' ], FILTER_VALIDATE_EMAIL ) ) || ( isset( $_GET ['rescue_verify' ] ) && $_GET[ 'rescue_verify' ] != '' ) ) ) {
 
     if ( empty( get_option( 'inspry_toolkit_limit_admins_list' ) ) ) {
+
         inspry_agency_custom_admin_notice( 'error', 'Agency Toolkit Admin Access already reset.' );
         return;
     }
@@ -20,6 +18,7 @@ if ( ( isset( $_GET[ 'page' ] ) && $_GET[ 'page' ] == 'inspry-agency-toolkit' )
         if ( isset( $_GET[ 'rescue' ] ) && !isset( $_GET[ 'rescue_verify' ] ) ) {  
 
             if ( get_transient( 'iat_access_token' ) !== false ) {
+                
                 inspry_agency_custom_admin_notice( 'success', 'Agency Toolkit Admin Access reset email has been sent. Please check your inbox.' );
                 return;
             }
@@ -46,13 +45,15 @@ if ( ( isset( $_GET[ 'page' ] ) && $_GET[ 'page' ] == 'inspry-agency-toolkit' )
                     $headers = array( 'Content-Type: text/html; charset=UTF-8' );
 
                     if ( wp_mail( $email, $subject, $message, $headers ) ) {
+
                         set_transient('iat_access_token', $access_token, $expiration);
 
                         inspry_agency_custom_admin_notice( 'success', 'Agency Toolkit Admin Access Reset Mail Sent. Please check your inbox.' );
                     }
                 }        
             } else {
-                inspry_agency_custom_admin_notice('error', 'Agency Toolkit Admin Access Reset link has timed out Please try again.');
+
+                inspry_agency_custom_admin_notice( 'error', 'Agency Toolkit Admin Access Reset link has timed out Please try again.' );
             }
         } else if ( isset($_GET['rescue_verify']) && !isset($_GET['rescue']) ) { 
             
@@ -66,13 +67,13 @@ if ( ( isset( $_GET[ 'page' ] ) && $_GET[ 'page' ] == 'inspry-agency-toolkit' )
 
             if ( $access_token === $fetch_access_token ) {
 
-                update_option('inspry_toolkit_limit_admins_list', []);
+                update_option( 'inspry_toolkit_limit_admins_list', [] );
 
-                delete_transient('iat_access_token');
+                delete_transient( 'iat_access_token' );
 
-                inspry_agency_custom_admin_notice('success', 'Agency Toolkit Admin Access Reset Successful.');
+                inspry_agency_custom_admin_notice( 'success', 'Agency Toolkit Admin Access Reset Successful.' );
             } else {
-                inspry_agency_custom_admin_notice('success', 'Agency Toolkit Admin Access Reset link has timed out Please try again.');
+                inspry_agency_custom_admin_notice( 'success', 'Agency Toolkit Admin Access Reset link has timed out Please try again.' );
             }
         }
     }
@@ -80,10 +81,14 @@ if ( ( isset( $_GET[ 'page' ] ) && $_GET[ 'page' ] == 'inspry-agency-toolkit' )
 }
 
 function inspry_agency_custom_admin_notice( $class, $message ) {
+
     add_action( 'admin_notices', function() use ( $class, $message ) {
+
         global $pagenow;
+
         if ( $pagenow == 'admin.php' ) {
-            echo "<div class='notice notice-$class is-dismissible'><p>$message</p></div>";
+
+            echo "<div class='notice notice-" . esc_attr( $class ) . " is-dismissible'><p>" . esc_html( $message ) . "</p></div>";
         }
     });
 }

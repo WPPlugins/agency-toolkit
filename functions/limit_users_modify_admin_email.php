@@ -26,4 +26,5 @@ function inspry_toolkit_limit_users_modify_admin_email(){
         }
     }
 }
+
 add_action( 'admin_footer' , 'inspry_toolkit_limit_users_modify_admin_email' );
