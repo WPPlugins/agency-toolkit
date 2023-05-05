@@ -4,7 +4,7 @@ Tags: health, maintenance, disable, email, notification, automatic, revisions, x
 Tested up to: 6.2
 Requires at least: 5.5
 Requires PHP: 7.2
-Stable tag: 1.0.10
+Stable tag: 1.0.11
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -71,6 +71,16 @@ Enjoy!
 3. Customize to your needs in your WordPress Dashboard's left sidebar under 'Agency Toolkit'.
 
 == Changelog ==
+
+= 1.0.11 =
+* Bug Fix: Error no longer shown when changing the Limit Amount for Post Revisions.
+* Bug Fix: Custom agency logo on login page dimensions are now proportional.
+* Bug Fix: Enabling the WP Debugger option on some sites and servers no longer produce an error.
+* Bug Fix: Enabling the WP Debugger option on some sites and servers will actually enable the debug log correctly now.
+* Bug Fix: Adding a custom agency footer no longer produces an error.
+* Tweak: When saving changes, the most recent active tab is shown instead of redirecting back to the General tab.
+* Tweak: When enabling the Control WordPress Core auto-updates option, a choice is now required.
+* Tweak: Changed various option labels to be more clear.
 
 = 1.0.10 =
 * Security Fix: Escaped all PHP strings that are printed out to the page. 

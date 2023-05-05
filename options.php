@@ -84,7 +84,7 @@ $toolkit_security_options = array(
     array( 
 
         'name' => 'stop_user_enumeration',
-        'description' => 'Stop User Enumeration',
+        'description' => 'Stop User Enumeration using .htaccess',
         'details' => 'Prevent user enumeration to protect your login names at the basic level.'
         
     ),
@@ -326,6 +326,7 @@ function inspry_toolkit_options_page(){
 
 // Options page HTML and JS
 function inspry_toolkit_options_page_html(){
+
 ?>
 
     <div class="atp-option">
@@ -368,6 +369,7 @@ function inspry_toolkit_options_page_html(){
 						</div>
 
 						<div class="atp-panels">
+
                             <form  method="post" action="options.php" id="inspry_toolkit_options_form">
 
                                 <?php settings_fields( 'inspry_toolkit_options_group' ); ?>

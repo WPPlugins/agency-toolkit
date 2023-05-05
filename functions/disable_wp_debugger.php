@@ -7,22 +7,22 @@ if ( !function_exists( "add_action" ) ) {
 add_action( 'init','inspry_toolkit_disable_wp_debugger' );
 
 function inspry_toolkit_disable_wp_debugger(){
-
+   
     // Disable log if set
-    if ( get_option( "inspry_toolkit_enable_wp_debugger_log" ) == 0 ) {
-
+    if ( get_option( "inspry_toolkit_enable_wp_debugger_log" ) == false ) {
+        
         inspry_toolkit_remove_wp_debug_constant( "WP_DEBUG_LOG", 'false' );
     }
     
     // Disable display if set
-    if ( get_option( "inspry_toolkit_enable_wp_debugger_display" ) == 0 ) {
+    if ( get_option( "inspry_toolkit_enable_wp_debugger_display" ) == false ) {
         
         inspry_toolkit_remove_wp_debug_constant( "WP_DEBUG_DISPLAY", 'false' );
     }
     
     // Disable debugger
-    if ( get_option( "inspry_toolkit_enable_wp_debugger" ) == 0 ) {
-    
+    if ( get_option( "inspry_toolkit_enable_wp_debugger" ) == false ) {
+         
         inspry_toolkit_remove_wp_debug_constant( "WP_DEBUG_LOG", 'false' );
         inspry_toolkit_remove_wp_debug_constant( "WP_DEBUG_DISPLAY", 'false' );
         inspry_toolkit_remove_wp_debug_constant( "WP_DEBUG", 'false' );
@@ -31,50 +31,32 @@ function inspry_toolkit_disable_wp_debugger(){
 
 function inspry_toolkit_remove_wp_debug_constant( $constant_name, $value ) {
 
-    // Check if this site is on WPEngine
-    if ( function_exists( 'is_wpe' ) ) {
+    $wp_config_file = ABSPATH . 'wp-config.php';
+    
+    if ( strtolower( $value ) === 'true' ) {
+        $constant_value = 'true';
+    } elseif ( strtolower( $value ) === 'false' ) {
+        $constant_value = 'false';
+    } else {
+        return;
+    }
 
-        if ( is_wpe() ) {
+    $constant_definition = "define('$constant_name', $constant_value);";
 
-            $wp_config_file = ABSPATH . 'wp-config.php';
+    $wp_config_content = file_get_contents( $wp_config_file );
 
-            if ( ! is_writable( $wp_config_file ) ) {
-                add_action( 'admin_notices', 'inspry_toolkit_show_wp_config_debug_write_disable_error' );
-                return;
-            }
-        
-            if ( strtolower( $value ) === 'true' ) {
-                $constant_value = 'true';
-            } elseif ( strtolower( $value ) === 'false' ) {
-                $constant_value = 'false';
-            } else {
-                return;
-            }
-        
-            $constant_definition = "define('$constant_name', $constant_value);";
-        
-            $wp_config_content = file_get_contents( $wp_config_file );
-        
-            $pattern = "/define\s*\(\s*['\"]{$constant_name}['\"]\s*,\s*(true|false)\s*\)\s*;/";
-        
-            $replace = $constant_definition;
-        
-            if ( preg_match( $pattern, $wp_config_content ) ) {
-                $wp_config_content = preg_replace( $pattern, $replace, $wp_config_content );
-            } else {
-                $wp_config_content .= "\n$constant_definition\n";
-            }
-        
-            if ( ! file_put_contents( $wp_config_file, $wp_config_content ) ) {
-                add_action( 'admin_notices', 'inspry_toolkit_show_wp_config_debug_write_disable_error' );
-            }
-        }
-    } else{
-        
-        if ( ! defined( $constant_name ) ) {
+    $pattern = "/define\s*\(\s*'{$constant_name}',\s*(true|false)\s*\)\s*;/";
 
-            define( $constant_name, $value );
-        }
+    $replace = $constant_definition;
+
+    if ( preg_match( $pattern, $wp_config_content ) ) {
+        $wp_config_content = preg_replace( $pattern, $replace, $wp_config_content );
+    } else {
+        $wp_config_content .= "\n$constant_definition\n";
+    }
+
+    if ( ! file_put_contents( $wp_config_file, $wp_config_content ) ) {
+        add_action( 'admin_notices', 'inspry_toolkit_show_wp_config_debug_write_disable_error' );
     }
     
 }

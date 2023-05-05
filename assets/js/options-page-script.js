@@ -121,3 +121,55 @@ jQuery(document).ready(function($) {
 	});
 });
 
+jQuery(document).ready(function ($){
+
+    var optionValue = localStorage.getItem('atp_tab_option');
+    if (optionValue !== null) {
+        switch (optionValue) {
+            case 'general':
+                $('#first-tab').click();
+                break;
+            case 'security':
+                $('#second-tab').click();
+                break;
+            case 'perf':
+                $('#third-tab').click();
+                break;
+            case 'email_noti':
+                $('#fourth-tab').click();
+                break;
+            case 'tools':
+                $('#fifth-tab').click();
+                break;
+        }
+    }
+
+    $('#first-tab').on('click', function() {
+         localStorage.setItem('atp_tab_option', 'general');
+    });
+    $('#second-tab').on('click', function() {
+         localStorage.setItem('atp_tab_option', 'security');
+    });
+    $('#third-tab').on('click', function() {
+         localStorage.setItem('atp_tab_option', 'perf');
+    });
+    $('#fourth-tab').on('click', function() {
+         localStorage.setItem('atp_tab_option', 'email_noti');
+    });
+    $('#fifth-tab').on('click', function() {
+         localStorage.setItem('atp_tab_option', 'tools');
+    });
+
+    $('#inspry_toolkit_control_wp_core_updates').change(function() {
+
+        if ($(this).is(':checked')) {
+        
+            if ($('#inspry_toolkit_enable_wp_core_minor_updates:checked, #inspry_toolkit_disable_wp_core_updates:checked, #inspry_toolkit_enable_wp_core_updates:checked').length=== 0) {
+        
+                // None of the radio buttons are selected
+                $('#inspry_toolkit_enable_wp_core_minor_updates').prop('checked', true);
+            }
+        }
+    });
+
+});

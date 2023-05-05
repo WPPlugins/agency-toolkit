@@ -9,12 +9,12 @@ function inspry_toolkit_backend_logo() {
     ?>
     <style type="text/css">
     .login #login h1 a {
-        height: 82px !important;
+        height: 118px !important;
         width: 100% !important;
         margin: 0 auto !important;
         padding: 0 !important;
         background-image: url(<?php echo esc_url( get_option( 'inspry_toolkit_backend_logo_image' ) ); ?>) !important;
-        background-size: cover !important;
+        background-size: contain !important;
     }
     </style>
     <?php
