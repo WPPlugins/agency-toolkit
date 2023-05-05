@@ -16,6 +16,11 @@ function inspry_toolkit_manage_environment_indicator() {
 
         $devServerHost = str_replace( 'https://', '', $devServerHost );
 
+        if ( substr( $devServerHost, -1 ) === '/' ) {
+
+            $devServerHost = substr( $devServerHost, 0, -1 );
+        }
+
         // Provided color of notify
         $getAlertColor = get_option( 'inspry_toolkit_manage_development_environment_banner_color' );
 
@@ -85,21 +90,21 @@ function inspry_toolkit_manage_environment_indicator() {
 
                 #wp-admin-bar-staging-environment-indicator {
                     background-color: #bb9a18 !important;
+                    height: 28px !important;
+                    line-height: 28px !important;
                 }";
             }
         } else {
 
             $environment_indicator_css .= "#wp-admin-bar-production-environment-indicator {
                 background-color: #008000 !important;
+                height: 32px !important;
+                line-height: 32px !important;
             }";
         }
 
         // set hite for indicator (  Staging / Production  )
-        $environment_indicator_css .= "#wp-admin-bar-production-environment-indicator a,
-        #wp-admin-bar-staging-environment-indicator a{
-            height: 28px !important;
-            line-height: 28px !important;
-        }
+        $environment_indicator_css .= "
 
         #adminmenu li.current .wp-menu-image img{
             opacity: 1 !important;

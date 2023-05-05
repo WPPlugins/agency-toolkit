@@ -2,7 +2,7 @@
 /*
 Plugin Name: Agency Toolkit
 Description: Lightweight and modular client site tools to empower your agency.
-Version: 1.0.11
+Version: 1.0.12
 Author: Inspry
 Author URI: https://www.inspry.com/
 License: GPL v2 or later
@@ -83,6 +83,7 @@ foreach ( $toolkit_all_options as $option ) {
 
         // Set Default Host In Manage Environment Indicator
         if ( $option[ "name" ] == "manage_environment_indicator" ) {
+
             $dei_host_name = get_option( "inspry_toolkit_development_environment_host_name" );
             
 
@@ -90,10 +91,7 @@ foreach ( $toolkit_all_options as $option ) {
 
                 $default_host = $dei_host_name;
 
-            } else {
-
-                $default_host = update_option( "inspry_toolkit_development_environment_host_name", $_SERVER["REQUEST_SCHEME"] . "://" . $_SERVER["HTTP_HOST"] );
-            }
+            } 
 
             // DISPLAY ENVIRONMENT ON ADMIN BAR ITEMS
             add_action( "admin_bar_menu", "inspry_toolkit_display_production_environment_on_admin_bar", 9999 );
