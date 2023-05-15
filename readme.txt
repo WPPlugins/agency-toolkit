@@ -4,7 +4,7 @@ Tags: health, maintenance, disable, email, notification, automatic, revisions, x
 Tested up to: 6.2
 Requires at least: 5.5
 Requires PHP: 7.2
-Stable tag: 1.0.12
+Stable tag: 1.0.13
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -71,6 +71,9 @@ Enjoy!
 3. Customize to your needs in your WordPress Dashboard's left sidebar under 'Agency Toolkit'.
 
 == Changelog ==
+
+= 1.0.13 =
+* Bug Fix: Removed WP Debugger feature since multiple issues arose from keeping it in the plugin.
 
 = 1.0.12 =
 * Tweak: Set environmental indicator development URL field to be optional.

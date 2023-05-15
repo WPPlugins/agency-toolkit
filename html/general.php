@@ -84,36 +84,6 @@ function inspry_toolkit_general_options_html(){
 
                             break;
 
-                            case 'enable_wp_debugger':?>
-        </div>
-        <div class="atp_enable_debugger inspry_toolkit_enable_wp_debugger_custom_option">
-            <div class="atp-label">
-                Enable debugger log (logs to <?php echo esc_html( $_SERVER['DOCUMENT_ROOT'] ); ?>wp-content/debug.log)
-            </div>
-            <div class="atp-label-content">
-                <div class="atp-check-box-design">
-                    <input type="checkbox" id="inspry_toolkit_enable_wp_debugger_log"
-                        name="inspry_toolkit_enable_wp_debugger_log" value="1"
-                        <?php checked( 1, get_option( 'inspry_toolkit_enable_wp_debugger_log' ), false ); ?> <?php if (get_option('inspry_toolkit_enable_wp_debugger_log') == 1) {
-                                echo esc_attr( 'checked' );} ?> />
-                    <label for="inspry_toolkit_enable_wp_debugger_log"> Enabled </label>
-                </div>
-            </div>
-            <div class="atp-label">
-                Enable debugger display (displays errors on front-end)
-            </div>
-            <div class="atp-label-content">
-                <div class="atp-check-box-design">
-                    <input type="checkbox" id="inspry_toolkit_enable_wp_debugger_display"
-                        name="inspry_toolkit_enable_wp_debugger_display" value="1"
-                        <?php checked( 1, get_option( 'inspry_toolkit_enable_wp_debugger_display' ), false); ?>
-                        <?php if ( get_option( 'inspry_toolkit_enable_wp_debugger_display' ) == 1 ) { echo esc_attr( 'checked' );} ?> />
-                    <label for="inspry_toolkit_enable_wp_debugger_display"> Enabled </label>
-                </div>
-            </div> <?php
-
-                            break;
-
                             case 'limit_admins': ?>
 
             <div class="atp-form-control inspry_toolkit_limit_admins_custom_option">

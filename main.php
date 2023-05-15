@@ -2,7 +2,7 @@
 /*
 Plugin Name: Agency Toolkit
 Description: Lightweight and modular client site tools to empower your agency.
-Version: 1.0.12
+Version: 1.0.13
 Author: Inspry
 Author URI: https://www.inspry.com/
 License: GPL v2 or later
@@ -160,11 +160,6 @@ foreach ( $toolkit_all_options as $option ) {
             // Include the disable function file
             include plugin_dir_path( __FILE__ ) .
                 "functions/disable_control_wp_core_udpates.php";
-        }
-        if ( $option[ "name" ] == "enable_wp_debugger" ) {
-            // Include the disable function file
-            include plugin_dir_path( __FILE__ ) .
-                "functions/disable_wp_debugger.php";
         }
     }
 }

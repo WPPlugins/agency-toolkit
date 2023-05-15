@@ -151,12 +151,6 @@ $toolkit_options = array(
 
     ),
     array( 
-        'name' => 'enable_wp_debugger',
-        'description' => 'Enable the WordPress debugger',
-        'details' => 'Activates the WordPress debugger and displays on the frontend or only in the server log files.'
-
-    ),
-    array( 
         'name' => 'backend_footer',
         'description' => 'Enable a custom agency footer with a name, URL and email in the WordPress Dashboard',
         'details' => ' Enable a custom footer with your company name, URL and email address in the WordPress Dashboard footer.'
@@ -239,8 +233,6 @@ function inspry_toolkit_options_register(){
     register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_backend_footer_agency_email' );
     register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_backend_logo_image' );
     register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_limit_post_revisions_number' );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_enable_wp_debugger_log' );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_enable_wp_debugger_display' );
     register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_limit_admins' );
     register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_limit_admins_list' );
     register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_maintenance_mode_heading' );
