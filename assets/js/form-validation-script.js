@@ -6,7 +6,9 @@
 
     // Email Validate
     function check_valid_email( email ) {
-        var email_check = /^[A-Z0-9._%+-]+@([A-Z0-9-]+\.)+[A-Z]{2,4}$/i;
+
+        var email_check = /^[A-Z0-9._%+-]+@([A-Z0-9-]+\.)+[A-Z]{2,}$/i;
+        
         if (email_check.test(email))
             return true;
         else

@@ -13,9 +13,10 @@ function inspry_toolkit_delete_stop_user_enumeration_rule(){
     $site_url = site_url();
     $htaccess_search_for = '# AGENCY TOOLKIT - STOP USER ENUM' . "\n" . '<IfModule mod_rewrite.c>' . "\n" . 'RewriteCond %{REQUEST_URI}  ^/$' . "\n" . 'RewriteCond %{QUERY_STRING} ^/?author=([0-9]*)' . "\n" . 'RewriteRule ^(.*)$ ' . $site_url . '? [L,R=301]' . "\n" . '</IfModule>' ;
     $htaccess_file_new = str_replace( $htaccess_search_for, '', $htaccess_file );
-    
-    // Replace file contents
-    file_put_contents( $htaccess_file_path, $htaccess_file_new );
+    if (!empty( $htaccess_file_new)) {
+        // Replace file contents
+        file_put_contents( $htaccess_file_path, $htaccess_file_new );
+    }
 }
 
 function inspry_toolkit_check_user_enum_rule(){

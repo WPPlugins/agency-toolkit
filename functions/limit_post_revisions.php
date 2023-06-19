@@ -8,10 +8,14 @@ if ( ! function_exists( 'add_action' ) ) {
 if ( get_option( 'inspry_toolkit_limit_post_revisions_number' ) == 0 ) {
     
     // Disable post revisions
-    define( 'WP_POST_REVISIONS', false );
+    if (!defined( 'WP_POST_REVISIONS')) {
+        define( 'WP_POST_REVISIONS', false );
+    }
     
 } else {
     
     // Limit post revisions to set amount
-    define( 'WP_POST_REVISIONS', get_option( 'inspry_toolkit_limit_post_revisions_number' ) );
+    if (!defined( 'WP_POST_REVISIONS')) {
+        define( 'WP_POST_REVISIONS', get_option( 'inspry_toolkit_limit_post_revisions_number' ) );
+    }
 }
