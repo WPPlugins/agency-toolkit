@@ -189,57 +189,10 @@ function inspry_toolkit_general_options_html(){
                     <?php }  ?>
                 </select>
             </div>
-            <?php
-
-                            break;
-                            case 'control_wp_core_updates':?>
-                                </div>
-                                <div class="atp_enable_debugger inspry_toolkit_control_wp_core_updates_custom_option">
-                                    <div class="atp-label">
-                                        Minor updates are enabled, development, and major updates are disabled
-                                    </div>
-                                    <div class="atp-label-content">
-                                        <div class="atp-check-box-design">
-                                            <input type="radio" id="inspry_toolkit_enable_wp_core_minor_updates"
-                                                name="inspry_toolkit_wp_core_updates_option" value="minor"
-                                                <?php selected( 1, get_option( 'inspry_toolkit_wp_core_updates_option' ), false ); ?> <?php if ( get_option( 'inspry_toolkit_wp_core_updates_option' ) == 'minor' ) {
-                                                        echo esc_attr( 'checked' ); } ?> />
-                                            <label for="inspry_toolkit_enable_wp_core_minor_updates"> Enabled </label>
-                                        </div>
-                                    </div>
-                                    <div class="atp-label">
-                                        All development, minor, and major updates are disabled
-                                    </div>
-                                    <div class="atp-label-content">
-                                        <div class="atp-check-box-design">
-                                            <input type="radio" id="inspry_toolkit_disable_wp_core_updates"
-                                                name="inspry_toolkit_wp_core_updates_option" value="disable"
-                                                <?php selected( 1, get_option('inspry_toolkit_wp_core_updates_option' ), false ); ?>
-                                                <?php if ( get_option( 'inspry_toolkit_wp_core_updates_option' ) == 'disable' ) { echo esc_attr( 'checked' );} ?> />
-                                            <label for="inspry_toolkit_disable_wp_core_updates"> Enabled </label>
-                                        </div>
-                                    </div> 
-                                    <div class="atp-label">
-                                        All development, minor, and major updates are enabled
-                                    </div>
-                                    <div class="atp-label-content">
-                                        <div class="atp-check-box-design">
-                                            <input type="radio" id="inspry_toolkit_enable_wp_core_updates"
-                                                name="inspry_toolkit_wp_core_updates_option" value="all"
-                                                <?php selected( 1, get_option( 'inspry_toolkit_wp_core_updates_option' ), false); ?>
-                                                <?php if ( get_option( 'inspry_toolkit_wp_core_updates_option' ) == 'all' ) { echo esc_attr( 'checked' );} ?> />
-                                            <label for="inspry_toolkit_enable_wp_core_updates"> Enabled </label>
-                                        </div>
-                                    </div>
-                                    <?php
-                        
-                                                    break;
-                            
-                            
-                            
-                            ?>
-
-            <?php } ?>
+            <?php 
+                break;
+            } 
+            ?>
         </div>
     </div>
     <?php }?>

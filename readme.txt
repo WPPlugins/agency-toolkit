@@ -1,10 +1,10 @@
 === Agency Toolkit ===
 Contributors: inspry
 Tags: health, maintenance, disable, email, notification, automatic, revisions, xml-rpc, pingback, trackback, rsd, htaccess
-Tested up to: 6.2
+Tested up to: 6.3
 Requires at least: 5.5
 Requires PHP: 7.2
-Stable tag: 1.0.14
+Stable tag: 1.0.15
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,7 +22,6 @@ Each setting can be enabled or disabled as needed to keep things light and custo
 * Enable a custom agency footer with a name, URL and email in the WordPress Dashboard 
 * Enable a custom agency logo on the WordPress login screen 
 * Show Environment Indicator in Admin Bar 
-* Control WordPress Core auto-updates 
 
 **Security Settings:**
 
@@ -71,6 +70,10 @@ Enjoy!
 3. Customize to your needs in your WordPress Dashboard's left sidebar under 'Agency Toolkit'.
 
 == Changelog ==
+
+= 1.0.15 =
+* Bug Fix: Conflict with table and form plugins export function has been fixed.
+* Bug Fix: Removed Control WP Core Updates feature since multiple issues arose from keeping it in the plugin.
 
 = 1.0.14 =
 * Bug Fix: Updated logic for getting the wp-config.php file path.

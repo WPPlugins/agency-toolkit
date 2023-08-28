@@ -168,12 +168,6 @@ $toolkit_options = array(
         'details' => 'Activates the environment indicator in the logged-in admin bar to clearly show if this is a staging or production website.'
 
     ),
-    array( 
-        'name' => 'control_wp_core_updates',
-        'description' => 'Control WordPress Core auto-updates',
-        'details' => 'Manage which automatic core auto-updates can run in the background.'
-
-    ),
  );
 
 // Add options menu
@@ -258,7 +252,6 @@ function inspry_toolkit_options_register(){
     register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_development_environment_user_list' );
     register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_development_environment_host_name' );
     register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_manage_development_environment_banner_color' );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_wp_core_updates_option' );
 
 }
 add_action( 'admin_init', 'inspry_toolkit_options_register' );

@@ -23,7 +23,7 @@ function inspry_toolkit_tools_options_html(){
                     </div>
                     <div>
                         <input type="hidden" name="inspry_toolkit_action" value="import_settings" />
-                        <?php submit_button(__('Import Settings'), 'secondary', 'import', false); ?>
+                        <?php submit_button(__('Import Settings'), 'secondary', 'agency_toolkit_import', false); ?>
                     </div>
                 </form>
             </div>
@@ -38,7 +38,7 @@ function inspry_toolkit_tools_options_html(){
                 <div>
                     <form method="post">
                         <input type="hidden" name="inspry_toolkit__action" value="export_settings" />
-                        <?php submit_button(__('Export Settings'), 'secondary', 'export', false); ?>
+                        <?php submit_button(__('Export Settings'), 'secondary', 'agency_toolkit_export', false); ?>
                     </form>
                 </div>
             </div>

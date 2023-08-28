@@ -9,7 +9,7 @@ function inspry_toolkit_process_settings_export()
 {
     global $toolkit_performance_options, $toolkit_security_options, $toolkit_email_notification_options, $toolkit_options;
 
-    if (isset($_POST['export'])) {
+    if (isset($_POST['agency_toolkit_export'])) {
         $export_data = [];
 
         $toolkit_all_options = array_merge($toolkit_options, $toolkit_security_options, $toolkit_performance_options, $toolkit_email_notification_options);
@@ -146,7 +146,7 @@ add_action('init', 'inspry_toolkit_process_settings_export');
 function inspry_toolkit_import_options_settings()
 {
 
-    if (isset($_POST['import'])) {
+    if (isset($_POST['agency_toolkit_import'])) {
 
         $filename =  file_get_contents($_FILES['import_file']['tmp_name']);
 
