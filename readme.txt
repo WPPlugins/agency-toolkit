@@ -1,10 +1,10 @@
 === Agency Toolkit ===
 Contributors: inspry
 Tags: health, maintenance, disable, email, notification, automatic, revisions, xml-rpc, pingback, trackback, rsd, htaccess
-Tested up to: 6.3
+Tested up to: 6.5
 Requires at least: 5.5
 Requires PHP: 7.2
-Stable tag: 1.0.15
+Stable tag: 1.0.16
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -70,6 +70,9 @@ Enjoy!
 3. Customize to your needs in your WordPress Dashboard's left sidebar under 'Agency Toolkit'.
 
 == Changelog ==
+
+= 1.0.16 =
+* Confirmed: Compatibility with WordPress 6.4
 
 = 1.0.15 =
 * Bug Fix: Conflict with table and form plugins export function has been fixed.
