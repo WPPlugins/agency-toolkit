@@ -21,7 +21,12 @@ function inspry_toolkit_delete_stop_user_enumeration_rule() {
 
 function inspry_toolkit_check_user_enum_rule() {
 
-	$htaccess_file_path  = ABSPATH . '.htaccess';
+	$htaccess_file_path = ABSPATH . '.htaccess';
+
+	if ( ! file_exists( $htaccess_file_path ) ) {
+		return false;
+	}
+
 	$htaccess_search_for = '# AGENCY TOOLKIT - STOP USER ENUM';
 	$htaccess_file       = file_get_contents( $htaccess_file_path );
 

@@ -4,7 +4,7 @@ Tags: health, maintenance, disable, email, notification, automatic, revisions, x
 Tested up to: 6.7.1
 Requires at least: 5.5
 Requires PHP: 7.2
-Stable tag: 1.0.23
+Stable tag: 1.0.24
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -70,11 +70,15 @@ Enjoy!
 3. Customize to your needs in your WordPress Dashboard's left sidebar under 'Agency Toolkit'.
 
 == Changelog ==
-= 1.0.23 = 
+= 1.0.24 =
+* Security Fix: Only allow settings import file to change Agency Toolkit settings and not other WordPress settings.
+* Bug Fix: Avoid a PHP warning by checking for an .htaccess file before attempting to read it.
+
+= 1.0.23 =
 * Confirmed: Compatibility with WordPress 6.7.
 
 = 1.0.22 =
-* Bug Fix: Fixed an issue where admin emails were still being sent to administrators, despite the option being disabled, on sites with WooCommerce installed.
+* Bug Fix: Bug Fix: Fixed an issue where admin emails were still being sent to administrators, despite the option being disabled, on sites with WooCommerce installed.
 
 = 1.0.21 =
 * Bug Fix: Modified the correction from 1.0.20.
