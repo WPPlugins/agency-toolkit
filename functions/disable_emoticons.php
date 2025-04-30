@@ -1,10 +1,12 @@
 <?php
 // Standard WP check if direct
-defined( 'ABSPATH' ) || exit;
+if ( ! function_exists( 'add_action' ) ) {
+    exit();
+}
 
 // Disable emoticons
 function inspry_toolkit_disable_emoji_feature() {
-
+	
 	remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
 	remove_action( 'wp_print_styles', 'print_emoji_styles' );
 	remove_action( 'admin_print_scripts', 'print_emoji_detection_script' );

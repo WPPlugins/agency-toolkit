@@ -6,7 +6,7 @@ jQuery( document ).ready( function( $ ) {
 
     var media_uploader;
 
-    $( '#upload_backend_logo_image_button' ).on( 'click', function( e ) {
+    $( '#upload_backend_logo_image_button' ).click( function( e ) {
 
         e.preventDefault();
 
@@ -82,19 +82,14 @@ jQuery( document ).ready( function( $ ) {
         'checksum_verification_for_wordpress_core_files',
         'limit_users_modify_admin_email',
         'enable_plugin_update_admin_notifications',
-        'enable_plugin_activations_admin_notifications',
         'disable_admin_notice',
-        'staging_protection',
-        'ai_readiness',
-        'control_wp_core_updates',
-        'payments_test_mode_check',
-        'payments_disable_check',
-        'comment_notification_recipients',
+        'manage_environment_indicator',
+        'control_wp_core_updates'
     ];
 
     // Run function on form change
 
-    jQuery( '#inspry_toolkit_options_form' ).on( 'change', function() {
+    jQuery( '#inspry_toolkit_options_form' ).change( function() {
 
         inspry_toolkit_custom_options_dynamic_check( inspry_toolkit_custom_options );
 
@@ -110,7 +105,7 @@ jQuery( document ).ready( function( $ ) {
 jQuery(document).ready(function($) {
 
     $('.atp-body-content #submit').on('click',function (){
-        $('#inspry_toolkit_options_form').trigger('submit');
+        $('#inspry_toolkit_options_form').submit();
     });
 
 	$(".js-select2-multi.user").select2({
@@ -132,19 +127,19 @@ jQuery(document).ready(function ($){
     if (optionValue !== null) {
         switch (optionValue) {
             case 'general':
-                $('#first-tab').trigger('click');
+                $('#first-tab').click();
                 break;
             case 'security':
-                $('#second-tab').trigger('click');
+                $('#second-tab').click();
                 break;
             case 'perf':
-                $('#third-tab').trigger('click');
+                $('#third-tab').click();
                 break;
             case 'email_noti':
-                $('#fourth-tab').trigger('click');
+                $('#fourth-tab').click();
                 break;
             case 'tools':
-                $('#fifth-tab').trigger('click');
+                $('#fifth-tab').click();
                 break;
         }
     }
@@ -165,7 +160,7 @@ jQuery(document).ready(function ($){
          localStorage.setItem('atp_tab_option', 'tools');
     });
 
-    $('#inspry_toolkit_control_wp_core_updates').on('change', function() {
+    $('#inspry_toolkit_control_wp_core_updates').change(function() {
 
         if ($(this).is(':checked')) {
         

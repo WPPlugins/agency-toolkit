@@ -1,6 +1,8 @@
 <?php
 // Standard WP check if direct
-defined( 'ABSPATH' ) || exit;
+if ( !function_exists( "add_action" ) ) {
+    exit();
+}
 
 function inspry_toolkit_remove_site_health_dashboard_user(){
 
@@ -17,8 +19,7 @@ function inspry_toolkit_remove_site_health_dashboard_user(){
                 add_action( "wp_dashboard_setup", "inspry_toolkit_remove_site_health_dashboard" );
 
                 if ( $pagenow == "site-health.php" ) {
-                    wp_safe_redirect( admin_url() );
-                    exit;
+                    wp_redirect( admin_url(  ) );
                 }
             }
         }
@@ -37,6 +38,6 @@ function inspry_toolkit_remove_site_health_dashboard(){
 
 // Remove site health from tools menu
 function inspry_toolkit_remove_site_health_tools(){
-
+    
     remove_submenu_page( "tools.php", "site-health.php" );
 }

@@ -1,6 +1,8 @@
 <?php
 // Standard WP check if direct
-defined( 'ABSPATH' ) || exit;
+if ( !function_exists( "add_action" ) ) {
+    exit();
+}
 
 // Disable self pinkgback
 function inspry_toolkit_no_self_ping( &$links )

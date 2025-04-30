@@ -7,11 +7,9 @@
     // Email Validate
     function check_valid_email( email ) {
 
-        // Mirrors WordPress is_email(): at least six characters, its local-part
-        // characters, and domain labels that neither start nor end with a hyphen.
-        var email_check = /^[A-Z0-9!#$%&'*+\/=?^_`{|}~.-]+@([A-Z0-9](?:[A-Z0-9-]*[A-Z0-9])?\.)+[A-Z0-9](?:[A-Z0-9-]*[A-Z0-9])?$/i;
+        var email_check = /^[A-Z0-9._%+-]+@([A-Z0-9-]+\.)+[A-Z]{2,}$/i;
         
-        if (email.length >= 6 && email_check.test(email))
+        if (email_check.test(email))
             return true;
         else
             return false;
@@ -145,32 +143,12 @@
             }
         }
 
-        /** Comment notification recipients **/
-        var comment_recipients = $('#inspry_toolkit_comment_notification_recipients');
-        if ( comment_recipients.is(':checked') ) {
-            var recipients_field = $('#inspry_toolkit_options_form input[name="inspry_toolkit_comment_notification_recipients_list"]');
-            var recipients = recipients_field.val().split(/[\s,;]+/).filter(function (address) {
-                return address !== '';
-            });
-
-            // An empty list is allowed: an imported settings file restores the toggle
-            // without the site-specific list, and the module then keeps WordPress's own
-            // recipients. Only entered addresses are checked.
-            if ( !recipients.every(check_valid_email) ) {
-                recipients_field.addClass('validate-error');
-                e.preventDefault();
-                e.stopImmediatePropagation();
-            } else {
-                recipients_field.removeClass('validate-error');
-            }
-        }
-
         if ($('input, .select2-selection').hasClass('validate-error')) {
             var get_all_errors = $('.validate-error');
 
             var option_tab_id = get_all_errors.first().closest('.atp-panel').data('id');
 
-            $(`#${option_tab_id}`).trigger('click');
+            $(`#${option_tab_id}`).click();
 
             $('html, body').animate({
                 scrollTop: ($('.validate-error').first().offset().top - 100) 

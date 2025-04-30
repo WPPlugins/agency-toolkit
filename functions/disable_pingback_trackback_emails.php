@@ -1,6 +1,8 @@
 <?php
 // Standard WP check if direct
-defined( 'ABSPATH' ) || exit;
+if ( !function_exists( "add_action" ) ) {
+    exit();
+}
 
 // Don't send notification emails for pingbacks and trackbacks.
 add_filter( "notify_post_author",  function ( $maybe_notify, $comment_ID ) {
@@ -12,5 +14,5 @@ add_filter( "notify_post_author",  function ( $maybe_notify, $comment_ID ) {
     }
 
     return $maybe_notify;
-
+    
 }, 10, 2);

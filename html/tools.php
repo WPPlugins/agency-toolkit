@@ -1,6 +1,8 @@
 <?php
 // Standard WP check if direct
-defined( 'ABSPATH' ) || exit;
+if (!function_exists('add_action')) {
+    exit();
+}
 
 function inspry_toolkit_tools_options_html(){
 
@@ -21,13 +23,12 @@ function inspry_toolkit_tools_options_html(){
                     </div>
                     <div>
                         <input type="hidden" name="inspry_toolkit_action" value="import_settings" />
-                        <?php wp_nonce_field( 'agency_toolkit_import', 'agency_toolkit_import_nonce' ); ?>
-                        <?php submit_button( __( 'Import Settings', 'agency-toolkit' ), 'secondary', 'agency_toolkit_import', false ); ?>
+                        <?php submit_button(__('Import Settings'), 'secondary', 'agency_toolkit_import', false); ?>
                     </div>
                 </form>
             </div>
         </div>
-
+        
         <div class="atp-form-grid">
             <div class="atp-label atp-max-310">
                 <h3>Export Settings</h3>
@@ -37,13 +38,12 @@ function inspry_toolkit_tools_options_html(){
                 <div>
                     <form method="post">
                         <input type="hidden" name="inspry_toolkit__action" value="export_settings" />
-                        <?php wp_nonce_field( 'agency_toolkit_export', 'agency_toolkit_export_nonce' ); ?>
-                        <?php submit_button( __( 'Export Settings', 'agency-toolkit' ), 'secondary', 'agency_toolkit_export', false ); ?>
+                        <?php submit_button(__('Export Settings'), 'secondary', 'agency_toolkit_export', false); ?>
                     </form>
                 </div>
             </div>
         </div>
-
+        
     </div>
 <?php
-}
+} 

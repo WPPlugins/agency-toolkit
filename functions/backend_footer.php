@@ -1,6 +1,8 @@
 <?php
 // Standard WP check if direct
-defined( 'ABSPATH' ) || exit;
+if ( ! function_exists( 'add_action' ) ) {
+    exit();
+}
 
 // Enable custom back-end footer
 function inspry_toolkit_custom_admin_footer() {

@@ -1,6 +1,8 @@
 <?php
 // Standard WP check if direct
-defined( 'ABSPATH' ) || exit;
+if ( ! function_exists( 'add_action' ) ) {
+    exit();
+}
 
 // Remove version from HTML
 remove_action( 'wp_head', 'wp_generator' );

@@ -1,6 +1,8 @@
 <?php
 // Standard WP check if direct
-defined( 'ABSPATH' ) || exit;
+if (!function_exists('add_action')) {
+    exit();
+}
 
 function inspry_toolkit_general_options_html(){
 
@@ -45,7 +47,7 @@ function inspry_toolkit_general_options_html(){
                     <?php echo esc_html( $checked ); ?> />
                 <label for="<?php echo esc_attr( 'inspry_toolkit_' . $option["name"] ); ?>"> Enabled </label>
             </div>
-            <?php
+            <?php 
                         switch ( $option['name'] ){
 
                             case 'backend_footer':?>
@@ -67,7 +69,7 @@ function inspry_toolkit_general_options_html(){
                     value="<?php echo esc_attr( get_option( 'inspry_toolkit_backend_footer_agency_email' ) ); ?>"
                     placeholder="e.g. support@agency.com" required />
             </div><?php
-
+                            
                             break;
 
                             case 'backend_logo':?>
@@ -136,84 +138,60 @@ function inspry_toolkit_general_options_html(){
             </div><?php
 
                             break;
+                            
+                            case 'manage_environment_indicator':?>
 
-                            case 'staging_protection':
-                                $inspry_staging = inspry_toolkit_staging_detect();
-                                $inspry_states  = array(
-                                    'staging'    => 'Staging copy',
-                                    'temporary'  => 'Temporary address (not the live site)',
-                                    'production' => 'Live site',
-                                );
-                                ?>
+            <div class="atp-form-control inspry_toolkit_manage_environment_indicator_custom_option">
+                <label for="">Select Users</label>
+                <select name="inspry_toolkit_development_environment_user_list[]" multiple="multiple"
+                    class="js-select2-multi user">
 
-            <div class="atp-form-control inspry_toolkit_staging_protection_custom_option">
-                <label>This site is treated as</label>
-                <p><strong><?php echo esc_html( $inspry_states[ $inspry_staging['state'] ] ); ?></strong> (<?php echo esc_html( $inspry_staging['host'] ); ?>). <?php echo esc_html( $inspry_staging['reason'] ); ?></p>
+                    <?php
+
+                                            foreach ( $admins as $admin ) {
+                                                $selected = '';
+                                                $selected_user = get_option( 'inspry_toolkit_development_environment_user_list' );
+                                                if ( !empty( $selected_user ) && in_array( $admin->ID, $selected_user) ) {
+                                                        $selected = esc_attr( 'selected="selected"' );
+                                                }?>
+                    <option value="<?php echo esc_attr( $admin->ID ); ?>" <?php echo esc_attr( $selected ); ?>>
+                        <?php echo esc_html( $admin->user_login ); ?>
+                    </option>
+
+                    <?php } ?>
+
+                </select>
             </div>
-            <div class="atp-form-control inspry_toolkit_staging_protection_custom_option">
-                <label for="inspry_toolkit_staging_protection_live_domain">Live site domain</label>
-                <input type="text" id="inspry_toolkit_staging_protection_live_domain" name="inspry_toolkit_staging_protection_live_domain" placeholder="www.example.com"
-                    value="<?php echo esc_attr( get_option( 'inspry_toolkit_staging_protection_live_domain' ) ); ?>" />
-                <p class="description">This address is never treated as staging, whatever else matches. Not included in settings exports.</p>
+            <div class="atp-form-control inspry_toolkit_manage_environment_indicator_custom_option">
+                <label for="">Development Host Name</label>
+                <input type="text" name="inspry_toolkit_development_environment_host_name"
+                    value="<?php echo esc_attr( get_option( 'inspry_toolkit_development_environment_host_name' ) ); ?>" />
             </div>
-            <div class="atp-form-control inspry_toolkit_staging_protection_custom_option">
-                <label for="inspry_toolkit_staging_protection_marked_hosts">Addresses marked as staging</label>
-                <input type="text" id="inspry_toolkit_staging_protection_marked_hosts" name="inspry_toolkit_staging_protection_marked_hosts" placeholder="mysitestg.wpengine.com"
-                    value="<?php echo esc_attr( get_option( 'inspry_toolkit_staging_protection_marked_hosts' ) ); ?>" />
-                <p class="description">For hosts that do not mark their staging sites (WP Engine). Separate several with commas. A mark only applies while the site is configured with that address, so a database copied to the live site does not carry it. Not included in settings exports.</p>
+            <div class="atp-form-control inspry_toolkit_manage_environment_indicator_custom_option">
+                <label for="">Select Color</label>
+                <select name="inspry_toolkit_manage_development_environment_banner_color[]" class="js-select2-multi">
+
+                    <?php
+                                        $colors = [ 'red' => 'Red', 'yellow' => 'Yellow' ];
+                                        foreach ( $colors as $key => $value ) {
+
+                                            $selected_value = get_option( 'inspry_toolkit_manage_development_environment_banner_color' );
+                                            $selected_class = '';
+                                            if ( !empty( $selected_value ) ) {
+                                                if ( in_array( $key, $selected_value ) ) {
+                                                    $selected_class = esc_attr( 'selected="selected"' );
+                                                }
+                                            } ?>
+
+                    <option value="<?php echo esc_attr( $key ) ; ?>" <?php echo esc_attr ( $selected_class ) ; ?>><?php echo esc_html( $value ); ?>
+                    </option>
+
+                    <?php }  ?>
+                </select>
             </div>
-            <?php
+            <?php 
                 break;
-
-                            case 'ai_readiness':
-                                $inspry_ai_notes = array(
-                                    'not_public'     => 'Nothing is published: this site is hidden from search engines, or a maintenance or coming soon screen covers it.',
-                                    'not_live'       => 'Nothing is published: this is not the live site (see Staging protection).',
-                                    'not_applicable' => 'Nothing is published: this site is in a subdirectory, and crawlers read these files only at the root of the domain.',
-                                );
-                                $inspry_ai_site  = inspry_toolkit_ai_site_stand_down();
-                                $inspry_ai_rest  = get_option( 'inspry_toolkit_ai_last_rest_change' );
-                                $inspry_ai_who   = is_array( $inspry_ai_rest ) && isset( $inspry_ai_rest['user'] ) && is_scalar( $inspry_ai_rest['user'] ) ? (string) $inspry_ai_rest['user'] : '';
-                                ?>
-
-            <div class="atp-form-control inspry_toolkit_ai_readiness_custom_option">
-                <?php if ( isset( $inspry_ai_notes[ $inspry_ai_site ] ) ) { ?>
-                <p><strong><?php echo esc_html( $inspry_ai_notes[ $inspry_ai_site ] ); ?></strong></p>
-                <?php } elseif ( inspry_toolkit_ai_physical_file( 'robots.txt' ) ) { ?>
-                <p><strong>This site has its own robots.txt file, so WordPress does not build one and this setting cannot add to it.</strong> Add these lines at the end of that file by hand:</p>
-                <pre><?php echo esc_html( trim( inspry_toolkit_ai_robots_block() ) ); ?></pre>
-                <?php } elseif ( ! inspry_toolkit_ai_root_addresses_work() ) { ?>
-                <p><strong>WordPress cannot answer /robots.txt or /llms.txt on this site</strong> because its permalinks are set to "Plain". Choose any other setting under Settings &gt; Permalinks.</p>
-                <?php } ?>
-                <?php if ( is_array( $inspry_ai_rest ) && ! empty( $inspry_ai_rest['time'] ) ) { ?>
-                <p class="description">Last changed through the REST route by <?php echo esc_html( $inspry_ai_who ); ?> on <?php echo esc_html( date_i18n( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), (int) $inspry_ai_rest['time'] + (int) ( (float) get_option( 'gmt_offset' ) * HOUR_IN_SECONDS ) ) ); ?>.</p>
-                <?php } ?>
-            </div>
-            <div class="atp-form-control inspry_toolkit_ai_readiness_custom_option">
-                <label for="inspry_toolkit_ai_readiness_llms_txt"><input type="checkbox" style="width:auto;margin-right:6px;box-shadow:none !important;" id="inspry_toolkit_ai_readiness_llms_txt" name="inspry_toolkit_ai_readiness_llms_txt" value="1"
-                    <?php checked( true, inspry_toolkit_settings_is_on( get_option( 'inspry_toolkit_ai_readiness_llms_txt' ) ) ); ?> /> Publish /llms.txt, a short guide to this site for AI assistants</label>
-                <p class="description">Lists the pages in the main menu (the top-level pages when the menu names none), the latest posts and the product categories. Pages kept out of search results in Yoast SEO or Rank Math, password protected pages and account pages are left out. With another SEO plugin, or a membership, course or wholesale plugin, only the home page is listed. Another plugin's llms.txt is never replaced.</p>
-            </div>
-            <div class="atp-form-control inspry_toolkit_ai_readiness_custom_option">
-                <label for="inspry_toolkit_ai_readiness_summary">One-line summary for /llms.txt</label>
-                <input type="text" id="inspry_toolkit_ai_readiness_summary" name="inspry_toolkit_ai_readiness_summary" maxlength="200" placeholder="What the business does, for whom and where"
-                    value="<?php echo esc_attr( get_option( 'inspry_toolkit_ai_readiness_summary' ) ); ?>" />
-                <p class="description">Public. Left empty, the site's tagline is used.</p>
-            </div>
-            <div class="atp-form-control inspry_toolkit_ai_readiness_custom_option">
-                <label for="inspry_toolkit_ai_readiness_identity"><input type="checkbox" style="width:auto;margin-right:6px;box-shadow:none !important;" id="inspry_toolkit_ai_readiness_identity" name="inspry_toolkit_ai_readiness_identity" value="1"
-                    <?php checked( true, inspry_toolkit_settings_is_on( get_option( 'inspry_toolkit_ai_readiness_identity' ) ) ); ?> /> Publish the business name and logo as structured data on the home page</label>
-                <p class="description">Not published when Yoast SEO or Rank Math already publishes one, or when another SEO plugin is active.</p>
-            </div>
-            <div class="atp-form-control inspry_toolkit_ai_readiness_custom_option">
-                <label for="inspry_toolkit_ai_readiness_business_name">Business name</label>
-                <input type="text" id="inspry_toolkit_ai_readiness_business_name" name="inspry_toolkit_ai_readiness_business_name" maxlength="200" placeholder="Example Company LLC"
-                    value="<?php echo esc_attr( get_option( 'inspry_toolkit_ai_readiness_business_name' ) ); ?>" />
-                <p class="description">Public. The business's real name, not the site title. Nothing is published without it. These settings are not included in settings exports.</p>
-            </div>
-            <?php
-                break;
-            }
+            } 
             ?>
         </div>
     </div>

@@ -1,6 +1,8 @@
 <?php
 // Standard WP check if direct
-defined( 'ABSPATH' ) || exit;
+if ( ! function_exists( 'add_action' ) ) {
+    exit();
+}
 
 // Change the logo for WP Admin login screen
 function inspry_toolkit_backend_logo() {

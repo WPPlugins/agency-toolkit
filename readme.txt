@@ -1,30 +1,27 @@
-=== Inspry Toolkit ===
+=== Agency Toolkit ===
 Contributors: inspry
-Tags: maintenance, security, admin, notifications, xml-rpc
-Tested up to: 7.2
-Requires at least: 5.7
+Tags: health, maintenance, disable, email, notification, automatic, revisions, xml-rpc, pingback, trackback, rsd, htaccess
+Tested up to: 6.8
+Requires at least: 5.5
 Requires PHP: 7.2
-Stable tag: 1.0.48
+Stable tag: 1.0.25
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Security hardening, admin clean-up, notifications and maintenance settings for WordPress sites, built and used by Inspry.
-
 == Description ==
 
-Inspry Toolkit is the plugin that [Inspry](https://www.inspry.com/), a WordPress and WooCommerce agency, runs on the websites it manages. It gives you one place for a site's security, clean-up, notification and maintenance settings, without needing a dozen or more additional plugins, and it is free for anyone to use: agencies, freelancers and site owners alike. The plugin came out of our own need to standardize the WordPress settings across all of our maintenance clients, and you can limit which administrators can reach its settings. It was previously named Agency Toolkit.
+The Agency Toolkit plugin provides a lightweight way for agency owners, freelancers and website owners to quickly debug, optimize, and streamline the WordPress experience without needing a dozen or more additional plugins. This plugin came out of a need for our own agency to standardize the WordPress settings across all of our maintenance clients. This plugin saves time and maintenance by reducing the need for many other third party plugins and ensures only privileged users can access these settings.
 
 Each setting can be enabled or disabled as needed to keep things light and customized to your own needs. Currently, we support the following with more to be added:
 
 **General Settings:**
 
-* Limit the users who can view the Inspry Toolkit Settings Page 
+* Limit the users who can view the Agency Toolkit Settings Page 
 * Enable maintenance mode 
 * Enable the WordPress debugger 
 * Enable a custom agency footer with a name, URL and email in the WordPress Dashboard 
 * Enable a custom agency logo on the WordPress login screen 
-* Staging protection: a notice on staging copies and temporary addresses, never on the live site 
-* AI readiness: tell AI search tools they may use the site (a line in robots.txt), publish /llms.txt, and publish the business name and logo as structured data 
+* Show Environment Indicator in Admin Bar 
 
 **Security Settings:**
 
@@ -37,7 +34,6 @@ Each setting can be enabled or disabled as needed to keep things light and custo
 * Checksum verification for WordPress core files 
 * Limit users who can modify Admin Email Address 
 * Override the [Disable Admin Notices Individually](https://wordpress.org/plugins/disable-admin-notices/plugin) to show all admin notices 
-* Backend users summary: last-seen tracking and a REST summary of users by role, activity and Two-Factor enrollment, plus a list of administrator accounts unused for a year (Kadence Security optional) 
 
 **Performance Settings:**
 
@@ -48,7 +44,6 @@ Each setting can be enabled or disabled as needed to keep things light and custo
 * Disable XML-RPC 
 * Disable Media Comments 
 * Remove RSD links 
-* Remove empty entries from the scheduled events list 
 
 **Email Notifications Settings:**
 
@@ -56,17 +51,13 @@ Each setting can be enabled or disabled as needed to keep things light and custo
 * Globally change email sender 
 * Disable WordPress Admin Email Verification prompt 
 * Change admin email address shared in user emails 
-* Receive email notifications when specific plugins are updated
-* Receive email notifications when specific plugins are activated and deactivated
-* Receive email notifications for WooCommerce payment gateways set in test mode (Stripe, PayPal Payments, Authorize.Net, Braintree, Payment Plugins for PayPal, Affirm, Katapult, Afterpay, Sezzle, PayTrace, Square and Payment Gateway of Stripe for WooCommerce)
-* Receive email notifications if WooCommerce payment gateways have been disabled
-* Send comment notification emails (including WooCommerce product reviews) to specified addresses instead of the post author and admin email; editorial notes, pingbacks, trackbacks and other comment types are not redirected
+* Receive email notifications when specific plugins are updated 
 
 You can also export and import plugin settings via .json file to ensure you have the same settings across all of your websites. 
 
-**What if I lock myself out of the Inspry Toolkit interface?**
+**What if I lock myself out of the Agency Toolkit interface?**
 
-We have you covered. Simply go to **'domain.com/wp-admin/admin.php?page=inspry-agency-toolkit&rescue=email'** where **'domain.com'** is the WordPress website root domain and 'email' is the email associated with your WordPress admin user account. This will send a new email to your email address with a link to reset the 'Limit the users who can view the Inspry Toolkit Settings Page' setting. This way all WordPress admin users can access the Inspry Toolkit interface. You can then re-select the users who should be able to access the interface in that setting.
+We have you covered. Simply go to **'domain.com/wp-admin/admin.php?page=inspry-agency-toolkit&rescue=email'** where **'domain.com'** is the WordPress website root domain and 'email' is the email associated with your WordPress admin user account.  This will send a new email to your email address with a link to reset the 'Limit the users who can view the Agency Toolkit Settings Page' setting.  This way all WordPress admin users can access access the Agency Toolkit plugin interface.  You can then re-select the users who should be able to access the interface in that setting.
 
 See an option or tweak that you would find useful? Just email us and let us know. 
 
@@ -76,131 +67,12 @@ Enjoy!
 
 1. Install the plugin through the WordPress repository, upload the zip file via the WordPress Dashboard Plugins page or upload to your website's plugins folder.
 2. Activate the plugin through the Plugin dashboard in WordPress.
-3. Customize to your needs in your WordPress Dashboard's left sidebar under 'Inspry Toolkit'.
+3. Customize to your needs in your WordPress Dashboard's left sidebar under 'Agency Toolkit'.
 
 == Changelog ==
-= 1.0.48 =
-* New: The test mode email and the staging live-payment warning now cover Braintree (Payment Plugins), Payment Plugins for PayPal, Affirm, Katapult, Afterpay, Sezzle, PayTrace, Square and Payment Gateway of Stripe for WooCommerce, besides Stripe, PayPal Payments and Authorize.net. Both now read one shared list, so they always agree. A gateway counts only when its plugin is active and at least one of its payment methods is switched on. NMI keeps test mode in the merchant's NMI account, so it cannot be checked.
-* Fix: The test mode email now reads which PayPal environment PayPal Payments 4.x actually uses, as the staging warning does since 1.0.47. A live site connected to a PayPal sandbox account is now reported. A site on a live PayPal account is no longer reported because the sandbox switch on PayPal's setup screen is on.
-* Fix: The test mode email no longer reports Stripe or Authorize.net when that gateway is switched off.
-* Fix: The alert for a disabled payment gateway now goes to the users chosen for it. It had used the test mode email's list, which is now its fallback.
-* Fix: The test mode, disabled gateway and plugin activation emails skip users who no longer exist. When none are left they go to the next list, then the site's admin email. A list of only deleted users had sent the email to nobody.
-* Fix: The alert for a disabled payment gateway now also covers gateways turned off through the REST API or WP-CLI, and says who, if anyone, was logged in when it happened.
-* Change: Like the test mode email, the disabled gateway alert is not sent from staging copies while Staging protection is on.
-* Fix: On staging copies, the live-payment warning skips a gateway whose plugin is inactive. Its settings stay behind after deactivation and were reported as live.
-* Fix: Turning the test mode check off now removes its 5-minute scheduled task.
-* Fix: The payment checks no longer depend on WordPress 6.7 loading is_plugin_active() outside wp-admin.
-= 1.0.47 =
-* Fix: The staging warning for PayPal Payments 4.x now reads which PayPal environment the plugin actually uses. It had read the sandbox switch on PayPal's setup screen, which can stay off after a sandbox account is connected, so a staging copy correctly on the sandbox was reported as live, and one connected to a live account with that switch on was not reported. Sites on PayPal Payments 3.x are still not checked.
-= 1.0.46 =
-* New: AI readiness, off by default. Adds a Content-Signal line to the robots.txt WordPress builds, saying search engines and AI answer tools may use the site. It says nothing about AI training. Nothing is added when the site has its own robots.txt file, when another plugin already publishes such a line, when the file keeps an AI answer tool off the site, on staging copies, or when the site is hidden from search engines.
-* New: AI readiness can also publish /llms.txt, a short guide to the site for AI assistants: the main menu's pages (the top-level pages when the menu names none), the latest posts and the product categories. Pages kept out of search results in Yoast SEO or Rank Math, password protected pages and account pages are left out. With a membership, course or wholesale plugin, or another SEO plugin, only the home page is listed.
-* New: AI readiness can also publish the business name and logo as structured data on the home page, unless Yoast SEO or Rank Math already does so or another SEO plugin is active.
-* New: The settings REST route can change the AI readiness settings, and a dry run returns what the site would publish. The settings page shows who last changed them that way.
-* Change: These settings describe one site, so they are left out of settings exports and imports.
-* New: A site health REST route for the agency's monitoring, for administrators only. It reports when WP-Cron last ran and whether outgoing email is failing, as counts and times only. To know when cron last ran, the plugin adds one hourly scheduled task that only records when it ran. To know whether email fails, it reads FluentSMTP's email log when FluentSMTP is active (FluentSMTP logs failed emails even with logging off), and otherwise counts sent and failed emails itself.
-= 1.0.45 =
-* New: Staging protection, on by default. On a staging copy, or a site still on its host's temporary address, every page shows a small notice at the bottom for every visitor ("Staging site. This is not the live website."), with a close button that hides it for the rest of the visit. The admin bar gets a coloured STAGING or TEMPORARY label, the browser tab title starts with [STAGING] or [TEMPORARY], and the login screen and wp-admin show a notice. On the live site nothing changes.
-* New: On staging copies, wp-admin warns when a payment gateway (Stripe, Braintree, PayPal Payments, Authorize.net) is in live mode, when WooCommerce Subscriptions is not in staging mode, and when Jetpack is connected.
-* New: Staging is detected from WordPress's environment type (set automatically by Pressable, Kinsta, Pantheon, WordPress.com and LocalWP), from known staging addresses (BigScoots, Rocket.net, Kinsta, Pantheon, SiteGround, and staging., prelaunch., dev. and qa. subdomains), and from two new settings: "Live site domain", which is never treated as staging, and "Addresses marked as staging", for hosts such as WP Engine that do not mark their staging sites. Host temporary addresses (WP Engine, Servebolt, Cloudways, Rocket.net, Pressable and others) are shown as "not the live website" rather than staging, because new live sites use them before launch. The decision uses the address the site is configured with, so a database copied to the live site is never treated as staging.
-* New: WP-CLI command wp inspry-toolkit env with status, mark-staging, unmark-staging and set-live-domain.
-* Change: Staging protection replaces the environment indicator. A development host name entered there is carried over to "Addresses marked as staging" only when it is itself a staging or temporary address (wildcard entries are not carried over), so a site that had entered its own live domain is not marked as staging. The environment indicator's settings are then removed, so going back to 1.0.44 leaves the environment indicator off.
-* New: The settings REST route's response now includes what staging detection decided for the site, under effective.staging.
-* Change: While Staging protection is on, the payment test-mode check no longer emails on staging copies or temporary addresses, where test mode is expected.
-= 1.0.44 =
-* Change: The plugin is now named Inspry Toolkit, after the agency that builds it and runs it on the websites it manages. It has a new logo and the settings page uses Inspry's colors. It was previously named Agency Toolkit.
-* Change: Your settings are not affected. Every setting and its stored value, the settings page address, the REST routes and the plugin's WordPress.org address stay the same. There is nothing to do after updating.
-* Change: The agency footer and login logo settings are untouched. They stay off unless you turn them on, and keep the name, links and logo you entered.
-* Bug Fix: In the Inspry Toolkit Admin Access Reset, an expired link is now reported as an error instead of a success message, and entering an email address that no user has says so instead of saying the link timed out.
-= 1.0.43 =
-* Change: Tested with WordPress 7.2 and PHP 8.6.
-* Change: The settings page scripts no longer use jQuery event shorthand methods, which the jQuery Migrate version in WordPress 7.2 reports as deprecated.
-* Security: "Disable XML-RPC" now refuses every request to xmlrpc.php with a 403. Before, it only switched off the methods that need a login, so the file still answered the ones that need none, including pingback.ping and system.multicall. Requests for Jetpack's connection, which WooCommerce also uses, are still answered, limited to Jetpack's own methods, so Jetpack and the WooCommerce services that rely on it keep working with the setting on. Developers can let another integration through with the agency_toolkit_block_xmlrpc_request filter, which brings the methods that need no login back for that request.
-* Bug Fix: With the environment indicator showing a staging site, the striped line across the top of the admin bar pushed every admin bar item 4 pixels down, out of the bar. The line is now drawn over the top edge of the bar and the items stay in place.
-= 1.0.42 =
-* New: A REST route for the plugin's settings at /wp-json/agency-toolkit/v1/settings. Administrators can read every setting, with an etag and a list of stored values the plugin could not use. Three settings can be changed through it, all at once or not at all, against the etag of a read: "Change admin email address shared in user emails", its address, and "Disable WordPress Admin Email Verification prompt". The "Limit the users who can view the Agency Toolkit Settings Page" setting applies to changes. The route can be removed with the agency_toolkit_settings_rest_enabled filter.
-* Security: The four email address settings (agency footer email, global sender address, the address shared in user emails, and the checksum report address) now accept only a valid address. An invalid address entered on the settings page is refused with a notice and the previous value is kept. "Change admin email address shared in user emails" with no valid address stored now leaves WordPress's own admin email in the notice instead of an empty space, and "Globally change email sender" ignores an invalid stored address instead of making every email fail.
-* Security: Every value written by the settings import now goes through the same cleaning as the settings form, and the import accepts only the plugin's own settings. Before, it accepted any option whose name began with the plugin's prefix.
-* Bug Fix: The settings export now converts the user lists of "Receive email notifications when specific plugins are activated and deactivated" and both WooCommerce payment checks to usernames, as it does for the other user lists. They were exported as user IDs, which point at different users on another site. A settings file made by this version should be imported into this version or later.
-* Change: The settings page now shows WordPress's "Settings saved." notice after a save.
-= 1.0.41 =
-* New: Remove empty entries from the scheduled events list (Performance, off by default). Some plugins, including Kadence Security (formerly Solid Security), leave empty entries behind in the WordPress scheduled events list, which is loaded on every page view and can grow to several megabytes. When enabled, the toolkit removes them whenever the list is saved, and clears any that have already built up. Scheduled events themselves are never changed.
-= 1.0.40 =
-* New: Comment notification recipients (Email Notifications, off by default). Sends the WordPress comment notification emails, both "New comment on your post" and "A new comment is waiting for your approval", including WooCommerce product reviews, to the email addresses entered instead of to the post author and the site's admin email. Editorial notes (WordPress 7.1), pingbacks, trackbacks and other comment types keep their usual recipients. Whether the emails are sent at all is still set under Settings > Discussion. With the setting on but no valid address entered, WordPress's own recipients are kept. The address list is specific to the site and is not included in the settings export; the toggle is.
-* Bug Fix: The backend users summary reported two-factor as available, with enrollment counts, on sites where Kadence Security is active but its Two-Factor module is switched off, deregistered because the separate Two-Factor plugin is installed (where reading the summary could cause a fatal error), or disabled by ITSEC_DISABLE_MODULES. It now reports two-factor as unavailable with the reason "module_inactive", and the settings page notice explains all three states.
-= 1.0.39 =
-* Change: Now requires WordPress 5.7 or later (was 5.5). Sites on an older WordPress keep working on 1.0.38 and are not offered this update.
-* Bug Fix: Maintenance Mode now answers visitors with HTTP 503 and a Retry-After header, the standard for planned downtime. It answered 500, which search engines and uptime monitors read as a broken site.
-* Bug Fix: Maintenance Mode no longer blocks WP-CLI or WordPress's scheduled tasks (WP-Cron). Commands failed and scheduled jobs stopped while it was on.
-* Bug Fix: The inactive administrator list now includes accounts with no registration date on record (imported or migrated accounts). They were skipped before.
-* Improvement: Every setting is now cleaned when the settings form is saved, as WordPress.org requires. What is stored for a valid setting does not change.
-* Improvement: Code changes for WordPress.org's Plugin Check: every file now uses the standard direct-access check, remaining admin text is translatable, and three outputs are escaped. No change in behaviour.
-= 1.0.38 =
-* New: The backend users summary now lists administrator accounts with no recorded activity for a year (username, display name, email address and last-active date), so unused accounts can be reviewed. Activity includes signing in, application password use and WooCommerce REST API key use, and an account that owns a WooCommerce API key, an application password, the Google Site Kit connection or the Jetpack connection is marked so it is not removed by mistake. The list stays empty until activity has been recorded on the site for a full year. Every other part of the summary is still counts only.
-* New: The backend users summary reports whether the Require Two-Factor setting is on.
-* Change: The suggested privacy policy text (Settings > Privacy) now describes the inactive administrator list.
-= 1.0.37 =
-* Bug Fix: Secure the wp-config.php file and Stop User Enumeration no longer raise PHP warnings, or show a permissions error that could not be fixed, on servers that do not use .htaccess (nginx hosts such as Pressable) and under WP-CLI. On those servers the .htaccess rule is skipped because it would have no effect; on Apache and LiteSpeed nothing changes.
-* Bug Fix: Stop User Enumeration now recognises its .htaccess rule when the rule is at the very start of the file, instead of adding it again.
-* Bug Fix: When .htaccess can be written but not read, those two settings no longer add their rule again on every page load. They show the permissions error instead.
-* Bug Fix: Turning Stop User Enumeration off now stops blocking ?author= links. They stayed blank with the setting off.
-* Bug Fix: Turning either setting off now removes its .htaccess rule even when the rule was written with a different site URL or in the older format, and no longer rewrites .htaccess on every page load when nothing changed.
-* Improvement: The Secure wp-config rule now uses the Apache 2.4 directive where available and the older one otherwise, so it no longer depends on mod_access_compat. LiteSpeed servers keep the original rule. Rules already in place are left as they are.
-* Bug Fix: Turning either setting off now also removes the blank lines its .htaccess rule added, instead of leaving them behind every time.
-* Improvement: Deactivating or deleting the plugin now removes its .htaccess rules, so deactivating it also clears a rule a server rejects. Settings are kept, and reactivating adds the rules back.
-= 1.0.36 =
-* Change: Backend users summary (Security) is now on by default. It is switched on once, the first time 1.0.36 loads, on existing sites and new installs alike. Unticking it in the Security settings turns it off, and later updates leave it off. To keep a site off before it updates, run wp option update inspry_toolkit_users_summary 0 first, and do not save the Agency Toolkit settings until 1.0.36 is installed (saving replaces the 0). The summary is still counts only, for administrators only, and nothing is sent off the site.
-* New: The backend users summary's last-active timestamps are included in WordPress's personal data export and erase tools, Settings > Privacy suggests policy text for them, and uninstalling the plugin deletes them. Settings are kept on uninstall, as before.
-* Bug Fix: Stop user enumeration no longer raises a PHP warning on requests without a query string, such as WP-CLI and cron.
-= 1.0.35 =
-* New: Backend users summary (Security, off by default). When enabled, records when each backend user (administrator, shop manager, editor, author, contributor) was last active in the WordPress admin, at most once per hour, and exposes a counts-only summary to administrators at /wp-json/agency-toolkit/v1/users-summary: users by role, last-seen age buckets, application-password holders and Two-Factor enrollment. No usernames or emails are included, and the requesting administrator is excluded from the counts. Two-Factor counts come from Kadence Security when it is active; without it they are reported as unavailable and the settings page says so.
-* Improvement: Function files now follow the WordPress filename convention, using hyphens as word separators. The option loader resolves both the new and legacy filenames, so existing files continue to load unchanged.
-= 1.0.34 =
-* Confirmed: Compatibility with WordPress 7.1.
-* Improvement: Select2 and the Inter font are now bundled with the plugin instead of being loaded from third-party CDNs, so the settings page makes no external requests.
-* Improvement: Script and style versions now follow the plugin version instead of the current time, so browsers can cache them between page loads.
-* Bug Fix: Translation strings now use the "agency-toolkit" text domain so they can be translated. They previously used a domain that did not match the plugin slug.
-* Bug Fix: Prevent a PHP warning on requests where no host header is available, such as WP-CLI and cron.
-* Bug Fix: Escape the admin URLs printed in the settings page header.
-* Security: The settings import and export forms now require a nonce and the manage_options capability. Previously they could be triggered by a forged request against a logged-in administrator.
-* Security: The admin access rescue flow now requires a logged-in user, and starting a reset requires the manage_options capability. Previously the reset email could be triggered anonymously.
-* Bug Fix: The Site Health redirect now stops execution after redirecting, so the page cannot be read by ignoring the redirect.
-* Bug Fix: Imported user lists now contain only user IDs. Previously the exported logins were kept alongside the resolved IDs.
-* Improvement: Scheduled events are cleared on plugin deactivation.
-* Bug Fix: The admin access rescue confirmation notice now shows after the redirect that follows starting a reset. Previously the email was sent but no confirmation appeared.
-
-= 1.0.33 =
-* Feature: Add optional Kadence Security force 2FA setup module.
-
-= 1.0.32 =
-* Bug Fix: Admin email restriction now uses readonly instead of disabled to prevent profile update failures.
-
-= 1.0.31 =
-* Bug Fix: Check for ToolKit Restriction status when displaying admin menu item. Prevents situations where disabling the option still restricted access.
-* Bug Fix: Add new selector for Admin Email input element.
-* Bug Fix: Respect WP_ENVIRONMENT_TYPE environment variable.
-* Confirmed: Compatibility with WordPress 7.0.
-
-= 1.0.30 =
-* Only check for disabled payment gateways in the admin area.
-
-= 1.0.29 =
-* Confirmed: Compatibility with WordPress 6.9.
-
-= 1.0.28 =
-* Bug Fix: Check if WooCommerce is activated before checking for any payment gateways that have been disabled.
-
-= 1.0.27 =
-* Bug Fix: Test mode notifications no longer sent for payment gateways that are deactivated.
-
-= 1.0.26 =
-* New Feature: Receive email notifications when specific plugins are activated and deactivated.
-* New Feature: Receive email notifications for WooCommerce payment gateways switched to test mode. Currently only works with Stripe, Authorize.Net, and PayPal Payments.
-* New Feature: Receive email notifications when WooCommerce payment gateways are disabled.
-
 = 1.0.25 =
 * Security Fix: Only allow settings export for administrators.
-* Confirmed: Compatibility with WordPress 6.8.
+* Confirmed: Compatibility with WordPress 6.7.
 
 = 1.0.24 =
 * Security Fix: Only allow settings import file to change Agency Toolkit settings and not other WordPress settings.
@@ -210,7 +82,7 @@ Enjoy!
 * Confirmed: Compatibility with WordPress 6.7.
 
 = 1.0.22 =
-* Bug Fix: Fixed an issue where admin emails were still being sent to administrators, despite the option being disabled, on sites with WooCommerce installed.
+* Bug Fix: Bug Fix: Fixed an issue where admin emails were still being sent to administrators, despite the option being disabled, on sites with WooCommerce installed.
 
 = 1.0.21 =
 * Bug Fix: Modified the correction from 1.0.20.
