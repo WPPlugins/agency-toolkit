@@ -116,9 +116,97 @@ function inspry_toolkit_email_notification_options_html(){
                                 </select>
                             </div><?php
 
-                        break;?>
+                        break;
 
-                <?php } ?>
+                        case 'enable_plugin_activations_admin_notifications': ?>
+
+                            <div class="atp-form-control inspry_toolkit_enable_plugin_activations_admin_notifications_custom_option">
+                                <label for="">Select Users</label>
+                                <select class="js-select2-multi user" name="inspry_toolkit_enable_plugin_activations_admin_notifications_list[]" multiple="multiple">
+                                    <?php
+                                    $admins = get_users( array( 'role' => 'administrator', 'order' => 'ASC', 'orderby' => 'ID' ) );
+                                    foreach ( $admins as $admin ) {
+                                    ?>
+                                        <option value="<?php echo esc_attr( $admin->ID ); ?>" <?php if ( !empty( get_option( 'inspry_toolkit_enable_plugin_activations_admin_notifications_list' ) ) ) {
+                                                if ( in_array( $admin->ID, get_option( 'inspry_toolkit_enable_plugin_activations_admin_notifications_list' ) ) ) {
+                                                    echo esc_attr( 'selected="selected"' );
+                                                }
+                                            } ?>><?php echo esc_html( $admin->user_login ); ?></option>
+                                    <?php
+                                    }
+                                    ?>
+                                </select>
+                            </div>
+                            <div class="atp-form-control inspry_toolkit_enable_plugin_activations_admin_notifications_custom_option">
+                                <label for="">Select Plugins</label>
+                                <select name="inspry_toolkit_enable_plugin_activations_admin_notifications_plugin_list[]" multiple="multiple" class="js-select2-multi plugin user">
+                                    <?php
+                                        $selcted_plugins = get_option( 'inspry_toolkit_enable_plugin_activations_admin_notifications_plugin_list' );
+                                        
+                                        foreach ( $all_plugins as $key => $val ) {
+
+                                            $plugin_basename = plugin_basename( $key );
+                                            $active = is_plugin_active( $plugin_basename );
+                                            $deactivated_label  = $active ? '' : ' (Deactivated)';
+                                            ?>
+
+                                            <option value="<?php echo esc_attr( $key ); ?>" <?php if ( !empty( $selcted_plugins ) ) {
+                                                        if ( in_array( $key, $selcted_plugins ) ) {
+                                                            echo esc_attr( 'selected="selected"' );
+                                                        }
+                                                    } ?>><?php echo esc_html( $val['Name'] ); ?> <?php echo esc_html( $deactivated_label ); ?>  </option>
+                                        <?php
+                                    }
+                                    ?>
+                                </select>
+                            </div><?php
+
+                        break;
+
+                        case 'payments_test_mode_check': ?>
+
+                            <div class="atp-form-control inspry_toolkit_payments_test_mode_check_custom_option">
+                                <label for="">Select Users</label>
+                                <select class="js-select2-multi user" name="inspry_toolkit_payments_test_mode_check_admin_notifications_list[]" multiple="multiple">
+                                    <?php
+                                    $admins = get_users( array( 'role' => 'administrator', 'order' => 'ASC', 'orderby' => 'ID' ) );
+                                    foreach ( $admins as $admin ) {
+                                    ?>
+                                        <option value="<?php echo esc_attr( $admin->ID ); ?>" <?php if ( !empty( get_option( 'inspry_toolkit_payments_test_mode_check_admin_notifications_list' ) ) ) {
+                                                if ( in_array( $admin->ID, get_option( 'inspry_toolkit_payments_test_mode_check_admin_notifications_list' ) ) ) {
+                                                    echo esc_attr( 'selected="selected"' );
+                                                }
+                                            } ?>><?php echo esc_html( $admin->user_login ); ?></option>
+                                    <?php
+                                    }
+                                    ?>
+                                </select>
+                            </div><?php
+
+                        break;
+
+                        case 'payments_disable_check': ?>
+
+                            <div class="atp-form-control inspry_toolkit_payments_disable_check_custom_option">
+                                <label for="">Select Users</label>
+                                <select class="js-select2-multi user" name="inspry_toolkit_payments_disable_check_admin_notifications_list[]" multiple="multiple">
+                                    <?php
+                                    $admins = get_users( array( 'role' => 'administrator', 'order' => 'ASC', 'orderby' => 'ID' ) );
+                                    foreach ( $admins as $admin ) {
+                                    ?>
+                                        <option value="<?php echo esc_attr( $admin->ID ); ?>" <?php if ( !empty( get_option( 'inspry_toolkit_payments_disable_check_admin_notifications_list' ) ) ) {
+                                                if ( in_array( $admin->ID, get_option( 'inspry_toolkit_payments_disable_check_admin_notifications_list' ) ) ) {
+                                                    echo esc_attr( 'selected="selected"' );
+                                                }
+                                            } ?>><?php echo esc_html( $admin->user_login ); ?></option>
+                                    <?php
+                                    }
+                                    ?>
+                                </select>
+                            </div><?php
+
+                        break;
+                    } ?>
             </div>
         </div>
         <?php }?>

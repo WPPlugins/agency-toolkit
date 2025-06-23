@@ -38,7 +38,7 @@ $toolkit_performance_options = array(
     array( 
         'name' => 'disable_media_comments',
         'description' => 'Disable Media Comments',
-        'details' => ' Removes the comments field from all media attachments to prevent spam.'
+        'details' => 'Removes the comments field from all media attachments to prevent spam.'
 
     ),
     array( 
@@ -133,8 +133,23 @@ $toolkit_email_notification_options = array(
     array( 
         'name' => 'enable_plugin_update_admin_notifications',
         'description' => 'Receive email notifications when specific plugins are updated',
-        'details' => 'Sends an email notification to specified email addresses every time selected plugins are updated.  '
+        'details' => 'Sends an email notification to specified email addresses every time selected plugins are updated.'
         ),
+    array(
+        'name' => 'enable_plugin_activations_admin_notifications',
+        'description' => 'Receive email notifications when specific plugins are activated and deactivated',
+        'details' => 'Sends an email notification to specified email addresses every time selected plugins are activated and deactivated.'
+    ),
+    array(
+        'name' => 'payments_test_mode_check',
+        'description' => 'Check WooCommerce payment gateways for test mode',
+        'details' => 'Checks WooCommerce payment gateways for test mode and sends an email notification to the admin if any are found. Currently only compatible with Stripe, Authorize.Net, and PayPal Payments. Runs every 5 minutes.'
+    ),
+    array(
+        'name' => 'payments_disable_check',
+        'description' => 'Check if WooCommerce payment gateways have been disabled',
+        'details' => 'Checks if any of the WooCommerce payment gateways have been disabled and sends an email notification to the admin if any have been disabled.'
+    ),
  );
 
 $toolkit_options = array( 
@@ -252,6 +267,11 @@ function inspry_toolkit_options_register(){
     register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_development_environment_user_list' );
     register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_development_environment_host_name' );
     register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_manage_development_environment_banner_color' );
+    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_payments_test_mode_check_admin_notifications_list' );
+    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_payments_disable_check_admin_notifications_list' );
+    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_prev_payment_gateways' );
+    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_enable_plugin_activations_admin_notifications_list' );
+    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_enable_plugin_activations_admin_notifications_plugin_list' );
 
 }
 add_action( 'admin_init', 'inspry_toolkit_options_register' );

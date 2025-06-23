@@ -1,10 +1,10 @@
 === Agency Toolkit ===
 Contributors: inspry
 Tags: health, maintenance, disable, email, notification, automatic, revisions, xml-rpc, pingback, trackback, rsd, htaccess
-Tested up to: 6.7.1
+Tested up to: 6.8
 Requires at least: 5.5
 Requires PHP: 7.2
-Stable tag: 1.0.24
+Stable tag: 1.0.26
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -51,7 +51,10 @@ Each setting can be enabled or disabled as needed to keep things light and custo
 * Globally change email sender 
 * Disable WordPress Admin Email Verification prompt 
 * Change admin email address shared in user emails 
-* Receive email notifications when specific plugins are updated 
+* Receive email notifications when specific plugins are updated
+* Receive email notifications when specific plugins are activated and deactivated
+* Receive email notifications for WooCommerce payment gateways set in test mode (only works with Stripe, Authorize.Net, and PayPal Payments)
+* Receive email notifications if WooCommerce payment gateways have been disabled
 
 You can also export and import plugin settings via .json file to ensure you have the same settings across all of your websites. 
 
@@ -70,6 +73,15 @@ Enjoy!
 3. Customize to your needs in your WordPress Dashboard's left sidebar under 'Agency Toolkit'.
 
 == Changelog ==
+= 1.0.26 =
+* New Feature: Receive email notifications when specific plugins are activated and deactivated.
+* New Feature: Receive email notifications for WooCommerce payment gateways switched to test mode. Currently only works with Stripe, Authorize.Net, and PayPal Payments.
+* New Feature: Receive email notifications when WooCommerce payment gateways are disabled.
+
+= 1.0.25 =
+* Security Fix: Only allow settings export for administrators.
+* Confirmed: Compatibility with WordPress 6.8.
+
 = 1.0.24 =
 * Security Fix: Only allow settings import file to change Agency Toolkit settings and not other WordPress settings.
 * Bug Fix: Avoid a PHP warning by checking for an .htaccess file before attempting to read it.
@@ -78,7 +90,7 @@ Enjoy!
 * Confirmed: Compatibility with WordPress 6.7.
 
 = 1.0.22 =
-* Bug Fix: Bug Fix: Fixed an issue where admin emails were still being sent to administrators, despite the option being disabled, on sites with WooCommerce installed.
+* Bug Fix: Fixed an issue where admin emails were still being sent to administrators, despite the option being disabled, on sites with WooCommerce installed.
 
 = 1.0.21 =
 * Bug Fix: Modified the correction from 1.0.20.

@@ -82,9 +82,12 @@ jQuery( document ).ready( function( $ ) {
         'checksum_verification_for_wordpress_core_files',
         'limit_users_modify_admin_email',
         'enable_plugin_update_admin_notifications',
+        'enable_plugin_activations_admin_notifications',
         'disable_admin_notice',
         'manage_environment_indicator',
-        'control_wp_core_updates'
+        'control_wp_core_updates',
+        'payments_test_mode_check',
+        'payments_disable_check',
     ];
 
     // Run function on form change

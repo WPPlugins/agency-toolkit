@@ -8,7 +8,7 @@ if ( ! function_exists( 'add_action' ) ) {
 function inspry_toolkit_process_settings_export() {
 	global $toolkit_performance_options, $toolkit_security_options, $toolkit_email_notification_options, $toolkit_options;
 
-	if ( isset( $_POST['agency_toolkit_export'] ) ) {
+	if ( isset( $_POST['agency_toolkit_export'] ) && current_user_can( 'administrator' ) ) {
 		$export_data = array();
 
 		$toolkit_all_options = array_merge( $toolkit_options, $toolkit_security_options, $toolkit_performance_options, $toolkit_email_notification_options );
