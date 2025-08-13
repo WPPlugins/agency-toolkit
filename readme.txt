@@ -4,7 +4,7 @@ Tags: health, maintenance, disable, email, notification, automatic, revisions, x
 Tested up to: 6.8
 Requires at least: 5.5
 Requires PHP: 7.2
-Stable tag: 1.0.26
+Stable tag: 1.0.27
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -73,6 +73,9 @@ Enjoy!
 3. Customize to your needs in your WordPress Dashboard's left sidebar under 'Agency Toolkit'.
 
 == Changelog ==
+= 1.0.27 =
+* Bug Fix: Test mode notifications no longer sent for payment gateways that are deactivated.
+
 = 1.0.26 =
 * New Feature: Receive email notifications when specific plugins are activated and deactivated.
 * New Feature: Receive email notifications for WooCommerce payment gateways switched to test mode. Currently only works with Stripe, Authorize.Net, and PayPal Payments.

@@ -28,21 +28,27 @@ function inspry_toolkit_check_gateways_and_email_admins() {
     $gateways_in_test = [];
 
     // Stripe
-    $stripe_settings = get_option( 'woocommerce_stripe_settings' );
-    if ( isset( $stripe_settings['testmode'] ) && $stripe_settings['testmode'] === 'yes' ) {
-        $gateways_in_test[] = 'Stripe';
+    if ( is_plugin_active( 'woocommerce-gateway-stripe/woocommerce-gateway-stripe.php' ) ) {
+        $stripe_settings = get_option( 'woocommerce_stripe_settings' );
+        if ( isset( $stripe_settings['testmode'] ) && $stripe_settings['testmode'] === 'yes' ) {
+            $gateways_in_test[] = 'Stripe';
+        }
     }
 
     // PayPal Standard
-    $paypal_settings = get_option( 'woocommerce-ppcp-data-common' );
-    if ( isset( $paypal_settings['use_sandbox'] ) && $paypal_settings['use_sandbox'] === true ) {
-        $gateways_in_test[] = 'PayPal';
+    if ( is_plugin_active( 'woocommerce-paypal-payments/woocommerce-paypal-payments.php' ) ) {
+        $paypal_settings = get_option( 'woocommerce-ppcp-data-common' );
+        if ( isset( $paypal_settings['use_sandbox'] ) && $paypal_settings['use_sandbox'] === true ) {
+            $gateways_in_test[] = 'PayPal';
+        }
     }
 
     // Authorize.Net AIM
-    $auth_settings = get_option( 'woocommerce_authorize_net_cim_credit_card_settings' );
-    if ( isset( $auth_settings['environment'] ) && $auth_settings['environment'] === 'test' ) {
-        $gateways_in_test[] = 'Authorize.net';
+    if ( is_plugin_active( 'woocommerce-gateway-authorize-net-cim/woocommerce-gateway-authorize-net-cim.php' ) ) {
+        $auth_settings = get_option( 'woocommerce_authorize_net_cim_credit_card_settings' );
+        if ( isset( $auth_settings['environment'] ) && $auth_settings['environment'] === 'test' ) {
+            $gateways_in_test[] = 'Authorize.net';
+        }
     }
 
     $last_alert = get_option( 'last_test_mode_gateways', [] );
