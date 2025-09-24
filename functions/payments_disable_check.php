@@ -5,7 +5,6 @@ if ( ! function_exists( 'add_action' ) ) {
 }
 
 // Check for each payment gateway and see if any were disabled fron the last page load
-add_action( 'init', 'inspry_toolkit_check_disabled_payment_gateways' );
 function inspry_toolkit_check_disabled_payment_gateways() {
     // Get all payment gateways
     $gateways = WC_Payment_Gateways::instance()->payment_gateways();
@@ -57,4 +56,9 @@ function inspry_toolkit_check_disabled_payment_gateways() {
             }
         }, 10, 2 );
     }
+}
+
+// Only run if WooCommerce is active
+if ( is_plugin_active( 'woocommerce/woocommerce.php' ) ) {
+    add_action( 'init', 'inspry_toolkit_check_disabled_payment_gateways' );
 }

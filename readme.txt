@@ -4,7 +4,7 @@ Tags: health, maintenance, disable, email, notification, automatic, revisions, x
 Tested up to: 6.8
 Requires at least: 5.5
 Requires PHP: 7.2
-Stable tag: 1.0.27
+Stable tag: 1.0.28
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -73,6 +73,9 @@ Enjoy!
 3. Customize to your needs in your WordPress Dashboard's left sidebar under 'Agency Toolkit'.
 
 == Changelog ==
+= 1.0.28 =
+* Bug Fix: Check if WooCommerce is activated before checking for any payment gateways that have been disabled.
+
 = 1.0.27 =
 * Bug Fix: Test mode notifications no longer sent for payment gateways that are deactivated.
 
