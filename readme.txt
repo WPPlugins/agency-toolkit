@@ -1,10 +1,10 @@
 === Agency Toolkit ===
 Contributors: inspry
 Tags: health, maintenance, disable, email, notification, automatic, revisions, xml-rpc, pingback, trackback, rsd, htaccess
-Tested up to: 6.8
+Tested up to: 6.9
 Requires at least: 5.5
 Requires PHP: 7.2
-Stable tag: 1.0.28
+Stable tag: 1.0.29
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -73,6 +73,9 @@ Enjoy!
 3. Customize to your needs in your WordPress Dashboard's left sidebar under 'Agency Toolkit'.
 
 == Changelog ==
+= 1.0.29 =
+* Confirmed: Compatibility with WordPress 6.9.
+
 = 1.0.28 =
 * Bug Fix: Check if WooCommerce is activated before checking for any payment gateways that have been disabled.
 
