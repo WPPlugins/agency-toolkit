@@ -58,7 +58,7 @@ function inspry_toolkit_check_disabled_payment_gateways() {
     }
 }
 
-// Only run if WooCommerce is active
-if ( is_plugin_active( 'woocommerce/woocommerce.php' ) ) {
+// Only run in admin if WooCommerce is active
+if ( is_admin() && is_plugin_active( 'woocommerce/woocommerce.php' ) ) {
     add_action( 'init', 'inspry_toolkit_check_disabled_payment_gateways' );
 }
