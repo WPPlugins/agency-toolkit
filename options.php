@@ -188,9 +188,9 @@ $toolkit_options = array(
 // Add options menu
 function inspry_toolkit_options_menu_item(){
    
+    $agency_toolkit_restriction_enabled = get_option( 'inspry_toolkit_limit_admins' ) === '1';
     $agency_toolkit_access = get_option( 'inspry_toolkit_limit_admins_list' );
-    if ( is_admin() && ( empty( $agency_toolkit_access ) || in_array( get_current_user_id(), $agency_toolkit_access ) ) ) {
-
+    if ( is_admin() && ( ! $agency_toolkit_restriction_enabled || empty( $agency_toolkit_access ) || ( in_array( get_current_user_id(), $agency_toolkit_access ) ) ) ) {
         $icon_url = plugin_dir_url( __DIR__ ).'agency-toolkit/assets/images/agency-toolkit-white-logo.svg';
         add_menu_page( 'Agency Toolkit Options', 'Agency Toolkit', 'manage_options', 'inspry-agency-toolkit', 'inspry_toolkit_options_page', "$icon_url", 80 );
         add_submenu_page(  'inspry_toolkit_options_page', 'FAQs', 'FAQs', 'manage_options', 'inspry-toolkit-faqs', 'inspry_toolkit_faqs' );

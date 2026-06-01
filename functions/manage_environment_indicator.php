@@ -132,7 +132,11 @@ if ( !function_exists( 'inspry_toolkit_check_server_is_development_or_user_selec
         if ( !$selectedUserList || ( !empty( $selectedUserList ) && !in_array( $currentUserID, $selectedUserList ) ) ) {
             return false;
         }
-        
+
+        if ( wp_get_environment_type() === 'development' ) {
+            return true;
+        }
+
         if ( isset( $_SERVER['HTTP_HOST'] ) ) {
 
             $currentHost = $_SERVER['HTTP_HOST'];

@@ -2,7 +2,7 @@
 /*
 Plugin Name: Agency Toolkit
 Description: Lightweight and modular client site tools to empower your agency.
-Version: 1.0.30
+Version: 1.0.31
 Author: Inspry
 Author URI: https://www.inspry.com/
 License: GPL v2 or later

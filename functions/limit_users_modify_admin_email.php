@@ -18,7 +18,7 @@ function inspry_toolkit_limit_users_modify_admin_email(){
                 ob_start(); ?>
 
                     <script type="text/javascript">
-                            jQuery("#new_admin_email").prop('disabled', true);
+                            jQuery("#new_admin_email, .user-email-wrap #email").prop('disabled', true);
                     </script> <?php
 
                 echo ob_get_clean();
