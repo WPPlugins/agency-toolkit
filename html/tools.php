@@ -28,7 +28,7 @@ function inspry_toolkit_tools_options_html(){
                 </form>
             </div>
         </div>
-        
+
         <div class="atp-form-grid">
             <div class="atp-label atp-max-310">
                 <h3>Export Settings</h3>
@@ -43,7 +43,7 @@ function inspry_toolkit_tools_options_html(){
                 </div>
             </div>
         </div>
-        
+
     </div>
 <?php
-} 
+}

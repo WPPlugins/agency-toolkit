@@ -18,7 +18,7 @@ function inspry_get_wp_config() {
         $config_path  =  dirname( ABSPATH ) . '/wp-config.php';
     }
 
-    // if writeable 
+    // if writeable
     if (!empty($config_path)) {
         return $config_path;
     }

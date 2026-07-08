@@ -15,17 +15,17 @@ if ( ( isset( $_GET[ 'page' ] ) && $_GET[ 'page' ] == 'inspry-agency-toolkit' ) 
 
     function inspry_agency_toolkit_provide_access_to_user(){
 
-        if ( isset( $_GET[ 'rescue' ] ) && !isset( $_GET[ 'rescue_verify' ] ) ) {  
+        if ( isset( $_GET[ 'rescue' ] ) && !isset( $_GET[ 'rescue_verify' ] ) ) {
 
             if ( get_transient( 'iat_access_token' ) !== false ) {
-                
+
                 inspry_agency_custom_admin_notice( 'success', 'Agency Toolkit Admin Access reset email has been sent. Please check your inbox.' );
                 return;
             }
 
             $get_user_email = $_GET[ 'rescue' ];
             $userOBJ = get_user_by( 'email', $get_user_email );
-                
+
             if ( $userOBJ ) {
                 // check user is admin or not
                 if ( in_array( 'administrator', $userOBJ->roles ) ) {
@@ -50,13 +50,13 @@ if ( ( isset( $_GET[ 'page' ] ) && $_GET[ 'page' ] == 'inspry-agency-toolkit' ) 
 
                         inspry_agency_custom_admin_notice( 'success', 'Agency Toolkit Admin Access Reset Mail Sent. Please check your inbox.' );
                     }
-                }        
+                }
             } else {
 
                 inspry_agency_custom_admin_notice( 'error', 'Agency Toolkit Admin Access Reset link has timed out Please try again.' );
             }
-        } else if ( isset($_GET['rescue_verify']) && !isset($_GET['rescue']) ) { 
-            
+        } else if ( isset($_GET['rescue_verify']) && !isset($_GET['rescue']) ) {
+
             if ( get_transient ( 'iat_access_token' ) === false ) {
                 inspry_agency_custom_admin_notice( 'error', 'Agency Toolkit Admin Access Reset link has timed out Please try again.' );
                 return;
@@ -77,7 +77,7 @@ if ( ( isset( $_GET[ 'page' ] ) && $_GET[ 'page' ] == 'inspry-agency-toolkit' ) 
             }
         }
     }
-    add_action( 'init', 'inspry_agency_toolkit_provide_access_to_user' ); 
+    add_action( 'init', 'inspry_agency_toolkit_provide_access_to_user' );
 }
 
 function inspry_agency_custom_admin_notice( $class, $message ) {

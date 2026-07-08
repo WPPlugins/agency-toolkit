@@ -51,9 +51,9 @@ function inspry_toolkit_run_stop_user_emun_rule() {
         // default URL format
         if ( preg_match('/author=([0-9]*)/i', $_SERVER['QUERY_STRING']) ){
             die(  );
-        } 
+        }
         add_filter( 'redirect_canonical', 'inspry_toolkit_check_enum', 10, 2 );
-        
+
         //Disable REST API endpoints to get user details
         add_filter( 'rest_endpoints', function( $endpoints ){
             if ( isset( $endpoints['/wp/v2/users'] ) ) {
@@ -62,18 +62,18 @@ function inspry_toolkit_run_stop_user_emun_rule() {
         } );
     }
     function inspry_toolkit_check_enum( $redirect, $request ) {
-        
+
         // permalink URL format
         if ( preg_match( '/\?author=([0-9]*)(\/*)/i', $request ) ){
             die(  );
         }else{
             return $redirect;
-        } 
+        }
     }
-    
+
    if ( inspry_toolkit_check_user_enumeration_rule() ) {
        // Write the fuke
        inspry_toolkit_stop_user_enumeration_rule();
    }
 }
-add_action( 'init', 'inspry_toolkit_run_stop_user_emun_rule' );   
+add_action( 'init', 'inspry_toolkit_run_stop_user_emun_rule' );

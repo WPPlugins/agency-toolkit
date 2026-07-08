@@ -13,7 +13,7 @@ function inspry_toolkit_maintenance_mode(  )
 
     // Get maintenance mode heading if set in options, otherwise, set a default
     if ( !empty( get_option( "inspry_toolkit_maintenance_mode_heading" ) ) ) {
-        $maintenance_mode_heading = get_option( 
+        $maintenance_mode_heading = get_option(
             "inspry_toolkit_maintenance_mode_heading"
          );
     } else {
@@ -22,7 +22,7 @@ function inspry_toolkit_maintenance_mode(  )
 
     // Get maintenance mode sentence if set in options, otherwise, set a default
     if ( !empty( get_option( "inspry_toolkit_maintenance_mode_sentence" ) ) ) {
-        $maintenance_mode_sentence = get_option( 
+        $maintenance_mode_sentence = get_option(
             "inspry_toolkit_maintenance_mode_sentence"
          );
     } else {

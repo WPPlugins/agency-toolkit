@@ -41,11 +41,11 @@ function inspry_toolkit_email_notification_options_html(){
                     <input type="checkbox" id="<?php echo esc_attr( 'inspry_toolkit_' . $option["name"] ); ?>" name="<?php echo esc_attr( 'inspry_toolkit_' . $option["name"] ); ?>" value="1" <?php checked( 1, get_option( 'inspry_toolkit_' . $option["name"] ), false ); ?> <?php echo esc_html( $checked ); ?> />
                     <label for="<?php echo esc_attr( 'inspry_toolkit_' . $option["name"] ); ?>"> Enabled </label>
                 </div>
-                <?php 
+                <?php
                     switch ( $option['name'] ){
 
                         case 'change_email_sender':?>
-                        
+
                             <div class="atp-form-control inspry_toolkit_change_email_sender_custom_option">
                                 <label for="">Email Sender Address</label>
                                 <input type="email" name="inspry_toolkit_change_email_sender_address" value="<?php echo esc_attr( get_option( 'inspry_toolkit_change_email_sender_address' ) ); ?>" />
@@ -56,7 +56,7 @@ function inspry_toolkit_email_notification_options_html(){
                             </div><?php
 
                         break;
-                        
+
                         case 'change_user_notifications_email':?>
 
                             <div class="atp-form-control inspry_toolkit_change_user_notifications_email_custom_option">
@@ -70,9 +70,9 @@ function inspry_toolkit_email_notification_options_html(){
                                 <?php
                                 } ?>
                             </div><?php
-                        
+
                         break;
-                        
+
                         case 'enable_plugin_update_admin_notifications': ?>
 
                             <div class="atp-form-control inspry_toolkit_enable_plugin_update_admin_notifications_custom_option">
@@ -97,7 +97,7 @@ function inspry_toolkit_email_notification_options_html(){
                                 <select name="inspry_toolkit_enable_plugin_update_admin_notifications_plugin_list[]" multiple="multiple" class="js-select2-multi plugin user">
                                     <?php
                                         $selcted_plugins = get_option( 'inspry_toolkit_enable_plugin_update_admin_notifications_plugin_list' );
-                                        
+
                                         foreach ( $all_plugins as $key => $val ) {
 
                                             $plugin_basename = plugin_basename( $key );
@@ -142,7 +142,7 @@ function inspry_toolkit_email_notification_options_html(){
                                 <select name="inspry_toolkit_enable_plugin_activations_admin_notifications_plugin_list[]" multiple="multiple" class="js-select2-multi plugin user">
                                     <?php
                                         $selcted_plugins = get_option( 'inspry_toolkit_enable_plugin_activations_admin_notifications_plugin_list' );
-                                        
+
                                         foreach ( $all_plugins as $key => $val ) {
 
                                             $plugin_basename = plugin_basename( $key );

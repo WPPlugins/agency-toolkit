@@ -10,7 +10,7 @@ function inspry_toolkit_check_for_wpengine_rule_2() {
     // Rewrite the wp-config file to comment out the file editor lines
     //$wp_config_file_path = ABSPATH . 'wp-config.php';
     $wp_config_file_path = inspry_get_wp_config();
-    
+
     // return if empty
     if (empty( $wp_config_file_path)) {
         return false;
@@ -32,7 +32,7 @@ function inspry_toolkit_write_wpengine_rule_2() {
 
     //$wp_config_file_path = ABSPATH . 'wp-config.php';
     $wp_config_file_path = inspry_get_wp_config();
-    
+
     // return if empty
     if (empty( $wp_config_file_path)) {
         return false;
@@ -63,7 +63,7 @@ function inspry_toolkit_check_user_role(){
     if ( is_admin() && is_user_logged_in() ) {
 
         if ( get_option( 'inspry_toolkit_disable_installs_and_updates' ) == 1 && ! empty( get_option( 'inspry_toolkit_disable_installs_and_updates_list' ) ) ) {
-            
+
             // Check if this admin is included in the array
             if ( !in_array( get_current_user_id(), get_option( 'inspry_toolkit_disable_installs_and_updates_list' ) ) ) {
 

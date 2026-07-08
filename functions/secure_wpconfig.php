@@ -19,7 +19,7 @@ function inspry_toolkit_show_file_error() {
 function inspry_toolkit_write_config_rule() {
 
     $htaccess_file_path = ABSPATH . '.htaccess';
-    
+
     $htaccess_file = fopen( $htaccess_file_path, 'a' );
 
     // Make sure we can write to file

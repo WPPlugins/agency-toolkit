@@ -14,5 +14,5 @@ add_filter( "notify_post_author",  function ( $maybe_notify, $comment_ID ) {
     }
 
     return $maybe_notify;
-    
+
 }, 10, 2);

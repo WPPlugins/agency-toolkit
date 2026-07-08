@@ -8,7 +8,7 @@ if ( ! function_exists( 'add_action' ) ) {
 function inspry_toolkit_manage_environment_indicator() {
 
     if ( is_user_logged_in() ) {
-        
+
         // Provided host name
         $devServerHost = get_option( 'inspry_toolkit_development_environment_host_name' );
 
@@ -50,7 +50,7 @@ function inspry_toolkit_manage_environment_indicator() {
                     return;
                 }
 
-                $admin_bar->add_menu( array( 
+                $admin_bar->add_menu( array(
 
                     'id' => 'staging-environment-indicator',
                     'parent' => null,
@@ -126,7 +126,7 @@ add_action( 'init', 'inspry_toolkit_manage_environment_indicator' );
 
 if ( !function_exists( 'inspry_toolkit_check_server_is_development_or_user_selected' ) ) {
     function inspry_toolkit_check_server_is_development_or_user_selected( $hostName, $selectedUserList ) {
-        
+
         $currentUserID = get_current_user_id();
 
         if ( !$selectedUserList || ( !empty( $selectedUserList ) && !in_array( $currentUserID, $selectedUserList ) ) ) {
@@ -151,18 +151,18 @@ if ( !function_exists( 'inspry_toolkit_check_server_is_development_or_user_selec
         }
 
         if ( $hostName != '' ){
-            
+
             $modifyHostName = str_replace( "*", "", $hostName );
-            
-            if ( ( strpos( $hostName, '*' ) === FALSE && $currentHost === $hostName ) 
+
+            if ( ( strpos( $hostName, '*' ) === FALSE && $currentHost === $hostName )
                 || ( strpos( $hostName, '*' ) !== FALSE && strpos( $currentHost, $modifyHostName ) !== FALSE )
          ) {
                 return true;
             }
-        } 
+        }
 
-        if ( $currentHost == 'localhost' 
-            || strpos( $currentHost, '.dev' ) 
+        if ( $currentHost == 'localhost'
+            || strpos( $currentHost, '.dev' )
             || strpos( $currentHost, '.wpengine.com' )
             || strpos( $currentHost, '.local' )
             || ( strpos( $currentHost, 'dev.' ) !== FALSE )
@@ -171,8 +171,11 @@ if ( !function_exists( 'inspry_toolkit_check_server_is_development_or_user_selec
             || $currentHost == '10.0.0.0'
             || $currentHost == '172.16.0.0'
             || $currentHost == '192.168.0.0'
+             || in_array( wp_get_environment_type(), ['local', 'development', 'staging'] )
      ) {
             return true;
         }
+
+        return false;
     }
 }

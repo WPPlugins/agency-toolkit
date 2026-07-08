@@ -25,10 +25,10 @@ function inspry_toolkit_security_options_html()
             } else {
                 $checked = '';
             }
-            
+
             // Sanitize the string using wp_kses_data() to allow most HTML tags and attributes
             $sanitized_description = wp_kses_data( $option["description"] );
-     
+
             // Display option
         ?>
             <div class="atp-form-grid">

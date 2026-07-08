@@ -33,7 +33,7 @@ function inspry_toolkit_write_wpengine_rule()
 {
     //$wp_config_file_path = ABSPATH . "wp-config.php";
     $wp_config_file_path = inspry_get_wp_config();
-    
+
     // return if empty
     if (empty( $wp_config_file_path)) {
         return false;

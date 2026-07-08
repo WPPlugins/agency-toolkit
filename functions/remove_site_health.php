@@ -38,6 +38,6 @@ function inspry_toolkit_remove_site_health_dashboard(){
 
 // Remove site health from tools menu
 function inspry_toolkit_remove_site_health_tools(){
-    
+
     remove_submenu_page( "tools.php", "site-health.php" );
 }

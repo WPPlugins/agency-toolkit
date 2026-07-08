@@ -27,7 +27,7 @@ function inspry_toolkit_page_header_html() {
                 ?>">
                     <a href="<?php echo admin_url( 'admin.php?page=inspry-agency-toolkit' );?>">Options</a>
                 </li>
-                
+
                 <li class="menu-link <?php
                     if ( $screen->id == 'admin_page_inspry-toolkit-faqs' ) {
                         echo esc_attr( 'active' );

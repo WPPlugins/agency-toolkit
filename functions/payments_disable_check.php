@@ -13,7 +13,7 @@ function inspry_toolkit_check_disabled_payment_gateways() {
     foreach ( $gateways as $gateway_id => $gateway ) {
         // Get the option key for the gateway settings
         $option_key = "woocommerce_{$gateway_id}_settings";
-        
+
         // Set up an action to check if the gateway was disabled
         add_action( "update_option_{$option_key}", function( $old_value, $new_value ) use ( $gateway ) {
             // Check if the 'enabled' setting changed from 'yes' to 'no'

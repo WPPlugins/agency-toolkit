@@ -47,7 +47,7 @@ function inspry_toolkit_general_options_html(){
                     <?php echo esc_html( $checked ); ?> />
                 <label for="<?php echo esc_attr( 'inspry_toolkit_' . $option["name"] ); ?>"> Enabled </label>
             </div>
-            <?php 
+            <?php
                         switch ( $option['name'] ){
 
                             case 'backend_footer':?>
@@ -69,7 +69,7 @@ function inspry_toolkit_general_options_html(){
                     value="<?php echo esc_attr( get_option( 'inspry_toolkit_backend_footer_agency_email' ) ); ?>"
                     placeholder="e.g. support@agency.com" required />
             </div><?php
-                            
+
                             break;
 
                             case 'backend_logo':?>
@@ -138,7 +138,7 @@ function inspry_toolkit_general_options_html(){
             </div><?php
 
                             break;
-                            
+
                             case 'manage_environment_indicator':?>
 
             <div class="atp-form-control inspry_toolkit_manage_environment_indicator_custom_option">
@@ -189,9 +189,9 @@ function inspry_toolkit_general_options_html(){
                     <?php }  ?>
                 </select>
             </div>
-            <?php 
+            <?php
                 break;
-            } 
+            }
             ?>
         </div>
     </div>
