@@ -107,6 +107,12 @@ $toolkit_security_options = array(
         'details' => 'Override the Disable Admin Notices Individually plugin to show all admin notices for specific WordPress users.  Requires the Disable Admin Notices Individually plugin to be installed.'
 
     ),
+    array(
+        'name' => 'kadence_security_force_2fa',
+        'description' => 'Force Two-Factor setup in Kadence Security',
+        'details' => 'Removes the Skip option from the Kadence Security ( formerly Solid Security ) Two-Factor setup prompt and requires an emailed login code until a method is configured.  Applies to all users except user groups excluded from Two-Factor in Kadence Security.  Requires Kadence Security with the Email method enabled.'
+
+    ),
  );
 
 $toolkit_email_notification_options = array(
