@@ -19,7 +19,8 @@ function inspry_toolkit_remove_site_health_dashboard_user(){
                 add_action( "wp_dashboard_setup", "inspry_toolkit_remove_site_health_dashboard" );
 
                 if ( $pagenow == "site-health.php" ) {
-                    wp_redirect( admin_url(  ) );
+                    wp_safe_redirect( admin_url() );
+                    exit;
                 }
             }
         }

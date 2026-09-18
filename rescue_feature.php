@@ -15,7 +15,18 @@ if ( ( isset( $_GET[ 'page' ] ) && $_GET[ 'page' ] == 'inspry-agency-toolkit' ) 
 
     function inspry_agency_toolkit_provide_access_to_user(){
 
+        // The rescue flow exists for an admin who is logged in but locked out of
+        // the toolkit page. Nothing here should be reachable anonymously.
+        if ( ! is_user_logged_in() ) {
+            return;
+        }
+
         if ( isset( $_GET[ 'rescue' ] ) && !isset( $_GET[ 'rescue_verify' ] ) ) {
+
+            // Only admins may start a reset (the target must be an admin too, below).
+            if ( ! current_user_can( 'manage_options' ) ) {
+                return;
+            }
 
             if ( get_transient( 'iat_access_token' ) !== false ) {
 
@@ -23,8 +34,8 @@ if ( ( isset( $_GET[ 'page' ] ) && $_GET[ 'page' ] == 'inspry-agency-toolkit' ) 
                 return;
             }
 
-            $get_user_email = $_GET[ 'rescue' ];
-            $userOBJ = get_user_by( 'email', $get_user_email );
+            $get_user_email = sanitize_email( wp_unslash( $_GET[ 'rescue' ] ) );
+            $userOBJ = $get_user_email ? get_user_by( 'email', $get_user_email ) : false;
 
             if ( $userOBJ ) {
                 // check user is admin or not
@@ -32,7 +43,7 @@ if ( ( isset( $_GET[ 'page' ] ) && $_GET[ 'page' ] == 'inspry-agency-toolkit' ) 
 
                     $email = $userOBJ->user_email;
                     $ID =  $userOBJ->ID;
-                    $random_number = rand( 0000,9999 );
+                    $random_number = wp_rand( 0, PHP_INT_MAX );
                     $token_str = $email.'-'.$ID.'-'.$random_number;
                     $access_token = wp_hash( $token_str, 'inspry-agency-toolkit' );
 
@@ -63,9 +74,9 @@ if ( ( isset( $_GET[ 'page' ] ) && $_GET[ 'page' ] == 'inspry-agency-toolkit' ) 
             }
 
             $access_token = get_transient( 'iat_access_token' );
-            $fetch_access_token = $_GET[ 'rescue_verify' ];
+            $fetch_access_token = sanitize_text_field( wp_unslash( $_GET[ 'rescue_verify' ] ) );
 
-            if ( $access_token === $fetch_access_token ) {
+            if ( is_string( $access_token ) && hash_equals( $access_token, $fetch_access_token ) ) {
 
                 update_option( 'inspry_toolkit_limit_admins_list', [] );
 
@@ -82,13 +93,34 @@ if ( ( isset( $_GET[ 'page' ] ) && $_GET[ 'page' ] == 'inspry-agency-toolkit' ) 
 
 function inspry_agency_custom_admin_notice( $class, $message ) {
 
+    // A locked-out admin who starts a rescue is redirected off the toolkit page
+    // before admin_notices runs, so the notice is stored briefly per user and
+    // shown on the next admin page they land on. Before init the user is not
+    // known yet, so fall back to an in-request notice.
+    if ( did_action( 'init' ) && get_current_user_id() ) {
+        set_transient( 'iat_notice_' . get_current_user_id(), array( $class, $message ), MINUTE_IN_SECONDS );
+        return;
+    }
+
     add_action( 'admin_notices', function() use ( $class, $message ) {
-
-        global $pagenow;
-
-        if ( $pagenow == 'admin.php' ) {
-
-            echo "<div class='notice notice-" . esc_attr( $class ) . " is-dismissible'><p>" . esc_html( $message ) . "</p></div>";
-        }
-    });
+        inspry_agency_render_admin_notice( $class, $message );
+    } );
 }
+
+function inspry_agency_render_admin_notice( $class, $message ) {
+    echo "<div class='notice notice-" . esc_attr( $class ) . " is-dismissible'><p>" . esc_html( $message ) . "</p></div>";
+}
+
+// Show any stored rescue notice once, on whichever admin page comes next
+add_action( 'admin_notices', function () {
+    $user_id = get_current_user_id();
+    if ( ! $user_id ) {
+        return;
+    }
+    $notice = get_transient( 'iat_notice_' . $user_id );
+    if ( ! is_array( $notice ) || count( $notice ) !== 2 ) {
+        return;
+    }
+    delete_transient( 'iat_notice_' . $user_id );
+    inspry_agency_render_admin_notice( $notice[0], $notice[1] );
+} );

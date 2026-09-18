@@ -1,10 +1,10 @@
 === Agency Toolkit ===
 Contributors: inspry
-Tags: health, maintenance, disable, email, notification, automatic, revisions, xml-rpc, pingback, trackback, rsd, htaccess
-Tested up to: 7.0
+Tags: maintenance, security, admin, notifications, xml-rpc
+Tested up to: 7.1
 Requires at least: 5.5
 Requires PHP: 7.2
-Stable tag: 1.0.33
+Stable tag: 1.0.35
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,6 +34,7 @@ Each setting can be enabled or disabled as needed to keep things light and custo
 * Checksum verification for WordPress core files 
 * Limit users who can modify Admin Email Address 
 * Override the [Disable Admin Notices Individually](https://wordpress.org/plugins/disable-admin-notices/plugin) to show all admin notices 
+* Backend users summary: last-seen tracking and a counts-only REST summary of users by role, activity and Two-Factor enrollment (Kadence Security optional) 
 
 **Performance Settings:**
 
@@ -73,6 +74,23 @@ Enjoy!
 3. Customize to your needs in your WordPress Dashboard's left sidebar under 'Agency Toolkit'.
 
 == Changelog ==
+= 1.0.35 =
+* New: Backend users summary (Security, off by default). When enabled, records when each backend user (administrator, shop manager, editor, author, contributor) was last active in the WordPress admin, at most once per hour, and exposes a counts-only summary to administrators at /wp-json/agency-toolkit/v1/users-summary: users by role, last-seen age buckets, application-password holders and Two-Factor enrollment. No usernames or emails are included, and the requesting administrator is excluded from the counts. Two-Factor counts come from Kadence Security when it is active; without it they are reported as unavailable and the settings page says so.
+* Improvement: Function files now follow the WordPress filename convention, using hyphens as word separators. The option loader resolves both the new and legacy filenames, so existing files continue to load unchanged.
+= 1.0.34 =
+* Confirmed: Compatibility with WordPress 7.1.
+* Improvement: Select2 and the Inter font are now bundled with the plugin instead of being loaded from third-party CDNs, so the settings page makes no external requests.
+* Improvement: Script and style versions now follow the plugin version instead of the current time, so browsers can cache them between page loads.
+* Bug Fix: Translation strings now use the "agency-toolkit" text domain so they can be translated. They previously used a domain that did not match the plugin slug.
+* Bug Fix: Prevent a PHP warning on requests where no host header is available, such as WP-CLI and cron.
+* Bug Fix: Escape the admin URLs printed in the settings page header.
+* Security: The settings import and export forms now require a nonce and the manage_options capability. Previously they could be triggered by a forged request against a logged-in administrator.
+* Security: The admin access rescue flow now requires a logged-in user, and starting a reset requires the manage_options capability. Previously the reset email could be triggered anonymously.
+* Bug Fix: The Site Health redirect now stops execution after redirecting, so the page cannot be read by ignoring the redirect.
+* Bug Fix: Imported user lists now contain only user IDs. Previously the exported logins were kept alongside the resolved IDs.
+* Improvement: Scheduled events are cleared on plugin deactivation.
+* Bug Fix: The admin access rescue confirmation notice now shows after the redirect that follows starting a reset. Previously the email was sent but no confirmation appeared.
+
 = 1.0.33 =
 * Feature: Add optional Kadence Security force 2FA setup module.
 

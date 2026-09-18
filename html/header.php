@@ -9,7 +9,7 @@ function inspry_toolkit_page_header_html() {
 ?>
     <div class="atp-header">
         <div class="atp-left-side-header">
-            <a class="atp-logo" href="<?php echo admin_url( 'admin.php?page=inspry-agency-toolkit' );?>">
+            <a class="atp-logo" href="<?php echo esc_url( admin_url( 'admin.php?page=inspry-agency-toolkit' ) );?>">
                 <img src="<?php echo plugin_dir_url(__DIR__) . '/assets/images/agency-toolkit-logo.svg'; ?>" alt=""> Agency Toolkit
             </a>
         </div>
@@ -25,7 +25,7 @@ function inspry_toolkit_page_header_html() {
                         echo '';
                     }
                 ?>">
-                    <a href="<?php echo admin_url( 'admin.php?page=inspry-agency-toolkit' );?>">Options</a>
+                    <a href="<?php echo esc_url( admin_url( 'admin.php?page=inspry-agency-toolkit' ) );?>">Options</a>
                 </li>
 
                 <li class="menu-link <?php
@@ -35,7 +35,7 @@ function inspry_toolkit_page_header_html() {
                         echo '';
                     }
                 ?>" >
-                    <a href="<?php echo admin_url( 'admin.php?page=inspry-toolkit-faqs' );?>">FAQs</a>
+                    <a href="<?php echo esc_url( admin_url( 'admin.php?page=inspry-toolkit-faqs' ) );?>">FAQs</a>
                 </li>
             </ul>
         </div>

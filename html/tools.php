@@ -23,7 +23,8 @@ function inspry_toolkit_tools_options_html(){
                     </div>
                     <div>
                         <input type="hidden" name="inspry_toolkit_action" value="import_settings" />
-                        <?php submit_button(__('Import Settings'), 'secondary', 'agency_toolkit_import', false); ?>
+                        <?php wp_nonce_field( 'agency_toolkit_import', 'agency_toolkit_import_nonce' ); ?>
+                        <?php submit_button( __( 'Import Settings', 'agency-toolkit' ), 'secondary', 'agency_toolkit_import', false ); ?>
                     </div>
                 </form>
             </div>
@@ -38,7 +39,8 @@ function inspry_toolkit_tools_options_html(){
                 <div>
                     <form method="post">
                         <input type="hidden" name="inspry_toolkit__action" value="export_settings" />
-                        <?php submit_button(__('Export Settings'), 'secondary', 'agency_toolkit_export', false); ?>
+                        <?php wp_nonce_field( 'agency_toolkit_export', 'agency_toolkit_export_nonce' ); ?>
+                        <?php submit_button( __( 'Export Settings', 'agency-toolkit' ), 'secondary', 'agency_toolkit_export', false ); ?>
                     </form>
                 </div>
             </div>

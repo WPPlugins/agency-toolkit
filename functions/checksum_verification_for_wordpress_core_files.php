@@ -10,7 +10,7 @@ add_action( 'cron_called', 'inspry_toolkit_verify_files' );
 add_filter( 'cron_schedules', function ( $schedules ) {
 	$schedules['three_minute'] = [
 		'interval' => 180,
-		'display'  => __( 'three Minute', 'inspry-toolkit' ),
+		'display'  => __( 'three Minute', 'agency-toolkit' ),
 	];
 	return $schedules;
 } );

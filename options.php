@@ -113,6 +113,12 @@ $toolkit_security_options = array(
         'details' => 'Removes the Skip option from the Kadence Security ( formerly Solid Security ) Two-Factor setup prompt and requires an emailed login code until a method is configured.  Applies to all users except user groups excluded from Two-Factor in Kadence Security.  Requires Kadence Security with the Email method enabled.'
 
     ),
+    array(
+        'name' => 'users_summary',
+        'description' => 'Backend users summary: counts, last seen and Two-Factor enrollment',
+        'details' => 'Records when each backend user (administrator, shop manager, editor, author, contributor) was last active in the WordPress admin, at most once per hour, and exposes a counts-only summary to administrators at /wp-json/agency-toolkit/v1/users-summary: users by role, last-seen age buckets and Two-Factor enrollment.  No usernames or emails are included.  Two-Factor counts require Kadence Security; without it they are reported as unavailable.  Disabling this setting stops collection; timestamps already recorded remain in user meta until the user is deleted.'
+
+    ),
  );
 
 $toolkit_email_notification_options = array(
@@ -203,7 +209,7 @@ function inspry_toolkit_options_menu_item(){
     } else {
 
         if ( isset( $_GET[ 'page' ] )  && $_GET[ 'page' ] == 'inspry-agency-toolkit' ) {
-            wp_redirect( admin_url() );
+            wp_safe_redirect( admin_url() );
             exit;
         }
 
@@ -288,19 +294,23 @@ function inspry_toolkit_options_page_enqueue( $hook ){
 	if( $hook == 'toplevel_page_inspry-agency-toolkit' || $hook == 'admin_page_inspry-toolkit-faqs' ){
 
 		wp_enqueue_media();
-        wp_register_script( 'inspry_toolkit_select2_full', 'https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js', array( 'jquery' ), time() );
+
+		$plugin_version  = INSPRY_TOOLKIT_CURRENT_VERSION;
+		$select2_version = '4.1.0-rc.0';
+
+		wp_register_script( 'inspry_toolkit_select2_full', plugins_url( 'assets/lib/select2/select2.min.js', __FILE__ ), array( 'jquery' ), $select2_version );
 		wp_enqueue_script( 'inspry_toolkit_select2_full' );
 
-		wp_register_script( 'inspry_toolkit_options_page_script', plugins_url( 'assets/js/options-page-script.js', __FILE__ ), array( 'jquery' ), time() );
+		wp_register_script( 'inspry_toolkit_options_page_script', plugins_url( 'assets/js/options-page-script.js', __FILE__ ), array( 'jquery', 'inspry_toolkit_select2_full' ), $plugin_version );
 		wp_enqueue_script( 'inspry_toolkit_options_page_script' );
 
-		wp_register_script( 'inspry_toolkit_form_validation_script', plugins_url( 'assets/js/form-validation-script.js', __FILE__ ), array( 'jquery' ), time(), true );
+		wp_register_script( 'inspry_toolkit_form_validation_script', plugins_url( 'assets/js/form-validation-script.js', __FILE__ ), array( 'jquery', 'inspry_toolkit_select2_full' ), $plugin_version, true );
 		wp_enqueue_script( 'inspry_toolkit_form_validation_script' );
 
-        wp_register_style( 'inspry_toolkit_select2_min', 'https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css' , false, time() );
+		wp_register_style( 'inspry_toolkit_select2_min', plugins_url( 'assets/lib/select2/select2.min.css', __FILE__ ), array(), $select2_version );
 		wp_enqueue_style( 'inspry_toolkit_select2_min' );
 
-		wp_register_style( 'inspry_toolkit_options_page_style', plugins_url( 'assets/css/options-page-style.css', __FILE__ ) , false, time() );
+		wp_register_style( 'inspry_toolkit_options_page_style', plugins_url( 'assets/css/options-page-style.css', __FILE__ ), array( 'inspry_toolkit_select2_min' ), $plugin_version );
 		wp_enqueue_style( 'inspry_toolkit_options_page_style' );
 	}
 }

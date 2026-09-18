@@ -1,12 +1,16 @@
 <?php
 /*
 Plugin Name: Agency Toolkit
+Plugin URI: https://wordpress.org/plugins/agency-toolkit/
 Description: Lightweight and modular client site tools to empower your agency.
-Version: 1.0.33
+Version: 1.0.35
+Requires at least: 5.5
+Requires PHP: 7.2
 Author: Inspry
 Author URI: https://www.inspry.com/
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: agency-toolkit
 */
 
 // Standard WP check if direct
@@ -20,6 +24,14 @@ register_activation_hook( __FILE__, 'inspry_toolkit_activation' );
 function inspry_toolkit_activation() {
 	// Set transient
 	set_transient( 'inspry_toolkit_activation_notification', true, 5 );
+}
+
+// Clear our scheduled events on deactivation so nothing is left orphaned in wp-cron
+register_deactivation_hook( __FILE__, 'inspry_toolkit_deactivation' );
+
+function inspry_toolkit_deactivation() {
+	wp_clear_scheduled_hook( 'cron_called' );
+	wp_clear_scheduled_hook( 'check_gateway_test_mode_event' );
 }
 
 // Add the activation notificaton
@@ -82,8 +94,18 @@ foreach ( $toolkit_all_options as $option ) {
 	if ( get_option( 'inspry_toolkit_' . $option['name'] ) == 1 ) {
 		// Exclude limit admins file since there is none
 		if ( $option['name'] != 'limit_admins' ) {
-			// Include the file that option is located in
-			include plugin_dir_path( __FILE__ ) . 'functions/' . $option['name'] . '.php';
+			// Include the file that option is located in. Filenames follow the
+			// WordPress standard of hyphens as word separators; files not yet
+			// renamed still use the option name verbatim, so fall back to that.
+			$option_file = plugin_dir_path( __FILE__ ) . 'functions/' .
+				str_replace( '_', '-', $option['name'] ) . '.php';
+
+			if ( ! file_exists( $option_file ) ) {
+				$option_file = plugin_dir_path( __FILE__ ) . 'functions/' .
+					$option['name'] . '.php';
+			}
+
+			include $option_file;
 		}
 
 		// Set Default Host In Manage Environment Indicator
@@ -122,7 +144,7 @@ foreach ( $toolkit_all_options as $option ) {
 									'admin.php?page=inspry-agency-toolkit'
 								),
 								'meta'   => array(
-									'title' => __( 'Production', 'inspry-toolkit' ), // This title will show on hover
+									'title' => __( 'Production', 'agency-toolkit' ), // This title will show on hover
 								),
 							)
 						);
@@ -147,7 +169,13 @@ foreach ( $toolkit_all_options as $option ) {
 			}
 		}
 	} else {
-		// Check for hard-coded options that we need to disable
+		// Check for hard-coded options that we need to disable.
+		//
+		// NOTE: unlike the option-driven include above, these three paths are
+		// hard-coded, so the hyphen/underscore fallback does NOT cover them.
+		// When these files are renamed to the WordPress convention, update the
+		// literals here in the same commit or the disable behaviour silently
+		// stops loading.
 		if ( $option['name'] == 'secure_wpconfig' ) {
 			// Include the disable function file
 			include plugin_dir_path( __FILE__ ) .

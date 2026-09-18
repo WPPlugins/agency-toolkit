@@ -89,7 +89,7 @@ function inspry_toolkit_security_options_html()
                                     if ( $timestamp ) {
                                         echo sprintf(
                                             '%s: %s',
-                                            esc_html__( 'Next Run', 'inspry-toolkit' ),
+                                            esc_html__( 'Next Run', 'agency-toolkit' ),
                                             esc_html( date_i18n( 'm-d-Y h:i:s a', $timestamp + get_option( 'gmt_offset' ) * 3600 ) )
                                         );
                                     }

@@ -55,10 +55,10 @@ function inspry_toolkit_manage_environment_indicator() {
                     'id' => 'staging-environment-indicator',
                     'parent' => null,
                     'group' => null,
-                    'title' => esc_html__( 'Staging', 'inspry-toolkit' ), // Escape the title
+                    'title' => esc_html__( 'Staging', 'agency-toolkit' ), // Escape the title
                     'href' => admin_url( 'admin.php?page=inspry-agency-toolkit' ),
                     'meta' => [
-                        'title' => esc_html__( 'Staging', 'inspry-toolkit' ), // Escape the title
+                        'title' => esc_html__( 'Staging', 'agency-toolkit' ), // Escape the title
                     ]
                  ) );
 
@@ -139,15 +139,20 @@ if ( !function_exists( 'inspry_toolkit_check_server_is_development_or_user_selec
 
         if ( isset( $_SERVER['HTTP_HOST'] ) ) {
 
-            $currentHost = $_SERVER['HTTP_HOST'];
+            $currentHost = sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) );
 
         } elseif ( isset( $_SERVER['SERVER_NAME'] ) ) {
 
-            $currentHost = $_SERVER['SERVER_NAME'];
+            $currentHost = sanitize_text_field( wp_unslash( $_SERVER['SERVER_NAME'] ) );
+
+        } elseif ( isset( $_SERVER['VIRTUAL_HOST'] ) ) {
+
+            $currentHost = sanitize_text_field( wp_unslash( $_SERVER['VIRTUAL_HOST'] ) );
 
         } else {
 
-            $currentHost = $_SERVER['VIRTUAL_HOST'];
+            // No host available (WP-CLI, cron). Fall back to the environment type check above.
+            $currentHost = '';
         }
 
         if ( $hostName != '' ){
