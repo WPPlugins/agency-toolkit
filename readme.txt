@@ -4,7 +4,7 @@ Tags: maintenance, security, admin, notifications, xml-rpc
 Tested up to: 7.1
 Requires at least: 5.5
 Requires PHP: 7.2
-Stable tag: 1.0.35
+Stable tag: 1.0.36
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -74,6 +74,10 @@ Enjoy!
 3. Customize to your needs in your WordPress Dashboard's left sidebar under 'Agency Toolkit'.
 
 == Changelog ==
+= 1.0.36 =
+* Change: Backend users summary (Security) is now on by default. It is switched on once, the first time 1.0.36 loads, on existing sites and new installs alike. Unticking it in the Security settings turns it off, and later updates leave it off. To keep a site off before it updates, run wp option update inspry_toolkit_users_summary 0 first, and do not save the Agency Toolkit settings until 1.0.36 is installed (saving replaces the 0). The summary is still counts only, for administrators only, and nothing is sent off the site.
+* New: The backend users summary's last-active timestamps are included in WordPress's personal data export and erase tools, Settings > Privacy suggests policy text for them, and uninstalling the plugin deletes them. Settings are kept on uninstall, as before.
+* Bug Fix: Stop user enumeration no longer raises a PHP warning on requests without a query string, such as WP-CLI and cron.
 = 1.0.35 =
 * New: Backend users summary (Security, off by default). When enabled, records when each backend user (administrator, shop manager, editor, author, contributor) was last active in the WordPress admin, at most once per hour, and exposes a counts-only summary to administrators at /wp-json/agency-toolkit/v1/users-summary: users by role, last-seen age buckets, application-password holders and Two-Factor enrollment. No usernames or emails are included, and the requesting administrator is excluded from the counts. Two-Factor counts come from Kadence Security when it is active; without it they are reported as unavailable and the settings page says so.
 * Improvement: Function files now follow the WordPress filename convention, using hyphens as word separators. The option loader resolves both the new and legacy filenames, so existing files continue to load unchanged.

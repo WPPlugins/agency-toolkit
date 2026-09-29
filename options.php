@@ -116,7 +116,7 @@ $toolkit_security_options = array(
     array(
         'name' => 'users_summary',
         'description' => 'Backend users summary: counts, last seen and Two-Factor enrollment',
-        'details' => 'Records when each backend user (administrator, shop manager, editor, author, contributor) was last active in the WordPress admin, at most once per hour, and exposes a counts-only summary to administrators at /wp-json/agency-toolkit/v1/users-summary: users by role, last-seen age buckets and Two-Factor enrollment.  No usernames or emails are included.  Two-Factor counts require Kadence Security; without it they are reported as unavailable.  Disabling this setting stops collection; timestamps already recorded remain in user meta until the user is deleted.'
+        'details' => 'Records when each backend user (administrator, shop manager, editor, author, contributor) was last active in the WordPress admin, at most once per hour, and exposes a counts-only summary to administrators at /wp-json/agency-toolkit/v1/users-summary: users by role, last-seen age buckets and Two-Factor enrollment.  No usernames or emails are included.  Two-Factor counts require Kadence Security; without it they are reported as unavailable.  On by default since 1.0.36.  Disabling this setting stops collection; timestamps already recorded remain in user meta until the user is deleted.'
 
     ),
  );

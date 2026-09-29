@@ -3,7 +3,7 @@
 Plugin Name: Agency Toolkit
 Plugin URI: https://wordpress.org/plugins/agency-toolkit/
 Description: Lightweight and modular client site tools to empower your agency.
-Version: 1.0.35
+Version: 1.0.36
 Requires at least: 5.5
 Requires PHP: 7.2
 Author: Inspry
@@ -64,6 +64,9 @@ require plugin_dir_path( __FILE__ ) . 'rescue_feature.php';
 // Include Common Funcitons
 require plugin_dir_path( __FILE__ ) . 'common_functions.php';
 
+// Privacy export/erase for the users summary; always loaded, the data outlives the setting
+require plugin_dir_path( __FILE__ ) . 'privacy.php';
+
 // Include the options page file
 require plugin_dir_path( __FILE__ ) . 'options.php';
 require plugin_dir_path( __FILE__ ) . 'html/header.php';
@@ -79,6 +82,47 @@ require plugin_dir_path( __FILE__ ) . 'tools.php';
 $plugin_data    = get_file_data( __FILE__, array( 'Version' => 'Version' ), false );
 $plugin_version = $plugin_data['Version'];
 define( 'INSPRY_TOOLKIT_CURRENT_VERSION', $plugin_version );
+
+/**
+ * Turn the backend users summary on by default, once.
+ *
+ * It shipped off by default in 1.0.35, and the settings form stores an empty
+ * value for every unticked box, so a stored "off" almost always means only
+ * that the form was saved. (The exception, a site that switched it on and off
+ * again before 1.0.36, is accepted.) The first load of 1.0.36 (or of a new
+ * install) therefore switches it on and records that it did. From then on the
+ * checkbox is the only authority: a site that unticks it stays off, through
+ * this and every later update.
+ *
+ * To keep a site off before it updates, store an explicit 0 first
+ * (wp option update inspry_toolkit_users_summary 0) and do not save the
+ * toolkit settings form until 1.0.36 is installed: the form stores an empty
+ * value for an unticked box, never 0, so saving it would replace the 0.
+ *
+ * @return void
+ */
+function inspry_toolkit_apply_users_summary_default() {
+	// No options table yet while WordPress itself is being installed.
+	if ( function_exists( 'wp_installing' ) && wp_installing() ) {
+		return;
+	}
+
+	if ( get_option( 'inspry_toolkit_users_summary_default_applied' ) ) {
+		return;
+	}
+
+	$current  = get_option( 'inspry_toolkit_users_summary' );
+	$declined = ( 0 === $current || '0' === $current );
+
+	if ( ! $declined && 1 != $current ) { // phpcs:ignore Universal.Operators.StrictComparisons.LooseNotEqual -- stored as "1" or 1.
+		update_option( 'inspry_toolkit_users_summary', 1 );
+	}
+
+	update_option( 'inspry_toolkit_users_summary_default_applied', 1 );
+}
+
+// Before the loop below, so the summary loads on this same request.
+inspry_toolkit_apply_users_summary_default();
 
 $toolkit_all_options = array_merge(
 	$toolkit_options,

@@ -49,7 +49,8 @@ function inspry_toolkit_run_stop_user_emun_rule() {
     if ( !is_admin() ) {
 
         // default URL format
-        if ( preg_match('/author=([0-9]*)/i', $_SERVER['QUERY_STRING']) ){
+        // QUERY_STRING is not set under WP-CLI or cron.
+        if ( isset( $_SERVER['QUERY_STRING'] ) && preg_match('/author=([0-9]*)/i', $_SERVER['QUERY_STRING']) ){
             die(  );
         }
         add_filter( 'redirect_canonical', 'inspry_toolkit_check_enum', 10, 2 );
