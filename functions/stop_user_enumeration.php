@@ -18,14 +18,10 @@ function inspry_toolkit_show_error() {
 // Set up write to file rule function
 function inspry_toolkit_stop_user_enumeration_rule() {
 
-    $htaccess_file_path = ABSPATH . '.htaccess';
-    $htaccess_file = fopen( $htaccess_file_path, 'a' );
     $site_url = site_url(  );
-    // Make sure we can write to file
-    if ( $htaccess_file && is_writable( $htaccess_file_path )  ) {
-        fwrite( $htaccess_file, "\n\n" . '# AGENCY TOOLKIT - STOP USER ENUM' . "\n" . '<IfModule mod_rewrite.c>' . "\n" . 'RewriteCond %{REQUEST_URI}  ^/$' . "\n" . 'RewriteCond %{QUERY_STRING} ^/?author=([0-9]*)' . "\n" . 'RewriteRule ^(.*)$ ' . $site_url . '? [L,R=301]' . "\n" . '</IfModule>' );
-        fclose( $htaccess_file );
-    } else {
+    $rule = "\n\n" . '# AGENCY TOOLKIT - STOP USER ENUM' . "\n" . '<IfModule mod_rewrite.c>' . "\n" . 'RewriteCond %{REQUEST_URI}  ^/$' . "\n" . 'RewriteCond %{QUERY_STRING} ^/?author=([0-9]*)' . "\n" . 'RewriteRule ^(.*)$ ' . $site_url . '? [L,R=301]' . "\n" . '</IfModule>';
+
+    if ( ! inspry_toolkit_htaccess_append( $rule ) ) {
         add_action( 'admin_notices', 'inspry_toolkit_show_error' );
     }
 }
@@ -33,10 +29,9 @@ function inspry_toolkit_stop_user_enumeration_rule() {
 // Set up function to check for the rule
 function inspry_toolkit_check_user_enumeration_rule() {
 
-    $htaccess_file_path = ABSPATH . '.htaccess';
     $htaccess_search_for = '# AGENCY TOOLKIT - STOP USER ENUM';
-    $htaccess_file = file_get_contents( $htaccess_file_path );
-    if ( strpos( $htaccess_file, $htaccess_search_for ) == false ) {
+    $htaccess_file = inspry_toolkit_htaccess_read();
+    if ( strpos( $htaccess_file, $htaccess_search_for ) === false ) {
         return true;
     } else {
         return false;
@@ -72,7 +67,8 @@ function inspry_toolkit_run_stop_user_emun_rule() {
         }
     }
 
-   if ( inspry_toolkit_check_user_enumeration_rule() ) {
+   // The PHP checks above always run; the .htaccess rule only where it can take effect.
+   if ( inspry_toolkit_htaccess_applies() && inspry_toolkit_check_user_enumeration_rule() ) {
        // Write the fuke
        inspry_toolkit_stop_user_enumeration_rule();
    }

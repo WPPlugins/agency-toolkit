@@ -4,7 +4,7 @@ Tags: maintenance, security, admin, notifications, xml-rpc
 Tested up to: 7.1
 Requires at least: 5.5
 Requires PHP: 7.2
-Stable tag: 1.0.36
+Stable tag: 1.0.37
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -74,6 +74,15 @@ Enjoy!
 3. Customize to your needs in your WordPress Dashboard's left sidebar under 'Agency Toolkit'.
 
 == Changelog ==
+= 1.0.37 =
+* Bug Fix: Secure the wp-config.php file and Stop User Enumeration no longer raise PHP warnings, or show a permissions error that could not be fixed, on servers that do not use .htaccess (nginx hosts such as Pressable) and under WP-CLI. On those servers the .htaccess rule is skipped because it would have no effect; on Apache and LiteSpeed nothing changes.
+* Bug Fix: Stop User Enumeration now recognises its .htaccess rule when the rule is at the very start of the file, instead of adding it again.
+* Bug Fix: When .htaccess can be written but not read, those two settings no longer add their rule again on every page load. They show the permissions error instead.
+* Bug Fix: Turning Stop User Enumeration off now stops blocking ?author= links. They stayed blank with the setting off.
+* Bug Fix: Turning either setting off now removes its .htaccess rule even when the rule was written with a different site URL or in the older format, and no longer rewrites .htaccess on every page load when nothing changed.
+* Improvement: The Secure wp-config rule now uses the Apache 2.4 directive where available and the older one otherwise, so it no longer depends on mod_access_compat. LiteSpeed servers keep the original rule. Rules already in place are left as they are.
+* Bug Fix: Turning either setting off now also removes the blank lines its .htaccess rule added, instead of leaving them behind every time.
+* Improvement: Deactivating or deleting the plugin now removes its .htaccess rules, so deactivating it also clears a rule a server rejects. Settings are kept, and reactivating adds the rules back.
 = 1.0.36 =
 * Change: Backend users summary (Security) is now on by default. It is switched on once, the first time 1.0.36 loads, on existing sites and new installs alike. Unticking it in the Security settings turns it off, and later updates leave it off. To keep a site off before it updates, run wp option update inspry_toolkit_users_summary 0 first, and do not save the Agency Toolkit settings until 1.0.36 is installed (saving replaces the 0). The summary is still counts only, for administrators only, and nothing is sent off the site.
 * New: The backend users summary's last-active timestamps are included in WordPress's personal data export and erase tools, Settings > Privacy suggests policy text for them, and uninstalling the plugin deletes them. Settings are kept on uninstall, as before.

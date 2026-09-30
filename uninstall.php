@@ -3,8 +3,9 @@
  * Uninstall: remove the personal data the backend users summary recorded.
  *
  * Only the last-seen timestamps (user meta) and the observation start date are
- * removed. Settings are kept, as they always have been, so a reinstall keeps
- * the site's choices, including a declined users summary.
+ * removed, plus any .htaccess rules still in place (deactivation normally
+ * removed them already). Settings are kept, as they always have been, so a
+ * reinstall keeps the site's choices, including a declined users summary.
  *
  * @package Agency_Toolkit
  */
@@ -12,6 +13,10 @@
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit();
 }
+
+// The plugin is not loaded during uninstall; the helpers have no side effects.
+require_once __DIR__ . '/common_functions.php';
+inspry_toolkit_htaccess_remove_rules();
 
 // User meta is network-wide, so one call covers every site.
 delete_metadata( 'user', 0, 'inspry_toolkit_last_seen', '', true );

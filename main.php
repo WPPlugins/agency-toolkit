@@ -3,7 +3,7 @@
 Plugin Name: Agency Toolkit
 Plugin URI: https://wordpress.org/plugins/agency-toolkit/
 Description: Lightweight and modular client site tools to empower your agency.
-Version: 1.0.36
+Version: 1.0.37
 Requires at least: 5.5
 Requires PHP: 7.2
 Author: Inspry
@@ -26,12 +26,13 @@ function inspry_toolkit_activation() {
 	set_transient( 'inspry_toolkit_activation_notification', true, 5 );
 }
 
-// Clear our scheduled events on deactivation so nothing is left orphaned in wp-cron
+// Clear our scheduled events and .htaccess rules on deactivation so nothing is left behind
 register_deactivation_hook( __FILE__, 'inspry_toolkit_deactivation' );
 
 function inspry_toolkit_deactivation() {
 	wp_clear_scheduled_hook( 'cron_called' );
 	wp_clear_scheduled_hook( 'check_gateway_test_mode_event' );
+	inspry_toolkit_htaccess_remove_rules();
 }
 
 // Add the activation notificaton
