@@ -2,8 +2,10 @@
 /**
  * Backend users summary.
  *
- * Records when each backend user was last active in wp-admin and exposes an
- * aggregate, counts-only summary over the REST API for administrators.
+ * Records when each backend user was last active in wp-admin and exposes a
+ * summary over the REST API for administrators. The summary is counts only,
+ * with one exception: administrator accounts with no recorded activity for a
+ * year are listed by name, so someone can ask whether they are still needed.
  *
  * Loaded only when the "users_summary" option is enabled, so nothing in this
  * file runs on sites that have not enabled the setting. Degrades without
@@ -162,12 +164,294 @@ function inspry_toolkit_users_summary_two_factor_missing_reason() {
 }
 
 /**
+ * Days without recorded activity before an administrator is listed as inactive.
+ *
+ * @return int
+ */
+function inspry_toolkit_users_summary_inactive_days() {
+	return 365;
+}
+
+/**
+ * When activity on this site started being recorded, as a Unix timestamp.
+ *
+ * Two recorders exist: Kadence Security stamps every logged-in request (user
+ * meta itsec_user_activity_last_seen) from the day it was first activated, and
+ * this plugin stamps wp-admin visits from the day the summary was switched on.
+ * The earlier start wins. Kadence's date is its FIRST activation and survives
+ * a later deactivation, so a long period with it switched off leaves a gap this
+ * cannot see; the list is a prompt to ask, never a verdict.
+ *
+ * @return int Timestamp, or 0 when nothing has been recording.
+ */
+function inspry_toolkit_users_summary_history_since() {
+	$starts  = array();
+	$toolkit = (int) get_option( 'inspry_toolkit_last_seen_since' );
+
+	if ( $toolkit > 0 ) {
+		$starts[] = $toolkit;
+	}
+
+	// Through Kadence's own settings API, which is also correct on multisite.
+	if ( class_exists( 'ITSEC_Lib_User_Activity' ) && class_exists( 'ITSEC_Modules' ) && method_exists( 'ITSEC_Modules', 'get_setting' ) ) {
+		try {
+			$kadence = (int) ITSEC_Modules::get_setting( 'global', 'activation_timestamp' );
+		} catch ( \Throwable $e ) {
+			$kadence = 0;
+		}
+
+		if ( $kadence > 0 ) {
+			$starts[] = $kadence;
+		}
+	}
+
+	return $starts ? min( $starts ) : 0;
+}
+
+/**
+ * When each WooCommerce REST API key owner's keys were last used.
+ *
+ * A key is used by an integration, not a person, and nothing else records it:
+ * without this an account that exists only to own a live integration reads as
+ * abandoned, and removing it breaks the integration.
+ *
+ * @return array User ID => Unix timestamp of the latest use (0 = never used).
+ *               Empty when WooCommerce is not active or has no keys table.
+ */
+function inspry_toolkit_users_summary_woo_key_owners() {
+	global $wpdb;
+
+	// Keys of a deactivated WooCommerce do not work, so they are not activity.
+	if ( ! class_exists( 'WooCommerce' ) ) {
+		return array();
+	}
+
+	$table = $wpdb->prefix . 'woocommerce_api_keys';
+
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- read-only existence check, once per summary request.
+	if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $table ) ) ) !== $table ) {
+		return array();
+	}
+
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- no user input; the table name is built from $wpdb->prefix.
+	$rows   = $wpdb->get_results( "SELECT user_id, MAX(last_access) AS last_access FROM {$table} GROUP BY user_id" );
+	$owners = array();
+
+	foreach ( (array) $rows as $row ) {
+		// WooCommerce stores last_access in the site's local time.
+		$used = empty( $row->last_access ) ? 0 : (int) get_gmt_from_date( $row->last_access, 'U' );
+
+		$owners[ (int) $row->user_id ] = max( 0, $used );
+	}
+
+	return $owners;
+}
+
+/**
+ * Integrations that would stop working if this user were removed.
+ *
+ * @param WP_User $user          User to inspect.
+ * @param array   $woo_owners    Output of inspry_toolkit_users_summary_woo_key_owners().
+ * @param array   $app_passwords The user's application passwords.
+ * @return string[] Any of woocommerce_api_key, application_password, site_kit, jetpack.
+ */
+function inspry_toolkit_users_summary_user_integrations( $user, $woo_owners, $app_passwords ) {
+	global $wpdb;
+
+	$found = array();
+
+	if ( isset( $woo_owners[ (int) $user->ID ] ) ) {
+		$found[] = 'woocommerce_api_key';
+	}
+
+	if ( is_array( $app_passwords ) && count( $app_passwords ) > 0 ) {
+		$found[] = 'application_password';
+	}
+
+	// Google Site Kit: the user it is connected through, or the owner of its modules.
+	if ( defined( 'GOOGLESITEKIT_VERSION' ) ) {
+		$owns = ! empty( get_user_meta( $user->ID, $wpdb->get_blog_prefix() . 'googlesitekit_access_token', true ) );
+
+		foreach ( array( 'analytics-4', 'search-console', 'tagmanager', 'adsense' ) as $module ) {
+			$settings = get_option( 'googlesitekit_' . $module . '_settings' );
+
+			if ( is_array( $settings ) && ! empty( $settings['ownerID'] ) && (int) $settings['ownerID'] === (int) $user->ID ) {
+				$owns = true;
+			}
+		}
+
+		if ( $owns ) {
+			$found[] = 'site_kit';
+		}
+	}
+
+	// Jetpack: the user who owns the site's WordPress.com connection.
+	if ( class_exists( 'Jetpack_Options' ) && method_exists( 'Jetpack_Options', 'get_option' ) ) {
+		try {
+			$master = (int) Jetpack_Options::get_option( 'master_user' );
+		} catch ( \Throwable $e ) {
+			$master = 0;
+		}
+
+		if ( $master > 0 && $master === (int) $user->ID ) {
+			$found[] = 'jetpack';
+		}
+	}
+
+	return $found;
+}
+
+/**
+ * Administrator accounts with no recorded activity for a year.
+ *
+ * The one part of the summary that identifies people: each listed account
+ * carries its login, display name and email address so someone can ask the site
+ * owner whether it is still needed. Accounts that are in use are never listed.
+ *
+ * Activity is the latest of: Kadence Security's last-seen stamp, this plugin's
+ * own, the last use of any of the user's application passwords, and the last
+ * use of any WooCommerce REST API key they own. A stamp in the future counts as
+ * activity, so a bad clock can hide an account but never list one wrongly.
+ *
+ * `state` is "unavailable" until activity has been recorded on this site for the
+ * full period: an account with no stamp is only evidence of disuse once a stamp
+ * would have had a year to appear.
+ *
+ * @param int $exclude_user_id User ID to leave out (the requester).
+ * @param int $now             Current Unix timestamp.
+ * @return array State, and when available the accounts found.
+ */
+function inspry_toolkit_users_summary_inactive_admins( $exclude_user_id, $now ) {
+	$days   = inspry_toolkit_users_summary_inactive_days();
+	$cutoff = $now - ( $days * DAY_IN_SECONDS );
+	$since  = inspry_toolkit_users_summary_history_since();
+
+	if ( $since <= 0 || $since > $cutoff ) {
+		return array(
+			'state'          => 'unavailable',
+			'reason'         => $since > 0 ? 'history_too_short' : 'no_history',
+			'threshold_days' => $days,
+			'history_since'  => $since > 0 ? $since : null,
+		);
+	}
+
+	$list_limit  = 25;
+	$query_limit = 500;
+
+	/*
+	 * Its own query, not the summary's 1,000-user loop: on a large store an
+	 * administrator past that cap would silently drop off this list, which
+	 * reads the same as the account having been removed.
+	 */
+	$query = new WP_User_Query(
+		array(
+			'role'        => 'administrator',
+			'fields'      => 'all_with_meta',
+			'number'      => $query_limit,
+			'orderby'     => 'ID',
+			'order'       => 'ASC',
+			'count_total' => true,
+		)
+	);
+
+	$woo_owners            = inspry_toolkit_users_summary_woo_key_owners();
+	$has_app_passwords_api = class_exists( 'WP_Application_Passwords' )
+		&& method_exists( 'WP_Application_Passwords', 'get_user_application_passwords' );
+
+	$checked  = 0;
+	$inactive = array();
+
+	foreach ( $query->get_results() as $user ) {
+		if ( ! $user instanceof WP_User ) {
+			continue;
+		}
+
+		if ( $exclude_user_id && (int) $user->ID === (int) $exclude_user_id ) {
+			continue;
+		}
+
+		++$checked;
+
+		// user_registered is stored in UTC. An account younger than the period cannot be inactive for it.
+		$registered = (int) strtotime( $user->user_registered . ' UTC' );
+
+		if ( $registered <= 0 || $registered > $cutoff ) {
+			continue;
+		}
+
+		$passwords = $has_app_passwords_api ? WP_Application_Passwords::get_user_application_passwords( $user->ID ) : array();
+		$stamps    = array(
+			(int) get_user_meta( $user->ID, 'itsec_user_activity_last_seen', true ),
+			(int) get_user_meta( $user->ID, 'inspry_toolkit_last_seen', true ),
+			isset( $woo_owners[ (int) $user->ID ] ) ? (int) $woo_owners[ (int) $user->ID ] : 0,
+		);
+
+		foreach ( (array) $passwords as $password ) {
+			if ( ! empty( $password['last_used'] ) ) {
+				$stamps[] = (int) $password['last_used'];
+			}
+		}
+
+		$last_active = max( $stamps );
+
+		if ( $last_active > $cutoff ) {
+			continue;
+		}
+
+		$inactive[] = array(
+			'id'           => (int) $user->ID,
+			'login'        => (string) $user->user_login,
+			'name'         => (string) $user->display_name,
+			'email'        => (string) $user->user_email,
+			'registered'   => $registered,
+			'last_active'  => $last_active > 0 ? $last_active : null,
+			'integrations' => inspry_toolkit_users_summary_user_integrations( $user, $woo_owners, $passwords ),
+		);
+	}
+
+	// Longest unused first: never-seen accounts, then the oldest stamp.
+	usort(
+		$inactive,
+		function ( $a, $b ) {
+			$seen_a = (int) $a['last_active'];
+			$seen_b = (int) $b['last_active'];
+
+			if ( $seen_a === $seen_b ) {
+				return $a['id'] < $b['id'] ? -1 : 1;
+			}
+
+			return $seen_a < $seen_b ? -1 : 1;
+		}
+	);
+
+	$count = count( $inactive );
+
+	return array(
+		'state'          => 'available',
+		'threshold_days' => $days,
+		'history_since'  => $since,
+		'admins_checked' => $checked,
+		'count'          => $count,
+
+		/*
+		 * True when `users` is not the whole answer: more accounts than the list
+		 * carries, or more administrators than were read. A reader must not
+		 * treat a missing account as an account that has been dealt with.
+		 */
+		'truncated'      => $count > $list_limit || (int) $query->get_total() > $query_limit,
+		'users'          => array_slice( $inactive, 0, $list_limit ),
+	);
+}
+
+/**
  * Build the backend users summary.
  *
- * Counts only: no usernames, display names or email addresses leave this
- * function. The requesting user is excluded so a service account, which never
- * logs in interactively and has no two-factor, does not read as a stale and
- * unenrolled administrator on every site.
+ * Counts only, except `inactive_admins`, which identifies administrator
+ * accounts with no recorded activity for a year (see
+ * inspry_toolkit_users_summary_inactive_admins()). The requesting user is
+ * excluded so a service account, which never logs in interactively and has no
+ * two-factor, does not read as a stale and unenrolled administrator on every
+ * site.
  *
  * @param int $exclude_user_id User ID to leave out of every count.
  * @return array Summary of roles, last-seen buckets and two-factor enrollment.
@@ -310,7 +594,16 @@ function inspry_toolkit_users_summary_build( $exclude_user_id ) {
 		}
 	}
 
-	$two_factor = array( 'state' => $tf_state );
+	$two_factor = array(
+		'state'    => $tf_state,
+
+		/*
+		 * Whether this plugin's "require two-factor" setting is on. Kadence
+		 * Security alone only prompts; the requirement comes from that setting,
+		 * and no other route exposes it.
+		 */
+		'enforced' => 1 == get_option( 'inspry_toolkit_kadence_security_force_2fa' ), // phpcs:ignore Universal.Operators.StrictComparisons.LooseEqual -- stored as "1" or 1.
+	);
 
 	if ( 'available' === $tf_state ) {
 		$two_factor['enrolled']              = $enrolled;
@@ -338,6 +631,7 @@ function inspry_toolkit_users_summary_build( $exclude_user_id ) {
 		'truncated'          => $total > $limit,
 		'two_factor'         => $two_factor,
 		'last_seen'          => $seen,
+		'inactive_admins'    => inspry_toolkit_users_summary_inactive_admins( $exclude_user_id, $now ),
 	);
 }
 

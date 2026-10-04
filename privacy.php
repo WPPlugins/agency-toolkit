@@ -3,7 +3,9 @@
  * Privacy support for the backend users summary.
  *
  * The summary stores one piece of personal data: when each backend user was
- * last active in wp-admin (user meta inspry_toolkit_last_seen). This file
+ * last active in wp-admin (user meta inspry_toolkit_last_seen). It also reads,
+ * without storing anything new, the identity of administrator accounts unused
+ * for a year; the policy text below says so. This file
  * connects it to WordPress's personal data export and erase tools and suggests
  * privacy policy text. It always loads, because the timestamps remain after the
  * summary is switched off.
@@ -113,7 +115,7 @@ function inspry_toolkit_privacy_policy_content() {
 	wp_add_privacy_policy_content(
 		__( 'Agency Toolkit', 'agency-toolkit' ),
 		wp_kses_post(
-			'<p>' . __( 'When the backend users summary is on, this site records when each administrator, shop manager, editor, author and contributor was last active in the WordPress admin, at most once per hour. The timestamp is stored on this site only. Site administrators can read counts built from it (for example, how many users have not signed in for 90 days); no names or email addresses are included. Customers and subscribers are never recorded. The timestamp is deleted when the user is deleted, when their personal data is erased, or when the plugin is uninstalled.', 'agency-toolkit' ) . '</p>'
+			'<p>' . __( 'When the backend users summary is on, this site records when each administrator, shop manager, editor, author and contributor was last active in the WordPress admin, at most once per hour. The timestamp is stored on this site only. Site administrators can read counts built from it (for example, how many users have not signed in for 90 days). Those counts include no names or email addresses, with one exception: an administrator account with no recorded activity for a year is listed with its username, display name and email address, so the site owner can be asked whether the account is still needed. Customers and subscribers are never recorded. The timestamp is deleted when the user is deleted, when their personal data is erased, or when the plugin is uninstalled.', 'agency-toolkit' ) . '</p>'
 		)
 	);
 }

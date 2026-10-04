@@ -4,7 +4,7 @@ Tags: maintenance, security, admin, notifications, xml-rpc
 Tested up to: 7.1
 Requires at least: 5.5
 Requires PHP: 7.2
-Stable tag: 1.0.37
+Stable tag: 1.0.38
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,7 +34,7 @@ Each setting can be enabled or disabled as needed to keep things light and custo
 * Checksum verification for WordPress core files 
 * Limit users who can modify Admin Email Address 
 * Override the [Disable Admin Notices Individually](https://wordpress.org/plugins/disable-admin-notices/plugin) to show all admin notices 
-* Backend users summary: last-seen tracking and a counts-only REST summary of users by role, activity and Two-Factor enrollment (Kadence Security optional) 
+* Backend users summary: last-seen tracking and a REST summary of users by role, activity and Two-Factor enrollment, plus a list of administrator accounts unused for a year (Kadence Security optional) 
 
 **Performance Settings:**
 
@@ -74,6 +74,10 @@ Enjoy!
 3. Customize to your needs in your WordPress Dashboard's left sidebar under 'Agency Toolkit'.
 
 == Changelog ==
+= 1.0.38 =
+* New: The backend users summary now lists administrator accounts with no recorded activity for a year (username, display name, email address and last-active date), so unused accounts can be reviewed. Activity includes signing in, application password use and WooCommerce REST API key use, and an account that owns a WooCommerce API key, an application password, the Google Site Kit connection or the Jetpack connection is marked so it is not removed by mistake. The list stays empty until activity has been recorded on the site for a full year. Every other part of the summary is still counts only.
+* New: The backend users summary reports whether the Require Two-Factor setting is on.
+* Change: The suggested privacy policy text (Settings > Privacy) now describes the inactive administrator list.
 = 1.0.37 =
 * Bug Fix: Secure the wp-config.php file and Stop User Enumeration no longer raise PHP warnings, or show a permissions error that could not be fixed, on servers that do not use .htaccess (nginx hosts such as Pressable) and under WP-CLI. On those servers the .htaccess rule is skipped because it would have no effect; on Apache and LiteSpeed nothing changes.
 * Bug Fix: Stop User Enumeration now recognises its .htaccess rule when the rule is at the very start of the file, instead of adding it again.
