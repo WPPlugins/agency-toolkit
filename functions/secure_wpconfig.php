@@ -1,8 +1,6 @@
 <?php
 // Standard WP check if direct
-if ( ! function_exists( 'add_action' ) ) {
-    exit();
-}
+defined( 'ABSPATH' ) || exit;
 
 // Display error if we can't write to file
 function inspry_toolkit_show_file_error() {

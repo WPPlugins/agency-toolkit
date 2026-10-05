@@ -1,8 +1,6 @@
 <?php
 // Standard WP check if direct
-if ( ! function_exists( 'add_action' ) ) {
-    exit();
-}
+defined( 'ABSPATH' ) || exit;
 
 // Check for each payment gateway and see if any were disabled fron the last page load
 function inspry_toolkit_check_disabled_payment_gateways() {

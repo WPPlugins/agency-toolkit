@@ -1,8 +1,6 @@
 <?php
 // Standard WP check if direct
-if ( !function_exists( "add_action" ) ) {
-    exit();
-}
+defined( 'ABSPATH' ) || exit;
 
 // Check if we have already written to the wp-config file
 function inspry_toolkit_check_for_wpengine_rule()
@@ -68,5 +66,6 @@ if (function_exists("is_wpe")) {
 // Disable theme and plugin editors if not already defined
 if (!defined( "DISALLOW_FILE_EDIT" )) {
 
+    // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- WordPress core constant; it must keep this name.
     define("DISALLOW_FILE_EDIT", true);
 }

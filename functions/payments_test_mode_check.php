@@ -1,8 +1,6 @@
 <?php
 // Standard WP check if direct
-if ( ! function_exists( 'add_action' ) ) {
-    exit();
-}
+defined( 'ABSPATH' ) || exit;
 
 // Add custom cron schedule for every 5 minutes
 add_filter( 'cron_schedules', 'inspry_toolkit_custom_five_minute_cron_schedule' );

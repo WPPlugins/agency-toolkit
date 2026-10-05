@@ -1,8 +1,6 @@
 <?php
 // Standard WP check if direct
-if ( ! function_exists( 'add_action' ) ) {
-    exit();
-}
+defined( 'ABSPATH' ) || exit;
 
 // Functions to change email sender address and name
 function inspry_toolkit_sender_from_email( $old ) {

@@ -1,9 +1,7 @@
 <?php
 
 // Standard WP check if direct
-if ( !function_exists( "add_action" ) ) {
-    exit();
-}
+defined( 'ABSPATH' ) || exit;
 
 // Disable commentes for media attachments
 function inspry_toolkit_disable_media_comment( $open, $post_id ){

@@ -1,8 +1,6 @@
 <?php
 // Standard WP check if direct
-if ( ! function_exists( 'add_action' ) ) {
-    exit();
-}
+defined( 'ABSPATH' ) || exit;
 
 // check if rescue secret link is called
 if ( ( isset( $_GET[ 'page' ] ) && $_GET[ 'page' ] == 'inspry-agency-toolkit' ) && ( ( isset( $_GET[ 'rescue' ] ) && filter_var( $_GET[ 'rescue' ], FILTER_VALIDATE_EMAIL ) ) || ( isset( $_GET ['rescue_verify' ] ) && $_GET[ 'rescue_verify' ] != '' ) ) ) {

@@ -1,8 +1,6 @@
 <?php
 // Standard WP check if direct
-if ( ! function_exists( 'add_action' ) ) {
-    exit();
-}
+defined( 'ABSPATH' ) || exit;
 
 // Send users email notification on both plugin activation and deactivation or deactivation
 function inspry_toolkit_plugin_activations_admin_notifications( $plugin, $status ) {

@@ -1,8 +1,6 @@
 <?php
 // Standard WP check if direct
-if ( ! function_exists( 'add_action' ) ) {
-	exit();
-}
+defined( 'ABSPATH' ) || exit;
 
 // Set up delete to user enum rule function
 function inspry_toolkit_delete_stop_user_enumeration_rule() {

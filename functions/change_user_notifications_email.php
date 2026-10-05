@@ -2,11 +2,7 @@
 
 // Standard WP check if direct
 
-if ( ! function_exists( 'add_action' ) ) {
-
-    exit();
-
-}
+defined( 'ABSPATH' ) || exit;
 
 // Change User Notifications Email
 function inspry_toolkit_change_email_address_change( $email_change, $user, $userdata ) {

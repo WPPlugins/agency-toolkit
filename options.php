@@ -1,8 +1,6 @@
 <?php
 // Standard WP check if direct
-if ( !function_exists( 'add_action' ) ) {
-    exit();
-}
+defined( 'ABSPATH' ) || exit;
 
 // Create all option settings
 $toolkit_performance_options = array(
@@ -217,6 +215,138 @@ function inspry_toolkit_options_menu_item(){
 }
 add_action( 'admin_menu', 'inspry_toolkit_options_menu_item' );
 
+/*
+ * Sanitize callbacks for the settings below.
+ *
+ * Each one stores exactly what the settings form has always stored, measured on
+ * 1.0.38: a ticked box is '1', anything empty is '' (never 0, null or an empty
+ * array), and a multi-select is an array of strings. Code across the plugin
+ * compares these loosely and with empty(), and `users_summary` reads an explicit
+ * 0 as "declined", so a callback that normalised the value would change
+ * behaviour on the next save. They run for the settings form only: they are
+ * registered on admin_init, and the import tool (init) and the rescue flow
+ * (plugin load) write their options before that, as they always have.
+ */
+
+/**
+ * An on/off setting.
+ *
+ * @param mixed $value Submitted value.
+ * @return string '1' when on, '0' when explicitly set to 0, otherwise ''.
+ */
+function inspry_toolkit_sanitize_toggle( $value ) {
+	if ( is_scalar( $value ) && 1 == $value ) { // phpcs:ignore Universal.Operators.StrictComparisons.LooseEqual -- '1', 1 and true are all "on".
+		return '1';
+	}
+
+	return ( 0 === $value || '0' === $value ) ? '0' : '';
+}
+
+/**
+ * A list of user IDs from a multi-select.
+ *
+ * @param mixed $value Submitted value.
+ * @return string[]|string IDs as strings, or '' when none.
+ */
+function inspry_toolkit_sanitize_user_list( $value ) {
+	$ids = array();
+
+	foreach ( is_array( $value ) ? $value : array() as $id ) {
+		// Whole positive numbers only: absint() would turn "-3" or "2x" into a real-looking ID.
+		$id = is_scalar( $id ) && ctype_digit( (string) $id ) ? (int) $id : 0;
+
+		if ( $id > 0 ) {
+			$ids[] = (string) $id;
+		}
+	}
+
+	return $ids ? $ids : '';
+}
+
+/**
+ * A list of plugin files (folder/file.php) from a multi-select.
+ *
+ * @param mixed $value Submitted value.
+ * @return string[]|string Plugin files, or '' when none.
+ */
+function inspry_toolkit_sanitize_plugin_list( $value ) {
+	$plugins = array();
+
+	foreach ( is_array( $value ) ? $value : array() as $plugin ) {
+		$plugin = is_scalar( $plugin ) ? sanitize_text_field( (string) $plugin ) : '';
+
+		if ( '' !== $plugin ) {
+			$plugins[] = $plugin;
+		}
+	}
+
+	return $plugins ? $plugins : '';
+}
+
+/**
+ * A list of option keys from a select (the environment banner colour names).
+ *
+ * @param mixed $value Submitted value.
+ * @return string[]|string Keys, or '' when none.
+ */
+function inspry_toolkit_sanitize_key_list( $value ) {
+	$keys = array();
+
+	foreach ( is_array( $value ) ? $value : array() as $key ) {
+		$key = is_scalar( $key ) ? sanitize_key( (string) $key ) : '';
+
+		if ( '' !== $key ) {
+			$keys[] = $key;
+		}
+	}
+
+	return $keys ? $keys : '';
+}
+
+/**
+ * A single line of plain text (names, email addresses, a host name).
+ *
+ * @param mixed $value Submitted value.
+ * @return string
+ */
+function inspry_toolkit_sanitize_text( $value ) {
+	return is_scalar( $value ) ? sanitize_text_field( (string) $value ) : '';
+}
+
+/**
+ * Text that may contain basic HTML (the maintenance mode heading and sentence).
+ *
+ * @param mixed $value Submitted value.
+ * @return string
+ */
+function inspry_toolkit_sanitize_html( $value ) {
+	return is_scalar( $value ) ? wp_kses_post( (string) $value ) : '';
+}
+
+/**
+ * A URL.
+ *
+ * @param mixed $value Submitted value.
+ * @return string
+ */
+function inspry_toolkit_sanitize_url( $value ) {
+	return is_scalar( $value ) ? esc_url_raw( trim( (string) $value ) ) : '';
+}
+
+/**
+ * A whole number that may be left unset.
+ *
+ * @param mixed $value Submitted value.
+ * @return string Digits, or '' when unset.
+ */
+function inspry_toolkit_sanitize_number( $value ) {
+	if ( ! is_scalar( $value ) || '' === trim( (string) $value ) ) {
+		return '';
+	}
+
+	return (string) absint( $value );
+}
+
 // Register options
 function inspry_toolkit_options_register(){
 
@@ -226,64 +356,60 @@ function inspry_toolkit_options_register(){
     global $toolkit_security_options;
     global $toolkit_email_notification_options;
 
+    $toggle = array( 'sanitize_callback' => 'inspry_toolkit_sanitize_toggle' );
 
-    // Loop through each option to register
+    // Every feature's on/off setting. Each is registered here ONCE: registering an
+    // option twice with different callbacks would run both on every save.
     foreach ( $toolkit_options as $option ) {
-        // Register the option
-        register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_' . $option[ "name" ] );
+        register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_' . $option[ "name" ], $toggle );
     }
 
     foreach ( $toolkit_performance_options as $option ) {
-        // Register the option
-        register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_' . $option[ "name" ] );
+        register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_' . $option[ "name" ], $toggle );
     }
 
     foreach ( $toolkit_security_options as $option ) {
-        // Register the option
-        register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_' . $option[ "name" ] );
+        register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_' . $option[ "name" ], $toggle );
     }
 
     foreach ( $toolkit_email_notification_options as $option ) {
-        // Register the option
-        register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_' . $option[ "name" ] );
+        register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_' . $option[ "name" ], $toggle );
     }
 
-    // Add custom settings as well
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_backend_footer_agency_name' );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_backend_footer_agency_url' );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_backend_footer_agency_email' );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_backend_logo_image' );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_limit_post_revisions_number' );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_limit_admins' );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_limit_admins_list' );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_maintenance_mode_heading' );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_maintenance_mode_sentence' );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_change_email_sender_address' );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_change_email_sender_name' );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_disable_installs_and_updates' );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_disable_installs_and_updates_list' );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_enable_plugin_update_admin_notifications' );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_enable_plugin_update_admin_notifications_list' );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_enable_plugin_update_admin_notifications_plugin_list' );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_change_user_notifications_email_sender' );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_stop_user_enumeration' );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_checksum_verification_for_wordpress_core_files' );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_checksum_verification_for_wordpress_core_files_email_send' );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_remove_site_health' );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_remove_site_health_user_list' );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_disable_media_comments' );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_limit_users_modify_admin_email_user_list' );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_limit_users_modify_admin_email' );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_disable_admin_notice_user_list' );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_disable_admin_notice' );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_development_environment_user_list' );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_development_environment_host_name' );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_manage_development_environment_banner_color' );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_payments_test_mode_check_admin_notifications_list' );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_payments_disable_check_admin_notifications_list' );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_prev_payment_gateways' );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_enable_plugin_activations_admin_notifications_list' );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_enable_plugin_activations_admin_notifications_plugin_list' );
+    // The settings that hang off those features, by the shape of their value.
+    $text    = array( 'sanitize_callback' => 'inspry_toolkit_sanitize_text' );
+    $html    = array( 'sanitize_callback' => 'inspry_toolkit_sanitize_html' );
+    $url     = array( 'sanitize_callback' => 'inspry_toolkit_sanitize_url' );
+    $number  = array( 'sanitize_callback' => 'inspry_toolkit_sanitize_number' );
+    $users   = array( 'sanitize_callback' => 'inspry_toolkit_sanitize_user_list' );
+    $plugins = array( 'sanitize_callback' => 'inspry_toolkit_sanitize_plugin_list' );
+    $keys    = array( 'sanitize_callback' => 'inspry_toolkit_sanitize_key_list' );
+
+    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_backend_footer_agency_name', $text );
+    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_backend_footer_agency_url', $url );
+    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_backend_footer_agency_email', $text );
+    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_backend_logo_image', $url );
+    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_limit_post_revisions_number', $number );
+    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_limit_admins_list', $users );
+    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_maintenance_mode_heading', $html );
+    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_maintenance_mode_sentence', $html );
+    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_change_email_sender_address', $text );
+    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_change_email_sender_name', $text );
+    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_disable_installs_and_updates_list', $users );
+    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_enable_plugin_update_admin_notifications_list', $users );
+    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_enable_plugin_update_admin_notifications_plugin_list', $plugins );
+    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_change_user_notifications_email_sender', $text );
+    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_checksum_verification_for_wordpress_core_files_email_send', $text );
+    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_remove_site_health_user_list', $users );
+    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_limit_users_modify_admin_email_user_list', $users );
+    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_disable_admin_notice_user_list', $users );
+    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_development_environment_user_list', $users );
+    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_development_environment_host_name', $text );
+    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_manage_development_environment_banner_color', $keys );
+    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_payments_test_mode_check_admin_notifications_list', $users );
+    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_payments_disable_check_admin_notifications_list', $users );
+    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_enable_plugin_activations_admin_notifications_list', $users );
+    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_enable_plugin_activations_admin_notifications_plugin_list', $plugins );
 
 }
 add_action( 'admin_init', 'inspry_toolkit_options_register' );
@@ -298,10 +424,10 @@ function inspry_toolkit_options_page_enqueue( $hook ){
 		$plugin_version  = INSPRY_TOOLKIT_CURRENT_VERSION;
 		$select2_version = '4.1.0-rc.0';
 
-		wp_register_script( 'inspry_toolkit_select2_full', plugins_url( 'assets/lib/select2/select2.min.js', __FILE__ ), array( 'jquery' ), $select2_version );
+		wp_register_script( 'inspry_toolkit_select2_full', plugins_url( 'assets/lib/select2/select2.min.js', __FILE__ ), array( 'jquery' ), $select2_version, false );
 		wp_enqueue_script( 'inspry_toolkit_select2_full' );
 
-		wp_register_script( 'inspry_toolkit_options_page_script', plugins_url( 'assets/js/options-page-script.js', __FILE__ ), array( 'jquery', 'inspry_toolkit_select2_full' ), $plugin_version );
+		wp_register_script( 'inspry_toolkit_options_page_script', plugins_url( 'assets/js/options-page-script.js', __FILE__ ), array( 'jquery', 'inspry_toolkit_select2_full' ), $plugin_version, false );
 		wp_enqueue_script( 'inspry_toolkit_options_page_script' );
 
 		wp_register_script( 'inspry_toolkit_form_validation_script', plugins_url( 'assets/js/form-validation-script.js', __FILE__ ), array( 'jquery', 'inspry_toolkit_select2_full' ), $plugin_version, true );
@@ -358,7 +484,7 @@ function inspry_toolkit_options_page_html(){
 				<div class="atp-head">
 					<h1 class="atp-heding">Options</h1>
 					<div>
-                         <?php submit_button( __( 'Save Changes' ), "atp_submit_form_button" );?>
+                         <?php submit_button( __( 'Save Changes', 'agency-toolkit' ), "atp_submit_form_button" );?>
 					</div>
 				</div>
 				<div class="atp-tab-content">

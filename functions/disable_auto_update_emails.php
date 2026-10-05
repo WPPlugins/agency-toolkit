@@ -1,8 +1,6 @@
 <?php
 // Standard WP check if direct
-if ( ! function_exists( 'add_action' ) ) {
-	exit();
-}
+defined( 'ABSPATH' ) || exit;
 
 // Disable update notifications - plugins
 add_filter( 'auto_plugin_update_send_email', '__return_false' );

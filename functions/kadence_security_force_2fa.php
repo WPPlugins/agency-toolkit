@@ -1,8 +1,6 @@
 <?php
 // Standard WP check if direct
-if ( !function_exists( "add_action" ) ) {
-    exit();
-}
+defined( 'ABSPATH' ) || exit;
 
 // Marking 2FA as required removes the Skip button from the Kadence Security setup
 // prompt and enforces an emailed login code until the user configures a method.

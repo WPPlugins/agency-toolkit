@@ -16,9 +16,7 @@
  */
 
 // Standard WP check if direct.
-if ( ! function_exists( 'add_action' ) ) {
-	exit();
-}
+defined( 'ABSPATH' ) || exit;
 
 /**
  * Roles treated as backend users.
@@ -372,10 +370,18 @@ function inspry_toolkit_users_summary_inactive_admins( $exclude_user_id, $now ) 
 
 		++$checked;
 
-		// user_registered is stored in UTC. An account younger than the period cannot be inactive for it.
+		/*
+		 * user_registered is stored in UTC. An account younger than the period
+		 * cannot be inactive for it. An unreadable date (empty or 0000-00-00, which
+		 * imports and migrations leave behind) cannot prove the account is young, so
+		 * it does not excuse it: the site has a full period of activity history, and
+		 * an account with no activity in it is unused whenever it was created.
+		 */
 		$registered = (int) strtotime( $user->user_registered . ' UTC' );
 
-		if ( $registered <= 0 || $registered > $cutoff ) {
+		if ( $registered <= 0 ) {
+			$registered = 0;
+		} elseif ( $registered > $cutoff ) {
 			continue;
 		}
 
@@ -403,7 +409,7 @@ function inspry_toolkit_users_summary_inactive_admins( $exclude_user_id, $now ) 
 			'login'        => (string) $user->user_login,
 			'name'         => (string) $user->display_name,
 			'email'        => (string) $user->user_email,
-			'registered'   => $registered,
+			'registered'   => $registered > 0 ? $registered : null,
 			'last_active'  => $last_active > 0 ? $last_active : null,
 			'integrations' => inspry_toolkit_users_summary_user_integrations( $user, $woo_owners, $passwords ),
 		);

@@ -14,9 +14,7 @@
  */
 
 // Standard WP check if direct.
-if ( ! function_exists( 'add_action' ) ) {
-	exit();
-}
+defined( 'ABSPATH' ) || exit;
 
 add_filter( 'wp_privacy_personal_data_exporters', 'inspry_toolkit_privacy_register_exporter' );
 add_filter( 'wp_privacy_personal_data_erasers', 'inspry_toolkit_privacy_register_eraser' );

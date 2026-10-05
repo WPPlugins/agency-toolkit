@@ -1,9 +1,7 @@
 <?php
 
 // Standard WP check if direct
-if ( !function_exists( "add_action" ) ) {
-    exit(  );
-}
+defined( 'ABSPATH' ) || exit;
 
 // Send users email notification on plugin updates
 function inspry_toolkit_send_admin_notification( $plugins_list_arr, $users_ids )

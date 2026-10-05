@@ -1,8 +1,6 @@
 <?php
 // Standard WP check if direct
-if (!function_exists('add_action')) {
-    exit();
-}
+defined( 'ABSPATH' ) || exit;
 
 function inspry_toolkit_page_header_html() {
     $screen = get_current_screen();
@@ -10,7 +8,7 @@ function inspry_toolkit_page_header_html() {
     <div class="atp-header">
         <div class="atp-left-side-header">
             <a class="atp-logo" href="<?php echo esc_url( admin_url( 'admin.php?page=inspry-agency-toolkit' ) );?>">
-                <img src="<?php echo plugin_dir_url(__DIR__) . '/assets/images/agency-toolkit-logo.svg'; ?>" alt=""> Agency Toolkit
+                <img src="<?php echo esc_url( plugin_dir_url(__DIR__) . '/assets/images/agency-toolkit-logo.svg' ); ?>" alt=""> Agency Toolkit
             </a>
         </div>
         <div class="atp-right-side-header">

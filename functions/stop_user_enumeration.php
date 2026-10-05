@@ -1,8 +1,6 @@
 <?php
 // Standard WP check if direct
-if ( ! function_exists( 'add_action' ) ) {
-    exit();
-}
+defined( 'ABSPATH' ) || exit;
 
 
 // Display error if we can't write to file
@@ -45,7 +43,7 @@ function inspry_toolkit_run_stop_user_emun_rule() {
 
         // default URL format
         // QUERY_STRING is not set under WP-CLI or cron.
-        if ( isset( $_SERVER['QUERY_STRING'] ) && preg_match('/author=([0-9]*)/i', $_SERVER['QUERY_STRING']) ){
+        if ( isset( $_SERVER['QUERY_STRING'] ) && preg_match( '/author=([0-9]*)/i', sanitize_text_field( wp_unslash( $_SERVER['QUERY_STRING'] ) ) ) ) {
             die(  );
         }
         add_filter( 'redirect_canonical', 'inspry_toolkit_check_enum', 10, 2 );

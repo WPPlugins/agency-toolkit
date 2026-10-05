@@ -1,8 +1,6 @@
 <?php
 // Standard WP check if direct
-if ( ! function_exists( 'add_action' ) ) {
-	exit();
-}
+defined( 'ABSPATH' ) || exit;
 
 // Set up delete to file rule function
 function inspry_toolkit_delete_config_rule() {

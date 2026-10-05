@@ -1,8 +1,6 @@
 <?php
 // Standard WP check if direct
-if ( ! function_exists( 'add_action' ) ) {
-    exit();
-}
+defined( 'ABSPATH' ) || exit;
 
 // Check if post revisions are disabled or limited
 if ( get_option( 'inspry_toolkit_limit_post_revisions_number' ) == 0 ) {

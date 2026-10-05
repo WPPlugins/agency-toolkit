@@ -1,8 +1,6 @@
 <?php
 // Standard WP check if direct
-if ( ! function_exists( 'add_action' ) ) {
-	exit();
-}
+defined( 'ABSPATH' ) || exit;
 
 // settings export file
 function inspry_toolkit_process_settings_export() {
@@ -167,11 +165,13 @@ function inspry_toolkit_import_options_settings() {
 	}
 
 	// Make sure a file actually arrived before touching it
+	// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- a server-side temp path, checked with is_uploaded_file(), never stored or output.
 	if ( empty( $_FILES['import_file']['tmp_name'] ) || ! is_uploaded_file( $_FILES['import_file']['tmp_name'] ) ) {
 		return;
 	}
 
 	// Get the file and decode JSON
+	// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- the temp path verified just above.
 	$filename        = file_get_contents( $_FILES['import_file']['tmp_name'] );
 	$option_settings = json_decode( $filename );
 

@@ -1,8 +1,6 @@
 <?php
 // Standard WP check if direct
-if (!function_exists('add_action')) {
-    exit();
-}
+defined( 'ABSPATH' ) || exit;
 
 //Override Disable admin notices induvidually plugin for selected users
 add_action( 'admin_init' , 'inspry_toolkit_disable_admin_notice_dashboard' );

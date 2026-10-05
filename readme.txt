@@ -2,11 +2,13 @@
 Contributors: inspry
 Tags: maintenance, security, admin, notifications, xml-rpc
 Tested up to: 7.1
-Requires at least: 5.5
+Requires at least: 5.7
 Requires PHP: 7.2
-Stable tag: 1.0.38
+Stable tag: 1.0.39
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
+
+Lightweight, modular client-site tools for agencies: security hardening, admin clean-up, notifications and maintenance settings.
 
 == Description ==
 
@@ -74,6 +76,13 @@ Enjoy!
 3. Customize to your needs in your WordPress Dashboard's left sidebar under 'Agency Toolkit'.
 
 == Changelog ==
+= 1.0.39 =
+* Change: Now requires WordPress 5.7 or later (was 5.5). Sites on an older WordPress keep working on 1.0.38 and are not offered this update.
+* Bug Fix: Maintenance Mode now answers visitors with HTTP 503 and a Retry-After header, the standard for planned downtime. It answered 500, which search engines and uptime monitors read as a broken site.
+* Bug Fix: Maintenance Mode no longer blocks WP-CLI or WordPress's scheduled tasks (WP-Cron). Commands failed and scheduled jobs stopped while it was on.
+* Bug Fix: The inactive administrator list now includes accounts with no registration date on record (imported or migrated accounts). They were skipped before.
+* Improvement: Every setting is now cleaned when the settings form is saved, as WordPress.org requires. What is stored for a valid setting does not change.
+* Improvement: Code changes for WordPress.org's Plugin Check: every file now uses the standard direct-access check, remaining admin text is translatable, and three outputs are escaped. No change in behaviour.
 = 1.0.38 =
 * New: The backend users summary now lists administrator accounts with no recorded activity for a year (username, display name, email address and last-active date), so unused accounts can be reviewed. Activity includes signing in, application password use and WooCommerce REST API key use, and an account that owns a WooCommerce API key, an application password, the Google Site Kit connection or the Jetpack connection is marked so it is not removed by mistake. The list stays empty until activity has been recorded on the site for a full year. Every other part of the summary is still counts only.
 * New: The backend users summary reports whether the Require Two-Factor setting is on.
