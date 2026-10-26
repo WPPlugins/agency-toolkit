@@ -88,6 +88,7 @@ jQuery( document ).ready( function( $ ) {
         'control_wp_core_updates',
         'payments_test_mode_check',
         'payments_disable_check',
+        'comment_notification_recipients',
     ];
 
     // Run function on form change

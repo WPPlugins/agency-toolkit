@@ -127,10 +127,45 @@ function inspry_toolkit_users_summary_heartbeat() {
  * Every entry point into the plugin is guarded so a missing, disabled or
  * changed Kadence Security can never raise a fatal here.
  *
+ * The ITSEC_Two_Factor class is in Kadence Security's autoloader, so it exists
+ * whether or not the Two-Factor module is switched on; only the module's active
+ * state says two-factor can actually run. With the module off, the class would
+ * still answer is_user_using_two_factor() and the counts would be fiction.
+ *
+ * "Active" means three things in Kadence Security, all checked here: the module
+ * is switched on (is_active reads the stored list), it is still registered
+ * (Kadence deregisters it when the Two-Factor feature plugin is installed, and
+ * is_available() is then false while the stored list still says on), and
+ * modules are not disabled wholesale by ITSEC_DISABLE_MODULES in wp-config.
+ * Each extra method is optional so an older or newer Kadence degrades to the
+ * plain is_active() check instead of reporting unavailable.
+ *
  * @return object|null The two-factor instance, or null when unavailable.
  */
 function inspry_toolkit_users_summary_two_factor_api() {
 	if ( ! class_exists( 'ITSEC_Two_Factor' ) || ! method_exists( 'ITSEC_Two_Factor', 'get_instance' ) ) {
+		return null;
+	}
+
+	if ( ! class_exists( 'ITSEC_Modules' ) || ! method_exists( 'ITSEC_Modules', 'is_active' ) ) {
+		return null;
+	}
+
+	try {
+		$module_active = (bool) ITSEC_Modules::is_active( 'two-factor' );
+
+		if ( $module_active && method_exists( 'ITSEC_Modules', 'is_available' ) ) {
+			$module_active = (bool) ITSEC_Modules::is_available( 'two-factor' );
+		}
+
+		if ( $module_active && method_exists( 'ITSEC_Core', 'is_temp_disable_modules_set' ) ) {
+			$module_active = ! ITSEC_Core::is_temp_disable_modules_set();
+		}
+	} catch ( \Throwable $e ) {
+		$module_active = false;
+	}
+
+	if ( ! $module_active ) {
 		return null;
 	}
 
@@ -152,8 +187,8 @@ function inspry_toolkit_users_summary_two_factor_api() {
 /**
  * Why the two-factor API is unavailable.
  *
- * Distinguishes Kadence Security being absent from its Two-Factor module being
- * switched off, since the class only loads with the module.
+ * Distinguishes Kadence Security being absent (its core class is missing) from
+ * the plugin being present with its Two-Factor module switched off.
  *
  * @return string Either 'module_inactive' or 'plugin_inactive'.
  */
@@ -718,7 +753,7 @@ function inspry_toolkit_users_summary_notice() {
 	}
 
 	if ( 'module_inactive' === inspry_toolkit_users_summary_two_factor_missing_reason() ) {
-		$message = __( 'Kadence Security is active but its Two-Factor module is switched off, so two-factor enrollment cannot be reported. User counts and last-seen tracking still work; the summary will show two-factor as unavailable until the Two-Factor module is enabled.', 'agency-toolkit' );
+		$message = __( 'Kadence Security is active but its Two-Factor module is not running (switched off, replaced by the separate Two-Factor plugin, or disabled by ITSEC_DISABLE_MODULES), so two-factor enrollment cannot be reported. User counts and last-seen tracking still work; the summary will show two-factor as unavailable until the Kadence Two-Factor module is running.', 'agency-toolkit' );
 	} else {
 		$message = __( 'Kadence Security is not active, so two-factor enrollment cannot be reported. User counts and last-seen tracking still work; the summary will show two-factor as unavailable until Kadence Security is installed and its Two-Factor module is enabled.', 'agency-toolkit' );
 	}

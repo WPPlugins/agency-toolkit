@@ -204,6 +204,21 @@ function inspry_toolkit_email_notification_options_html(){
                             </div><?php
 
                         break;
+
+                        case 'comment_notification_recipients': ?>
+
+                            <div class="atp-form-control inspry_toolkit_comment_notification_recipients_custom_option">
+                                <label for="">Recipient Email Addresses</label>
+                                <?php
+                                    // The form stores a string; an import or WP-CLI may have stored an array.
+                                    $comment_recipients = get_option( 'inspry_toolkit_comment_notification_recipients_list' );
+                                    // Scalars as-is; arrays and objects (an imported JSON object decodes to stdClass) joined; false/null to ''.
+                                    $comment_recipients = is_scalar( $comment_recipients ) ? (string) $comment_recipients : implode( ', ', array_filter( (array) $comment_recipients, 'is_scalar' ) );
+                                ?>
+                                <input type="text" name="inspry_toolkit_comment_notification_recipients_list" value="<?php echo esc_attr( $comment_recipients ); ?>" placeholder="reviews@example.com, support@example.com" />
+                            </div><?php
+
+                        break;
                     } ?>
             </div>
         </div>

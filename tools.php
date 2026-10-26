@@ -83,6 +83,12 @@ function inspry_toolkit_process_settings_export() {
 			'inspry_toolkit_enable_plugin_update_admin_notifications_list',
 			'inspry_toolkit_enable_plugin_update_admin_notifications_plugin_list',
 		),
+		// 'inspry_toolkit_comment_notification_recipients' has a sub-field
+		// (_list) that is deliberately NOT exported and skipped on import: it holds one client's inbox,
+		// and importing it elsewhere would mail that site's comments, with commenter
+		// names, emails and IPs, to the wrong client. The toggle still exports; an
+		// imported site gets the setting on with an empty list, which keeps
+		// WordPress's own recipients until the list is filled in on that site.
 	);
 
 	// EXPORT: option value
@@ -183,6 +189,11 @@ function inspry_toolkit_import_options_settings() {
 	foreach ( $option_settings as $option ) {
 
 		if ( ! is_object( $option ) || ! isset( $option->option_name ) || ! is_string( $option->option_name ) ) {
+			continue;
+		}
+
+		// Site-specific values that must never travel between sites, whatever the file says.
+		if ( 'inspry_toolkit_comment_notification_recipients_list' === $option->option_name ) {
 			continue;
 		}
 

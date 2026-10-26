@@ -160,6 +160,11 @@ $toolkit_email_notification_options = array(
         'description' => 'Check if WooCommerce payment gateways have been disabled',
         'details' => 'Checks if any of the WooCommerce payment gateways have been disabled and sends an email notification to the admin if any have been disabled.'
     ),
+    array(
+        'name' => 'comment_notification_recipients',
+        'description' => 'Send comment notification emails to specified addresses',
+        'details' => 'Sends the WordPress comment notification emails ( new comment, and comment awaiting moderation ), including WooCommerce product reviews, to the email addresses entered here instead of to the post author and the site admin email.  Separate multiple addresses with commas.  Editorial notes, pingbacks, trackbacks and other comment types are not redirected.  The address list is not included in the settings export, since it is specific to this site.  Whether these emails are sent at all is still controlled under Settings > Discussion.'
+    ),
  );
 
 $toolkit_options = array(
@@ -334,6 +339,55 @@ function inspry_toolkit_sanitize_url( $value ) {
 }
 
 /**
+ * Turn the Unicode spaces that pasted address lists carry into plain spaces.
+ *
+ * Mail clients and word processors put a non-breaking space (U+00A0) after each
+ * comma; French autocorrect uses U+202F, CJK input U+3000, and a copied first
+ * line may start with a BOM (U+FEFF). Browsers treat all of these as whitespace,
+ * but PCRE's \s without the u modifier is ASCII only, so without this step the
+ * address carrying the stray bytes would fail is_email() and vanish on save.
+ * Malformed UTF-8 makes preg_replace() return null; the input is then used as is.
+ *
+ * @param string $value Raw list.
+ * @return string
+ */
+function inspry_toolkit_normalise_address_separators( $value ) {
+	$normalised = preg_replace( '/[\x{00A0}\x{1680}\x{2000}-\x{200A}\x{2028}\x{2029}\x{202F}\x{205F}\x{3000}\x{FEFF}]/u', ' ', (string) $value );
+
+	return null === $normalised ? (string) $value : $normalised;
+}
+
+/**
+ * One or more email addresses, comma separated (the comment notification recipients).
+ *
+ * Addresses that are not valid are dropped rather than repaired: sanitize_email()
+ * strips characters and could turn a typo into someone else's real address.
+ *
+ * @param mixed $value Submitted value.
+ * @return string Valid addresses joined with ", ", or '' when none.
+ */
+function inspry_toolkit_sanitize_email_list( $value ) {
+	if ( ! is_scalar( $value ) ) {
+		return '';
+	}
+
+	$emails = array();
+	$seen   = array();
+
+	foreach ( preg_split( '/[\s,;]+/', inspry_toolkit_normalise_address_separators( $value ) ) as $email ) {
+		$email = trim( $email );
+
+		// Mailboxes are case-insensitive in practice; keep the first spelling entered.
+		if ( '' !== $email && is_email( $email ) && ! in_array( strtolower( $email ), $seen, true ) ) {
+			$emails[] = $email;
+			$seen[]   = strtolower( $email );
+		}
+	}
+
+	return implode( ', ', $emails );
+}
+
+/**
  * A whole number that may be left unset.
  *
  * @param mixed $value Submitted value.
@@ -384,6 +438,7 @@ function inspry_toolkit_options_register(){
     $users   = array( 'sanitize_callback' => 'inspry_toolkit_sanitize_user_list' );
     $plugins = array( 'sanitize_callback' => 'inspry_toolkit_sanitize_plugin_list' );
     $keys    = array( 'sanitize_callback' => 'inspry_toolkit_sanitize_key_list' );
+    $emails  = array( 'sanitize_callback' => 'inspry_toolkit_sanitize_email_list' );
 
     register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_backend_footer_agency_name', $text );
     register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_backend_footer_agency_url', $url );
@@ -410,6 +465,7 @@ function inspry_toolkit_options_register(){
     register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_payments_disable_check_admin_notifications_list', $users );
     register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_enable_plugin_activations_admin_notifications_list', $users );
     register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_enable_plugin_activations_admin_notifications_plugin_list', $plugins );
+    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_comment_notification_recipients_list', $emails );
 
 }
 add_action( 'admin_init', 'inspry_toolkit_options_register' );

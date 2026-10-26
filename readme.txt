@@ -4,7 +4,7 @@ Tags: maintenance, security, admin, notifications, xml-rpc
 Tested up to: 7.1
 Requires at least: 5.7
 Requires PHP: 7.2
-Stable tag: 1.0.39
+Stable tag: 1.0.40
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -58,6 +58,7 @@ Each setting can be enabled or disabled as needed to keep things light and custo
 * Receive email notifications when specific plugins are activated and deactivated
 * Receive email notifications for WooCommerce payment gateways set in test mode (only works with Stripe, Authorize.Net, and PayPal Payments)
 * Receive email notifications if WooCommerce payment gateways have been disabled
+* Send comment notification emails (including WooCommerce product reviews) to specified addresses instead of the post author and admin email; editorial notes, pingbacks, trackbacks and other comment types are not redirected
 
 You can also export and import plugin settings via .json file to ensure you have the same settings across all of your websites. 
 
@@ -76,6 +77,9 @@ Enjoy!
 3. Customize to your needs in your WordPress Dashboard's left sidebar under 'Agency Toolkit'.
 
 == Changelog ==
+= 1.0.40 =
+* New: Comment notification recipients (Email Notifications, off by default). Sends the WordPress comment notification emails, both "New comment on your post" and "A new comment is waiting for your approval", including WooCommerce product reviews, to the email addresses entered instead of to the post author and the site's admin email. Editorial notes (WordPress 7.1), pingbacks, trackbacks and other comment types keep their usual recipients. Whether the emails are sent at all is still set under Settings > Discussion. With the setting on but no valid address entered, WordPress's own recipients are kept. The address list is specific to the site and is not included in the settings export; the toggle is.
+* Bug Fix: The backend users summary reported two-factor as available, with enrollment counts, on sites where Kadence Security is active but its Two-Factor module is switched off, deregistered because the separate Two-Factor plugin is installed (where reading the summary could cause a fatal error), or disabled by ITSEC_DISABLE_MODULES. It now reports two-factor as unavailable with the reason "module_inactive", and the settings page notice explains all three states.
 = 1.0.39 =
 * Change: Now requires WordPress 5.7 or later (was 5.5). Sites on an older WordPress keep working on 1.0.38 and are not offered this update.
 * Bug Fix: Maintenance Mode now answers visitors with HTTP 503 and a Retry-After header, the standard for planned downtime. It answered 500, which search engines and uptime monitors read as a broken site.
