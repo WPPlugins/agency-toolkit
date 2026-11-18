@@ -45,6 +45,12 @@ $toolkit_performance_options = array(
         'details' => 'Removes the Really Simple Discovery service endpoint.'
 
     ),
+    array(
+        'name' => 'cron_empty_slot_cleanup',
+        'description' => 'Remove empty entries from the scheduled events list',
+        'details' => 'Some plugins, including Kadence Security ( formerly Solid Security ), can leave empty entries behind in the WordPress scheduled events list, which loads on every page view.  This removes them, including any that have already built up, and never changes the scheduled events themselves.'
+
+    ),
 
  );
 

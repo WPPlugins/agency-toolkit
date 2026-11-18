@@ -3,7 +3,7 @@
 Plugin Name: Agency Toolkit
 Plugin URI: https://wordpress.org/plugins/agency-toolkit/
 Description: Lightweight and modular client site tools to empower your agency.
-Version: 1.0.40
+Version: 1.0.41
 Requires at least: 5.7
 Requires PHP: 7.2
 Author: Inspry

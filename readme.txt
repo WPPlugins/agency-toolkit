@@ -4,7 +4,7 @@ Tags: maintenance, security, admin, notifications, xml-rpc
 Tested up to: 7.1
 Requires at least: 5.7
 Requires PHP: 7.2
-Stable tag: 1.0.40
+Stable tag: 1.0.41
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,7 @@ Each setting can be enabled or disabled as needed to keep things light and custo
 * Disable XML-RPC 
 * Disable Media Comments 
 * Remove RSD links 
+* Remove empty entries from the scheduled events list 
 
 **Email Notifications Settings:**
 
@@ -77,6 +78,8 @@ Enjoy!
 3. Customize to your needs in your WordPress Dashboard's left sidebar under 'Agency Toolkit'.
 
 == Changelog ==
+= 1.0.41 =
+* New: Remove empty entries from the scheduled events list (Performance, off by default). Some plugins, including Kadence Security (formerly Solid Security), leave empty entries behind in the WordPress scheduled events list, which is loaded on every page view and can grow to several megabytes. When enabled, the toolkit removes them whenever the list is saved, and clears any that have already built up. Scheduled events themselves are never changed.
 = 1.0.40 =
 * New: Comment notification recipients (Email Notifications, off by default). Sends the WordPress comment notification emails, both "New comment on your post" and "A new comment is waiting for your approval", including WooCommerce product reviews, to the email addresses entered instead of to the post author and the site's admin email. Editorial notes (WordPress 7.1), pingbacks, trackbacks and other comment types keep their usual recipients. Whether the emails are sent at all is still set under Settings > Discussion. With the setting on but no valid address entered, WordPress's own recipients are kept. The address list is specific to the site and is not included in the settings export; the toggle is.
 * Bug Fix: The backend users summary reported two-factor as available, with enrollment counts, on sites where Kadence Security is active but its Two-Factor module is switched off, deregistered because the separate Two-Factor plugin is installed (where reading the summary could cause a fatal error), or disabled by ITSEC_DISABLE_MODULES. It now reports two-factor as unavailable with the reason "module_inactive", and the settings page notice explains all three states.
