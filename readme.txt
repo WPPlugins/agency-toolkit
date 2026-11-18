@@ -4,7 +4,7 @@ Tags: maintenance, security, admin, notifications, xml-rpc
 Tested up to: 7.1
 Requires at least: 5.7
 Requires PHP: 7.2
-Stable tag: 1.0.41
+Stable tag: 1.0.42
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -78,6 +78,12 @@ Enjoy!
 3. Customize to your needs in your WordPress Dashboard's left sidebar under 'Agency Toolkit'.
 
 == Changelog ==
+= 1.0.42 =
+* New: A REST route for the plugin's settings at /wp-json/agency-toolkit/v1/settings. Administrators can read every setting, with an etag and a list of stored values the plugin could not use. Three settings can be changed through it, all at once or not at all, against the etag of a read: "Change admin email address shared in user emails", its address, and "Disable WordPress Admin Email Verification prompt". The "Limit the users who can view the Agency Toolkit Settings Page" setting applies to changes. The route can be removed with the agency_toolkit_settings_rest_enabled filter.
+* Security: The four email address settings (agency footer email, global sender address, the address shared in user emails, and the checksum report address) now accept only a valid address. An invalid address entered on the settings page is refused with a notice and the previous value is kept. "Change admin email address shared in user emails" with no valid address stored now leaves WordPress's own admin email in the notice instead of an empty space, and "Globally change email sender" ignores an invalid stored address instead of making every email fail.
+* Security: Every value written by the settings import now goes through the same cleaning as the settings form, and the import accepts only the plugin's own settings. Before, it accepted any option whose name began with the plugin's prefix.
+* Bug Fix: The settings export now converts the user lists of "Receive email notifications when specific plugins are activated and deactivated" and both WooCommerce payment checks to usernames, as it does for the other user lists. They were exported as user IDs, which point at different users on another site. A settings file made by this version should be imported into this version or later.
+* Change: The settings page now shows WordPress's "Settings saved." notice after a save.
 = 1.0.41 =
 * New: Remove empty entries from the scheduled events list (Performance, off by default). Some plugins, including Kadence Security (formerly Solid Security), leave empty entries behind in the WordPress scheduled events list, which is loaded on every page view and can grow to several megabytes. When enabled, the toolkit removes them whenever the list is saved, and clears any that have already built up. Scheduled events themselves are never changed.
 = 1.0.40 =

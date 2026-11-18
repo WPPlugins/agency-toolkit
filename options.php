@@ -2,7 +2,15 @@
 // Standard WP check if direct
 defined( 'ABSPATH' ) || exit;
 
-// Create all option settings
+/*
+ * Create all option settings.
+ *
+ * Declared global first: WP-CLI loads plugins from inside a function, where a
+ * file-level assignment is a local, and the registration below (on init since
+ * 1.0.42, so it runs under the CLI too) reads them with `global`.
+ */
+global $toolkit_performance_options, $toolkit_security_options, $toolkit_email_notification_options, $toolkit_options;
+
 $toolkit_performance_options = array(
     array(
         'name' => 'limit_post_revisions',
@@ -234,9 +242,10 @@ add_action( 'admin_menu', 'inspry_toolkit_options_menu_item' );
  * array), and a multi-select is an array of strings. Code across the plugin
  * compares these loosely and with empty(), and `users_summary` reads an explicit
  * 0 as "declined", so a callback that normalised the value would change
- * behaviour on the next save. They run for the settings form only: they are
- * registered on admin_init, and the import tool (init) and the rescue flow
- * (plugin load) write their options before that, as they always have.
+ * behaviour on the next save. Since 1.0.42 they are registered on init, so
+ * they also run for the import tool (init, hooked after this file's
+ * registration) and for the REST route; the rescue flow writes at plugin
+ * load, before any of them, as it always has.
  */
 
 /**
@@ -394,6 +403,45 @@ function inspry_toolkit_sanitize_email_list( $value ) {
 }
 
 /**
+ * One email address, or nothing.
+ *
+ * The only callback that refuses a value: an address that fails is_email() is
+ * not stored, the previous value is kept, and on the settings page a notice says
+ * so. The four address settings were plain text before 1.0.42, so an invalid
+ * address silently reached wp_mail() (as the From, or in a user's notice).
+ * While the REST route is restoring values after a failed write, the previous
+ * value is stored verbatim even if it would not pass today.
+ *
+ * @param mixed  $value  Submitted value.
+ * @param string $option Option name (passed by sanitize_option).
+ * @return string
+ */
+function inspry_toolkit_sanitize_email( $value, $option = '' ) {
+	if ( function_exists( 'inspry_toolkit_settings_rest_restoring' ) && inspry_toolkit_settings_rest_restoring() ) {
+		return is_scalar( $value ) ? (string) $value : '';
+	}
+
+	$value = is_scalar( $value ) ? trim( sanitize_text_field( (string) $value ) ) : '';
+
+	if ( '' === $value || is_email( $value ) ) {
+		return $value;
+	}
+
+	if ( function_exists( 'add_settings_error' ) ) {
+		add_settings_error(
+			(string) $option,
+			'invalid_email',
+			/* translators: %s: the address entered */
+			sprintf( __( '"%s" is not a valid email address; the previous value was kept.', 'agency-toolkit' ), $value )
+		);
+	}
+
+	$stored = '' !== (string) $option ? get_option( $option ) : '';
+
+	return is_scalar( $stored ) ? (string) $stored : '';
+}
+
+/**
  * A whole number that may be left unset.
  *
  * @param mixed $value Submitted value.
@@ -407,74 +455,39 @@ function inspry_toolkit_sanitize_number( $value ) {
 	return (string) absint( $value );
 }
 
-// Register options
-function inspry_toolkit_options_register(){
+/**
+ * Register every setting with the sanitize callback for its shape.
+ *
+ * Driven by settings-schema.php, so the registration, the export/import and
+ * the REST route describe the same settings. Each option is registered ONCE:
+ * registering one twice with different callbacks would run both on every
+ * save. Hooked on init (admin_init before 1.0.42) so the callbacks also run for
+ * values written by the import tool and the REST route. Nothing is registered
+ * with show_in_rest: these settings are not exposed through /wp/v2/settings.
+ *
+ * @return void
+ */
+function inspry_toolkit_options_register() {
+	foreach ( inspry_toolkit_settings_schema() as $name => $spec ) {
+		$callback = inspry_toolkit_settings_sanitizer( $spec['type'] );
 
-    // Get options
-    global $toolkit_options;
-    global $toolkit_performance_options;
-    global $toolkit_security_options;
-    global $toolkit_email_notification_options;
+		// register_setting() adds the filter with ONE accepted argument, so a callback
+		// never receives the option name. The email callback needs it to keep the
+		// previous value when it refuses an address, so the name is bound here.
+		if ( 'email' === $spec['type'] ) {
+			$callback = function ( $value ) use ( $name ) {
+				return inspry_toolkit_sanitize_email( $value, $name );
+			};
+		}
 
-    $toggle = array( 'sanitize_callback' => 'inspry_toolkit_sanitize_toggle' );
-
-    // Every feature's on/off setting. Each is registered here ONCE: registering an
-    // option twice with different callbacks would run both on every save.
-    foreach ( $toolkit_options as $option ) {
-        register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_' . $option[ "name" ], $toggle );
-    }
-
-    foreach ( $toolkit_performance_options as $option ) {
-        register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_' . $option[ "name" ], $toggle );
-    }
-
-    foreach ( $toolkit_security_options as $option ) {
-        register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_' . $option[ "name" ], $toggle );
-    }
-
-    foreach ( $toolkit_email_notification_options as $option ) {
-        register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_' . $option[ "name" ], $toggle );
-    }
-
-    // The settings that hang off those features, by the shape of their value.
-    $text    = array( 'sanitize_callback' => 'inspry_toolkit_sanitize_text' );
-    $html    = array( 'sanitize_callback' => 'inspry_toolkit_sanitize_html' );
-    $url     = array( 'sanitize_callback' => 'inspry_toolkit_sanitize_url' );
-    $number  = array( 'sanitize_callback' => 'inspry_toolkit_sanitize_number' );
-    $users   = array( 'sanitize_callback' => 'inspry_toolkit_sanitize_user_list' );
-    $plugins = array( 'sanitize_callback' => 'inspry_toolkit_sanitize_plugin_list' );
-    $keys    = array( 'sanitize_callback' => 'inspry_toolkit_sanitize_key_list' );
-    $emails  = array( 'sanitize_callback' => 'inspry_toolkit_sanitize_email_list' );
-
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_backend_footer_agency_name', $text );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_backend_footer_agency_url', $url );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_backend_footer_agency_email', $text );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_backend_logo_image', $url );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_limit_post_revisions_number', $number );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_limit_admins_list', $users );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_maintenance_mode_heading', $html );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_maintenance_mode_sentence', $html );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_change_email_sender_address', $text );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_change_email_sender_name', $text );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_disable_installs_and_updates_list', $users );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_enable_plugin_update_admin_notifications_list', $users );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_enable_plugin_update_admin_notifications_plugin_list', $plugins );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_change_user_notifications_email_sender', $text );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_checksum_verification_for_wordpress_core_files_email_send', $text );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_remove_site_health_user_list', $users );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_limit_users_modify_admin_email_user_list', $users );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_disable_admin_notice_user_list', $users );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_development_environment_user_list', $users );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_development_environment_host_name', $text );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_manage_development_environment_banner_color', $keys );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_payments_test_mode_check_admin_notifications_list', $users );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_payments_disable_check_admin_notifications_list', $users );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_enable_plugin_activations_admin_notifications_list', $users );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_enable_plugin_activations_admin_notifications_plugin_list', $plugins );
-    register_setting( 'inspry_toolkit_options_group', 'inspry_toolkit_comment_notification_recipients_list', $emails );
-
+		register_setting(
+			'inspry_toolkit_options_group',
+			$name,
+			array( 'sanitize_callback' => $callback )
+		);
+	}
 }
-add_action( 'admin_init', 'inspry_toolkit_options_register' );
+add_action( 'init', 'inspry_toolkit_options_register' );
 
 // Include media uploader script function
 function inspry_toolkit_options_page_enqueue( $hook ){
@@ -536,6 +549,8 @@ function inspry_toolkit_options_page(){
 // Options page HTML and JS
 function inspry_toolkit_options_page_html(){
 
+	// Core prints settings notices on its own Settings pages only; this is a top-level page.
+	settings_errors();
 ?>
 
     <div class="atp-option">

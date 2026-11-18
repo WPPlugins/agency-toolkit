@@ -3,7 +3,7 @@
 Plugin Name: Agency Toolkit
 Plugin URI: https://wordpress.org/plugins/agency-toolkit/
 Description: Lightweight and modular client site tools to empower your agency.
-Version: 1.0.41
+Version: 1.0.42
 Requires at least: 5.7
 Requires PHP: 7.2
 Author: Inspry
@@ -68,6 +68,8 @@ require plugin_dir_path( __FILE__ ) . 'privacy.php';
 
 // Include the options page file
 require plugin_dir_path( __FILE__ ) . 'options.php';
+// One description of every setting; read by the registration, the export/import and the REST route
+require plugin_dir_path( __FILE__ ) . 'settings-schema.php';
 require plugin_dir_path( __FILE__ ) . 'html/header.php';
 require plugin_dir_path( __FILE__ ) . 'html/general.php';
 require plugin_dir_path( __FILE__ ) . 'html/performance.php';
@@ -77,6 +79,9 @@ require plugin_dir_path( __FILE__ ) . 'html/faqs.php';
 require plugin_dir_path( __FILE__ ) . 'html/tools.php';
 
 require plugin_dir_path( __FILE__ ) . 'tools.php';
+
+// The settings REST route; always loaded (the loop below includes only enabled features)
+require plugin_dir_path( __FILE__ ) . 'functions/settings-rest.php';
 
 $plugin_data    = get_file_data( __FILE__, array( 'Version' => 'Version' ), false );
 $plugin_version = $plugin_data['Version'];

@@ -15,8 +15,8 @@ function inspry_toolkit_sender_from_email_name( $old ) {
 	return $sender_email_name;
 }
 
-// Make sure option isn't empty
-if ( ! empty( get_option( 'inspry_toolkit_change_email_sender_address') ) ){
+// Only a valid address: an invalid From makes every wp_mail() call fail.
+if ( is_email( trim( (string) get_option( 'inspry_toolkit_change_email_sender_address' ) ) ) ) {
 
     // Change sender email address
     add_filter( 'wp_mail_from', 'inspry_toolkit_sender_from_email' );
