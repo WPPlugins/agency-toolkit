@@ -38,7 +38,7 @@ $toolkit_performance_options = array(
     array(
         'name' => 'disable_xml_rpc',
         'description' => 'Disable XML-RPC',
-        'details' => 'Disable this legacy core WordPress API entirely to prevent malicious activity.   Ensure you do not have any services using the service.'
+        'details' => 'Disable this legacy core WordPress API entirely to prevent malicious activity: every request to xmlrpc.php is refused.  Ensure you do not have any services using the service.  Requests for Jetpack\'s connection, which WooCommerce also uses, are the one exception: they are still answered, limited to Jetpack\'s own methods.'
 
     ),
     array(
@@ -184,8 +184,8 @@ $toolkit_email_notification_options = array(
 $toolkit_options = array(
     array(
         'name' => 'limit_admins',
-        'description' => 'Limit the users who can view the Agency Toolkit Settings Page',
-        'details' => 'Limit the WordPress users who can view and modify the Agency Toolkit settings.'
+        'description' => 'Limit the users who can view the Inspry Toolkit Settings Page',
+        'details' => 'Limit the WordPress users who can view and modify the Inspry Toolkit settings.'
 
     ),
     array(
@@ -220,8 +220,8 @@ function inspry_toolkit_options_menu_item(){
     $agency_toolkit_restriction_enabled = get_option( 'inspry_toolkit_limit_admins' ) === '1';
     $agency_toolkit_access = get_option( 'inspry_toolkit_limit_admins_list' );
     if ( is_admin() && ( ! $agency_toolkit_restriction_enabled || empty( $agency_toolkit_access ) || ( in_array( get_current_user_id(), $agency_toolkit_access ) ) ) ) {
-        $icon_url = plugin_dir_url( __DIR__ ).'agency-toolkit/assets/images/agency-toolkit-white-logo.svg';
-        add_menu_page( 'Agency Toolkit Options', 'Agency Toolkit', 'manage_options', 'inspry-agency-toolkit', 'inspry_toolkit_options_page', "$icon_url", 80 );
+        $icon_url = plugins_url( 'assets/images/inspry-mark-white.svg', __FILE__ );
+        add_menu_page( 'Inspry Toolkit Options', 'Inspry Toolkit', 'manage_options', 'inspry-agency-toolkit', 'inspry_toolkit_options_page', "$icon_url", 80 );
         add_submenu_page(  'inspry_toolkit_options_page', 'FAQs', 'FAQs', 'manage_options', 'inspry-toolkit-faqs', 'inspry_toolkit_faqs' );
     } else {
 

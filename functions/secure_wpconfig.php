@@ -6,7 +6,7 @@ defined( 'ABSPATH' ) || exit;
 function inspry_toolkit_show_file_error() {
     ?>
     <div class="notice notice-error">
-        <p style="font-weight: bold;"><?php esc_html_e('ERROR: Agency Toolkit', 'agency-toolkit'); ?></p>
+        <p style="font-weight: bold;"><?php esc_html_e('ERROR: Inspry Toolkit', 'agency-toolkit'); ?></p>
         <p><?php esc_html_e('Failed to save settings for', 'agency-toolkit'); ?> <b><?php esc_html_e('Secure the wp-config.php file using .htaccess', 'agency-toolkit'); ?></b>. <?php esc_html_e("Please check the wp-config.php and .htaccess permissions on your web server'", 'agency-toolkit'); ?>.</p>
     </div>
     <?php

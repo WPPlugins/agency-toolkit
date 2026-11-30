@@ -13,29 +13,29 @@ function inspry_toolkit_faqs(){
             <div class="atp-faq-content">
                 <div class="atp-faq-drawer">
                     <input class="atp-faq-drawer__trigger" id="atp-faq-drawer-01" type="checkbox" checked/>
-                    <label class="atp-faq-drawer__title" for="atp-faq-drawer-01"> What is the Agency Tookit Plugin?</label>
+                    <label class="atp-faq-drawer__title" for="atp-faq-drawer-01"> What is Inspry Toolkit?</label>
                     <div class="atp-faq-drawer__content-wrapper">
                         <div class="atp-faq-drawer__content">
-                            <p> The plugin is a lightweight, modularized plugin that includes all of the basic tweaks and optimizations most agencies and freelancers will need to configure on their client WordPress websites.  This all-in-one solution was made with performance in mind and replaces the need for dozens of small plugins that may add bloat or conflict with client WordPress sites.</p>
+                            <p>Inspry Toolkit is a lightweight, modular plugin built by Inspry, a WordPress and WooCommerce agency. We use it on the websites we manage. It keeps the security, clean-up, notification and maintenance settings for a site in one place. It was made with performance in mind and replaces the need for dozens of small plugins that may add bloat or conflict with each other.</p>
                         </div>
                     </div>
                 </div>
 
                 <div class="atp-faq-drawer">
                     <input class="atp-faq-drawer__trigger" id="atp-faq-drawer-02" type="checkbox" />
-                    <label class="atp-faq-drawer__title" for="atp-faq-drawer-02"> Who is the Agency Toolkit plugin for?</label>
+                    <label class="atp-faq-drawer__title" for="atp-faq-drawer-02"> Who is Inspry Toolkit for?</label>
                     <div class="atp-faq-drawer__content-wrapper">
                         <div class="atp-faq-drawer__content">
-                            <p>The plugin is built for agencies, freelancers, IT departments, webmasters and any other individuals who manage multiple WordPress websites who need to provide a uniform configuration setup for their websites.</p>
+                            <p>We built it for the websites in our care. It is also free for anyone who looks after WordPress websites and wants the same dependable setup on each of them: agencies, freelancers, IT departments and site owners.</p>
                         </div>
                      </div>
                 </div>
                 <div class="atp-faq-drawer">
                     <input class="atp-faq-drawer__trigger" id="atp-faq-drawer-03" type="checkbox" />
-                    <label class="atp-faq-drawer__title" for="atp-faq-drawer-03">What if I lock myself out of the Agency Toolkit interface?</label>
+                    <label class="atp-faq-drawer__title" for="atp-faq-drawer-03">What if I lock myself out of the Inspry Toolkit interface?</label>
                     <div class="atp-faq-drawer__content-wrapper">
                         <div class="atp-faq-drawer__content">
-                            <p>We have you covered.  Simply go to 'domain.com/wp-admin/admin.php?page=inspry-agency-toolkit&rescue=email' where 'domain.com' is the WordPress website root domain and 'email' is the email associated with your WordPress admin user account.  This will send a new email to your email address with a link to reset the 'Limit the users who can view the Agency Toolkit Settings Page' setting.  This way all WordPress admin users can access access the Agency Toolkit plugin interface.  You can then re-select the users who should be able to access the interface in that setting.</p>
+                            <p>We have you covered. Simply go to 'domain.com/wp-admin/admin.php?page=inspry-agency-toolkit&rescue=email' where 'domain.com' is the WordPress website root domain and 'email' is the email associated with your WordPress admin user account. This will send a new email to your email address with a link to reset the 'Limit the users who can view the Inspry Toolkit Settings Page' setting. This way all WordPress admin users can access the Inspry Toolkit interface. You can then re-select the users who should be able to access the interface in that setting.</p>
                         </div>
                      </div>
                 </div>

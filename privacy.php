@@ -28,7 +28,7 @@ add_action( 'admin_init', 'inspry_toolkit_privacy_policy_content' );
  */
 function inspry_toolkit_privacy_register_exporter( $exporters ) {
 	$exporters['agency-toolkit-last-seen'] = array(
-		'exporter_friendly_name' => __( 'Agency Toolkit: last active in the admin', 'agency-toolkit' ),
+		'exporter_friendly_name' => __( 'Inspry Toolkit: last active in the admin', 'agency-toolkit' ),
 		'callback'               => 'inspry_toolkit_privacy_export_last_seen',
 	);
 
@@ -49,7 +49,7 @@ function inspry_toolkit_privacy_export_last_seen( $email_address ) {
 	if ( $seen > 0 ) {
 		$data[] = array(
 			'group_id'    => 'agency-toolkit',
-			'group_label' => __( 'Agency Toolkit', 'agency-toolkit' ),
+			'group_label' => __( 'Inspry Toolkit', 'agency-toolkit' ),
 			'item_id'     => 'agency-toolkit-last-seen-' . $user->ID,
 			'data'        => array(
 				array(
@@ -74,7 +74,7 @@ function inspry_toolkit_privacy_export_last_seen( $email_address ) {
  */
 function inspry_toolkit_privacy_register_eraser( $erasers ) {
 	$erasers['agency-toolkit-last-seen'] = array(
-		'eraser_friendly_name' => __( 'Agency Toolkit: last active in the admin', 'agency-toolkit' ),
+		'eraser_friendly_name' => __( 'Inspry Toolkit: last active in the admin', 'agency-toolkit' ),
 		'callback'             => 'inspry_toolkit_privacy_erase_last_seen',
 	);
 
@@ -111,7 +111,7 @@ function inspry_toolkit_privacy_policy_content() {
 	}
 
 	wp_add_privacy_policy_content(
-		__( 'Agency Toolkit', 'agency-toolkit' ),
+		__( 'Inspry Toolkit', 'agency-toolkit' ),
 		wp_kses_post(
 			'<p>' . __( 'When the backend users summary is on, this site records when each administrator, shop manager, editor, author and contributor was last active in the WordPress admin, at most once per hour. The timestamp is stored on this site only. Site administrators can read counts built from it (for example, how many users have not signed in for 90 days). Those counts include no names or email addresses, with one exception: an administrator account with no recorded activity for a year is listed with its username, display name and email address, so the site owner can be asked whether the account is still needed. Customers and subscribers are never recorded. The timestamp is deleted when the user is deleted, when their personal data is erased, or when the plugin is uninstalled.', 'agency-toolkit' ) . '</p>'
 		)

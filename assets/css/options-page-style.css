@@ -52,7 +52,7 @@
 	font-weight: 500;
 	font-size: 14px;
 	line-height: 20px;
-	background: #099250;
+	background: #1f413b;
 	border-radius: 8px;
 	border: unset;
 	color: #fff;
@@ -71,7 +71,7 @@
 	cursor: pointer;
 }
 .atp-green-btn:hover{
-	background: #087443;
+	background: #16302b;
 	color: #fff;
 }
 .atp-white-btn:hover{
@@ -140,14 +140,14 @@ p.submit input[type="submit"]{
 	font-weight: 500;
 	font-size: 14px;
 	line-height: 20px;
-	background: #099250;
+	background: #1f413b;
 	border-radius: 8px;
 	border: unset;
 	color: #fff;
 	cursor: pointer;
 }
 p.submit input[type="submit"]:hover{
-	background: #087443;
+	background: #16302b;
 	color: #fff;
 }
 .atp-body-content{
@@ -220,8 +220,8 @@ p.submit input[type="submit"]:hover{
 #radio4:hover ~ .atp-tabs #fourth-tab,
 #radio5:hover ~ .atp-tabs #fifth-tab,
 #radio6:hover ~ .atp-tabs #sixth-tab{
-	background: #eae2fb;
-	color: #6941c6;
+	background: #f1faf9;
+	color: #1f413b;
 	cursor: default;
 	cursor: pointer;
 }
@@ -231,8 +231,8 @@ p.submit input[type="submit"]:hover{
 #radio4:checked ~ .atp-tabs #fourth-tab,
 #radio5:checked ~ .atp-tabs #fifth-tab,
 #radio6:checked ~ .atp-tabs #sixth-tab{
-	background: #EDFCF2 !important;
-    color: #027A48 !important;
+	background: #e6f7f5 !important;
+    color: #1f413b !important;
     cursor: default;
 }
 .atp-radio-tabs .atp-panels {
@@ -348,10 +348,10 @@ p.submit input[type="submit"]:hover{
 	border-radius: 90px;
 }
 .atp-label-content .atp-check-box-design input:checked + label {
-	background: #039855;
+	background: #1f413b;
 }
 /*.atp-label-content .atp-check-box-design input:checked + label:hover {
-	background: #6941c6;
+	background: #1f413b;
 }*/
 .atp-label-content .atp-check-box-design input:checked + label:after {
 	left: calc(100% - 2px);
@@ -404,7 +404,7 @@ p.submit input[type="submit"]:hover{
 .atp-form-control input:focus-visible,
 .atp-form-control select:focus-visible{
 	outline: unset;
-	border: 1px solid #6941c6;
+	border: 1px solid #1f413b;
 }
 .atp-file-input{
 	margin-bottom: 10px;
@@ -463,7 +463,7 @@ p.submit input[type="submit"]:hover{
 }
 
 .select2.select2-container.select2-container--focus .select2-selection {
-	border: 1px solid #6941c6;
+	border: 1px solid #1f413b;
 }
 
 .select2.select2-container .select2-selection--multiple {
@@ -776,14 +776,14 @@ input[type="submit"].button.atp_submit_form_button{
 	font-weight: 500 !important;
 	font-size: 14px !important;
 	line-height: 20px !important;
-	background: #099250 !important;
+	background: #1f413b !important;
 	border-radius: 8px !important;
 	border: unset !important;
 	color: #fff !important;
 	cursor: pointer !important;
 }
 input[type="submit"].button.atp_submit_form_button:hover{
-	background: #087443 !important;
+	background: #16302b !important;
 	color: #fff !important;
 }
 

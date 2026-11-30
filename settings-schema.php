@@ -1,6 +1,6 @@
 <?php
 /**
- * One description of every Agency Toolkit setting.
+ * One description of every Inspry Toolkit setting.
  *
  * The settings registration (options.php), the settings export and import
  * (tools.php) and the REST route (functions/settings-rest.php) all read this

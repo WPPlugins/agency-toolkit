@@ -7,7 +7,7 @@ defined( 'ABSPATH' ) || exit;
 function inspry_toolkit_show_error() {
     ?>
     <div class="notice notice-error">
-        <p style="font-weight: bold;">ERROR: Agency Toolkit</p>
+        <p style="font-weight: bold;">ERROR: Inspry Toolkit</p>
         <p>Failed to save settings for <b>Stop User Enumeration</b>.  Please check the wp-config.php and .htaccess permissions on your web server'.</p>
     </div>
     <?php

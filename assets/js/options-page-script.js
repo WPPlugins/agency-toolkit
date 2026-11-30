@@ -6,7 +6,7 @@ jQuery( document ).ready( function( $ ) {
 
     var media_uploader;
 
-    $( '#upload_backend_logo_image_button' ).click( function( e ) {
+    $( '#upload_backend_logo_image_button' ).on( 'click', function( e ) {
 
         e.preventDefault();
 
@@ -93,7 +93,7 @@ jQuery( document ).ready( function( $ ) {
 
     // Run function on form change
 
-    jQuery( '#inspry_toolkit_options_form' ).change( function() {
+    jQuery( '#inspry_toolkit_options_form' ).on( 'change', function() {
 
         inspry_toolkit_custom_options_dynamic_check( inspry_toolkit_custom_options );
 
@@ -109,7 +109,7 @@ jQuery( document ).ready( function( $ ) {
 jQuery(document).ready(function($) {
 
     $('.atp-body-content #submit').on('click',function (){
-        $('#inspry_toolkit_options_form').submit();
+        $('#inspry_toolkit_options_form').trigger('submit');
     });
 
 	$(".js-select2-multi.user").select2({
@@ -131,19 +131,19 @@ jQuery(document).ready(function ($){
     if (optionValue !== null) {
         switch (optionValue) {
             case 'general':
-                $('#first-tab').click();
+                $('#first-tab').trigger('click');
                 break;
             case 'security':
-                $('#second-tab').click();
+                $('#second-tab').trigger('click');
                 break;
             case 'perf':
-                $('#third-tab').click();
+                $('#third-tab').trigger('click');
                 break;
             case 'email_noti':
-                $('#fourth-tab').click();
+                $('#fourth-tab').trigger('click');
                 break;
             case 'tools':
-                $('#fifth-tab').click();
+                $('#fifth-tab').trigger('click');
                 break;
         }
     }
@@ -164,7 +164,7 @@ jQuery(document).ready(function ($){
          localStorage.setItem('atp_tab_option', 'tools');
     });
 
-    $('#inspry_toolkit_control_wp_core_updates').change(function() {
+    $('#inspry_toolkit_control_wp_core_updates').on('change', function() {
 
         if ($(this).is(':checked')) {
         

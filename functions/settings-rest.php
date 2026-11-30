@@ -12,7 +12,7 @@
  * POST/PUT/PATCH changes the few settings the schema marks rest_writable, all at
  * once or not at all. It needs the etag from a GET the caller has reviewed, so a
  * change is always made against a known state. The "Limit the users who can view
- * the Agency Toolkit Settings Page" setting applies to writes, as it does to the
+ * the Inspry Toolkit Settings Page" setting applies to writes, as it does to the
  * settings page.
  *
  * Always loaded (main.php): the route exists whatever the settings say, unless the
@@ -93,7 +93,7 @@ function inspry_toolkit_settings_rest_read_permission() {
 }
 
 /**
- * Writes: an administrator the "Limit the users who can view the Agency Toolkit
+ * Writes: an administrator the "Limit the users who can view the Inspry Toolkit
  * Settings Page" setting allows.
  *
  * The status must be set explicitly: core passes a WP_Error from a permission
@@ -105,7 +105,7 @@ function inspry_toolkit_settings_rest_write_permission() {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		return new WP_Error(
 			'agency_toolkit_forbidden',
-			__( 'Changing Agency Toolkit settings requires the manage_options capability.', 'agency-toolkit' ),
+			__( 'Changing Inspry Toolkit settings requires the manage_options capability.', 'agency-toolkit' ),
 			array( 'status' => 403 )
 		);
 	}
@@ -113,7 +113,7 @@ function inspry_toolkit_settings_rest_write_permission() {
 	if ( ! inspry_toolkit_settings_rest_limit_admins_allows( get_current_user_id() ) ) {
 		return new WP_Error(
 			'agency_toolkit_access_restricted',
-			__( 'This user is not on the list of administrators allowed to change Agency Toolkit settings.', 'agency-toolkit' ),
+			__( 'This user is not on the list of administrators allowed to change Inspry Toolkit settings.', 'agency-toolkit' ),
 			array( 'status' => 403 )
 		);
 	}

@@ -759,7 +759,7 @@ function inspry_toolkit_users_summary_notice() {
 	}
 	?>
 	<div class="notice notice-warning">
-		<p><strong><?php esc_html_e( 'Agency Toolkit: Backend Users Summary', 'agency-toolkit' ); ?></strong></p>
+		<p><strong><?php esc_html_e( 'Inspry Toolkit: Backend Users Summary', 'agency-toolkit' ); ?></strong></p>
 		<p><?php echo esc_html( $message ); ?></p>
 	</div>
 	<?php

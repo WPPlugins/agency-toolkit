@@ -1,6 +1,6 @@
-# Agency Toolkit
+# Inspry Toolkit
 
-WordPress plugin for agency site management.
+The WordPress plugin Inspry runs on the websites it manages.
 
 ## Development
 

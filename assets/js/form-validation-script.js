@@ -170,7 +170,7 @@
 
             var option_tab_id = get_all_errors.first().closest('.atp-panel').data('id');
 
-            $(`#${option_tab_id}`).click();
+            $(`#${option_tab_id}`).trigger('click');
 
             $('html, body').animate({
                 scrollTop: ($('.validate-error').first().offset().top - 100) 

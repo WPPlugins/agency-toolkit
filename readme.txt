@@ -1,24 +1,24 @@
-=== Agency Toolkit ===
+=== Inspry Toolkit ===
 Contributors: inspry
 Tags: maintenance, security, admin, notifications, xml-rpc
-Tested up to: 7.1
+Tested up to: 7.2
 Requires at least: 5.7
 Requires PHP: 7.2
-Stable tag: 1.0.42
+Stable tag: 1.0.44
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Lightweight, modular client-site tools for agencies: security hardening, admin clean-up, notifications and maintenance settings.
+Security hardening, admin clean-up, notifications and maintenance settings for WordPress sites, built and used by Inspry.
 
 == Description ==
 
-The Agency Toolkit plugin provides a lightweight way for agency owners, freelancers and website owners to quickly debug, optimize, and streamline the WordPress experience without needing a dozen or more additional plugins. This plugin came out of a need for our own agency to standardize the WordPress settings across all of our maintenance clients. This plugin saves time and maintenance by reducing the need for many other third party plugins and ensures only privileged users can access these settings.
+Inspry Toolkit is the plugin that [Inspry](https://www.inspry.com/), a WordPress and WooCommerce agency, runs on the websites it manages. It gives you one place for a site's security, clean-up, notification and maintenance settings, without needing a dozen or more additional plugins, and it is free for anyone to use: agencies, freelancers and site owners alike. The plugin came out of our own need to standardize the WordPress settings across all of our maintenance clients, and you can limit which administrators can reach its settings. It was previously named Agency Toolkit.
 
 Each setting can be enabled or disabled as needed to keep things light and customized to your own needs. Currently, we support the following with more to be added:
 
 **General Settings:**
 
-* Limit the users who can view the Agency Toolkit Settings Page 
+* Limit the users who can view the Inspry Toolkit Settings Page 
 * Enable maintenance mode 
 * Enable the WordPress debugger 
 * Enable a custom agency footer with a name, URL and email in the WordPress Dashboard 
@@ -63,9 +63,9 @@ Each setting can be enabled or disabled as needed to keep things light and custo
 
 You can also export and import plugin settings via .json file to ensure you have the same settings across all of your websites. 
 
-**What if I lock myself out of the Agency Toolkit interface?**
+**What if I lock myself out of the Inspry Toolkit interface?**
 
-We have you covered. Simply go to **'domain.com/wp-admin/admin.php?page=inspry-agency-toolkit&rescue=email'** where **'domain.com'** is the WordPress website root domain and 'email' is the email associated with your WordPress admin user account.  This will send a new email to your email address with a link to reset the 'Limit the users who can view the Agency Toolkit Settings Page' setting.  This way all WordPress admin users can access access the Agency Toolkit plugin interface.  You can then re-select the users who should be able to access the interface in that setting.
+We have you covered. Simply go to **'domain.com/wp-admin/admin.php?page=inspry-agency-toolkit&rescue=email'** where **'domain.com'** is the WordPress website root domain and 'email' is the email associated with your WordPress admin user account. This will send a new email to your email address with a link to reset the 'Limit the users who can view the Inspry Toolkit Settings Page' setting. This way all WordPress admin users can access the Inspry Toolkit interface. You can then re-select the users who should be able to access the interface in that setting.
 
 See an option or tweak that you would find useful? Just email us and let us know. 
 
@@ -75,9 +75,19 @@ Enjoy!
 
 1. Install the plugin through the WordPress repository, upload the zip file via the WordPress Dashboard Plugins page or upload to your website's plugins folder.
 2. Activate the plugin through the Plugin dashboard in WordPress.
-3. Customize to your needs in your WordPress Dashboard's left sidebar under 'Agency Toolkit'.
+3. Customize to your needs in your WordPress Dashboard's left sidebar under 'Inspry Toolkit'.
 
 == Changelog ==
+= 1.0.44 =
+* Change: The plugin is now named Inspry Toolkit, after the agency that builds it and runs it on the websites it manages. It has a new logo and the settings page uses Inspry's colors. It was previously named Agency Toolkit.
+* Change: Your settings are not affected. Every setting and its stored value, the settings page address, the REST routes and the plugin's WordPress.org address stay the same. There is nothing to do after updating.
+* Change: The agency footer and login logo settings are untouched. They stay off unless you turn them on, and keep the name, links and logo you entered.
+* Bug Fix: In the Inspry Toolkit Admin Access Reset, an expired link is now reported as an error instead of a success message, and entering an email address that no user has says so instead of saying the link timed out.
+= 1.0.43 =
+* Change: Tested with WordPress 7.2 and PHP 8.6.
+* Change: The settings page scripts no longer use jQuery event shorthand methods, which the jQuery Migrate version in WordPress 7.2 reports as deprecated.
+* Security: "Disable XML-RPC" now refuses every request to xmlrpc.php with a 403. Before, it only switched off the methods that need a login, so the file still answered the ones that need none, including pingback.ping and system.multicall. Requests for Jetpack's connection, which WooCommerce also uses, are still answered, limited to Jetpack's own methods, so Jetpack and the WooCommerce services that rely on it keep working with the setting on. Developers can let another integration through with the agency_toolkit_block_xmlrpc_request filter, which brings the methods that need no login back for that request.
+* Bug Fix: With the environment indicator showing a staging site, the striped line across the top of the admin bar pushed every admin bar item 4 pixels down, out of the bar. The line is now drawn over the top edge of the bar and the items stay in place.
 = 1.0.42 =
 * New: A REST route for the plugin's settings at /wp-json/agency-toolkit/v1/settings. Administrators can read every setting, with an etag and a list of stored values the plugin could not use. Three settings can be changed through it, all at once or not at all, against the etag of a read: "Change admin email address shared in user emails", its address, and "Disable WordPress Admin Email Verification prompt". The "Limit the users who can view the Agency Toolkit Settings Page" setting applies to changes. The route can be removed with the agency_toolkit_settings_rest_enabled filter.
 * Security: The four email address settings (agency footer email, global sender address, the address shared in user emails, and the checksum report address) now accept only a valid address. An invalid address entered on the settings page is refused with a notice and the previous value is kept. "Change admin email address shared in user emails" with no valid address stored now leaves WordPress's own admin email in the notice instead of an empty space, and "Globally change email sender" ignores an invalid stored address instead of making every email fail.

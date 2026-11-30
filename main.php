@@ -1,9 +1,9 @@
 <?php
 /*
-Plugin Name: Agency Toolkit
+Plugin Name: Inspry Toolkit
 Plugin URI: https://wordpress.org/plugins/agency-toolkit/
-Description: Lightweight and modular client site tools to empower your agency.
-Version: 1.0.42
+Description: Security hardening, admin clean-up, notifications and maintenance settings for WordPress sites, built and used by Inspry.
+Version: 1.0.44
 Requires at least: 5.7
 Requires PHP: 7.2
 Author: Inspry
@@ -44,8 +44,8 @@ function inspry_toolkit_activation_notification_notice() {
 		// Display notification
 		?>
 		<div class="notice notice-success is-dismissible">
-			<p style="font-weight: bold;">Agency Toolkit Activated</p>
-			<p>Agency Toolkit plugin has been activated. You may visit your options page <strong><a href="
+			<p style="font-weight: bold;">Inspry Toolkit Activated</p>
+			<p>Inspry Toolkit has been activated. You may visit your options page <strong><a href="
 			<?php
 			echo esc_url(
 				get_admin_url()

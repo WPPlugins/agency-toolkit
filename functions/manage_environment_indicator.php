@@ -70,6 +70,11 @@ function inspry_toolkit_manage_environment_indicator() {
                     background: url( " . esc_url( plugin_dir_url( __DIR__ ) ) . "assets/images/dev-mode-red.svg ) 25px 0px repeat-x;
                     content: '';
                     display: block;
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    z-index: 100000;
+                    pointer-events: none;
                 }
 
                 #wp-admin-bar-staging-environment-indicator {
@@ -84,12 +89,15 @@ function inspry_toolkit_manage_environment_indicator() {
                     background: url( " . esc_url( plugin_dir_url( __DIR__ ) ) . "assets/images/dev-mode-yellow.svg ) 25px 0px repeat-x;
                     content: '';
                     display: block;
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    z-index: 100000;
+                    pointer-events: none;
                 }
 
                 #wp-admin-bar-staging-environment-indicator {
                     background-color: #bb9a18 !important;
-                    height: 28px !important;
-                    line-height: 28px !important;
                 }";
             }
         } else {
