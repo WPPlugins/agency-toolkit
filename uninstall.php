@@ -1,9 +1,9 @@
 <?php
 /**
- * Uninstall: remove the personal data the backend users summary recorded.
+ * Uninstall: remove the personal data the plugin recorded.
  *
- * Only the last-seen timestamps (user meta) and the observation start date are
- * removed, plus any .htaccess rules still in place (deactivation normally
+ * Only the last-seen timestamps (user meta), the observation start date and the note
+ * of who last changed the AI readiness settings over REST are removed, plus any .htaccess rules still in place (deactivation normally
  * removed them already). Settings are kept, as they always have been, so a
  * reinstall keeps the site's choices, including a declined users summary.
  *
@@ -32,8 +32,18 @@ if ( is_multisite() ) {
 	foreach ( $inspry_toolkit_site_ids as $inspry_toolkit_site_id ) {
 		switch_to_blog( $inspry_toolkit_site_id );
 		delete_option( 'inspry_toolkit_last_seen_since' );
+		delete_option( 'inspry_toolkit_ai_last_rest_change' );
+		delete_option( 'inspry_toolkit_cron_last_ran' );
+		delete_option( 'inspry_toolkit_health_since' );
+		delete_option( 'inspry_toolkit_mail_health' );
+		wp_clear_scheduled_hook( 'inspry_toolkit_cron_heartbeat' );
 		restore_current_blog();
 	}
 } else {
 	delete_option( 'inspry_toolkit_last_seen_since' );
+	delete_option( 'inspry_toolkit_ai_last_rest_change' );
+	delete_option( 'inspry_toolkit_cron_last_ran' );
+	delete_option( 'inspry_toolkit_health_since' );
+	delete_option( 'inspry_toolkit_mail_health' );
+	wp_clear_scheduled_hook( 'inspry_toolkit_cron_heartbeat' );
 }

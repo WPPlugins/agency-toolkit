@@ -11,7 +11,8 @@
  *
  * POST/PUT/PATCH changes the few settings the schema marks rest_writable, all at
  * once or not at all. It needs the etag from a GET the caller has reviewed, so a
- * change is always made against a known state. The "Limit the users who can view
+ * change is always made against a known state. A dry run that touches the AI
+ * readiness settings also returns what the public site would say after the change. The "Limit the users who can view
  * the Inspry Toolkit Settings Page" setting applies to writes, as it does to the
  * settings page.
  *
@@ -57,6 +58,13 @@ function inspry_toolkit_settings_rest_register_route() {
 				'methods'             => WP_REST_Server::READABLE,
 				'callback'            => 'inspry_toolkit_settings_rest_read',
 				'permission_callback' => 'inspry_toolkit_settings_rest_read_permission',
+				'args'                => array(
+					'include' => array(
+						'description' => 'Send "ai_readiness" to also get what that feature would publish on this site. It runs other plugins\' robots.txt code, so it is not part of an ordinary read.',
+						'type'        => 'string',
+						'enum'        => array( 'ai_readiness' ),
+					),
+				),
 			),
 			array(
 				'methods'             => WP_REST_Server::EDITABLE,
@@ -231,9 +239,10 @@ function inspry_toolkit_settings_rest_no_cache( $response ) {
 /**
  * GET.
  *
+ * @param WP_REST_Request $request The request.
  * @return WP_REST_Response
  */
-function inspry_toolkit_settings_rest_read() {
+function inspry_toolkit_settings_rest_read( $request ) {
 	$schema   = inspry_toolkit_settings_schema();
 	$state    = inspry_toolkit_settings_rest_state();
 	$writable = array();
@@ -244,6 +253,16 @@ function inspry_toolkit_settings_rest_read() {
 		}
 	}
 
+	$effective = array(
+		'user_notifications_email' => inspry_toolkit_settings_rest_effective_user_notifications_email(),
+		// What staging detection decided (state, reason, host), so the fleet can be audited remotely.
+		'staging'                  => function_exists( 'inspry_toolkit_staging_detect' ) ? inspry_toolkit_staging_detect() : null,
+	);
+
+	if ( 'ai_readiness' === $request->get_param( 'include' ) ) {
+		$effective['ai_readiness'] = inspry_toolkit_ai_preview( $state['settings'] );
+	}
+
 	$response = rest_ensure_response(
 		array(
 			'version'       => INSPRY_TOOLKIT_CURRENT_VERSION,
@@ -252,9 +271,7 @@ function inspry_toolkit_settings_rest_read() {
 			'invalid'       => $state['invalid'],
 			'rest_writable' => $writable,
 			'admin_email'   => (string) get_option( 'admin_email' ),
-			'effective'     => array(
-				'user_notifications_email' => inspry_toolkit_settings_rest_effective_user_notifications_email(),
-			),
+			'effective'     => $effective,
 		)
 	);
 
@@ -379,6 +396,12 @@ function inspry_toolkit_settings_rest_write( $request ) {
 		$errors['inspry_toolkit_change_user_notifications_email_sender'] = 'a valid email address is required while "Change admin email address shared in user emails" is on';
 	}
 
+	if ( isset( $canonical['inspry_toolkit_ai_readiness_identity'] ) || isset( $canonical['inspry_toolkit_ai_readiness_business_name'] ) ) {
+		if ( '1' === $merged['inspry_toolkit_ai_readiness_identity'] && '' === $merged['inspry_toolkit_ai_readiness_business_name'] ) {
+			$errors['inspry_toolkit_ai_readiness_business_name'] = 'a business name is required while the business basics are on';
+		}
+	}
+
 	if ( $errors ) {
 		return new WP_Error(
 			'agency_toolkit_invalid_settings',
@@ -403,15 +426,21 @@ function inspry_toolkit_settings_rest_write( $request ) {
 	}
 
 	if ( $request->get_param( 'dry_run' ) ) {
-		return inspry_toolkit_settings_rest_no_cache(
-			rest_ensure_response(
-				array(
-					'dry_run' => true,
-					'changed' => $changed,
-					'etag'    => $state['etag'],
-				)
-			)
+		$preview = array(
+			'dry_run' => true,
+			'changed' => $changed,
+			'etag'    => $state['etag'],
 		);
+
+		// What the public site would say after this write, for the person who has to approve it.
+		foreach ( array_keys( $canonical ) as $name ) {
+			if ( 0 === strpos( $name, 'inspry_toolkit_ai_readiness' ) ) {
+				$preview['effective'] = array( 'ai_readiness' => inspry_toolkit_ai_preview( $merged ) );
+				break;
+			}
+		}
+
+		return inspry_toolkit_settings_rest_no_cache( rest_ensure_response( $preview ) );
 	}
 
 	$previous = array();
@@ -478,6 +507,13 @@ function inspry_toolkit_settings_rest_write( $request ) {
 			)
 		);
 	}
+
+	/**
+	 * Fires after the REST route has changed settings and read them back.
+	 *
+	 * @param array[] $changed Entries of array( 'option', 'old', 'new' ).
+	 */
+	do_action( 'inspry_toolkit_settings_rest_changed', $changed );
 
 	$after = inspry_toolkit_settings_rest_state();
 

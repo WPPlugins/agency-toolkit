@@ -28,7 +28,8 @@ function inspry_toolkit_process_settings_export() {
 	$export_data = array();
 
 	foreach ( $schema as $name => $spec ) {
-		if ( null !== $spec['parent'] ) {
+		// A site-specific feature (what one site publishes about itself) stays behind, with its sub-settings.
+		if ( null !== $spec['parent'] || $spec['site_specific'] ) {
 			continue;
 		}
 

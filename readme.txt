@@ -4,7 +4,7 @@ Tags: maintenance, security, admin, notifications, xml-rpc
 Tested up to: 7.2
 Requires at least: 5.7
 Requires PHP: 7.2
-Stable tag: 1.0.44
+Stable tag: 1.0.46
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,7 +23,8 @@ Each setting can be enabled or disabled as needed to keep things light and custo
 * Enable the WordPress debugger 
 * Enable a custom agency footer with a name, URL and email in the WordPress Dashboard 
 * Enable a custom agency logo on the WordPress login screen 
-* Show Environment Indicator in Admin Bar 
+* Staging protection: a notice on staging copies and temporary addresses, never on the live site 
+* AI readiness: tell AI search tools they may use the site (a line in robots.txt), publish /llms.txt, and publish the business name and logo as structured data 
 
 **Security Settings:**
 
@@ -78,6 +79,21 @@ Enjoy!
 3. Customize to your needs in your WordPress Dashboard's left sidebar under 'Inspry Toolkit'.
 
 == Changelog ==
+= 1.0.46 =
+* New: AI readiness, off by default. Adds a Content-Signal line to the robots.txt WordPress builds, saying search engines and AI answer tools may use the site. It says nothing about AI training. Nothing is added when the site has its own robots.txt file, when another plugin already publishes such a line, when the file keeps an AI answer tool off the site, on staging copies, or when the site is hidden from search engines.
+* New: AI readiness can also publish /llms.txt, a short guide to the site for AI assistants: the main menu's pages (the top-level pages when the menu names none), the latest posts and the product categories. Pages kept out of search results in Yoast SEO or Rank Math, password protected pages and account pages are left out. With a membership, course or wholesale plugin, or another SEO plugin, only the home page is listed.
+* New: AI readiness can also publish the business name and logo as structured data on the home page, unless Yoast SEO or Rank Math already does so or another SEO plugin is active.
+* New: The settings REST route can change the AI readiness settings, and a dry run returns what the site would publish. The settings page shows who last changed them that way.
+* Change: These settings describe one site, so they are left out of settings exports and imports.
+* New: A site health REST route for the agency's monitoring, for administrators only. It reports when WP-Cron last ran and whether outgoing email is failing, as counts and times only. To know when cron last ran, the plugin adds one hourly scheduled task that only records when it ran. To know whether email fails, it reads FluentSMTP's email log when FluentSMTP is active (FluentSMTP logs failed emails even with logging off), and otherwise counts sent and failed emails itself.
+= 1.0.45 =
+* New: Staging protection, on by default. On a staging copy, or a site still on its host's temporary address, every page shows a small notice at the bottom for every visitor ("Staging site. This is not the live website."), with a close button that hides it for the rest of the visit. The admin bar gets a coloured STAGING or TEMPORARY label, the browser tab title starts with [STAGING] or [TEMPORARY], and the login screen and wp-admin show a notice. On the live site nothing changes.
+* New: On staging copies, wp-admin warns when a payment gateway (Stripe, Braintree, PayPal Payments, Authorize.net) is in live mode, when WooCommerce Subscriptions is not in staging mode, and when Jetpack is connected.
+* New: Staging is detected from WordPress's environment type (set automatically by Pressable, Kinsta, Pantheon, WordPress.com and LocalWP), from known staging addresses (BigScoots, Rocket.net, Kinsta, Pantheon, SiteGround, and staging., prelaunch., dev. and qa. subdomains), and from two new settings: "Live site domain", which is never treated as staging, and "Addresses marked as staging", for hosts such as WP Engine that do not mark their staging sites. Host temporary addresses (WP Engine, Servebolt, Cloudways, Rocket.net, Pressable and others) are shown as "not the live website" rather than staging, because new live sites use them before launch. The decision uses the address the site is configured with, so a database copied to the live site is never treated as staging.
+* New: WP-CLI command wp inspry-toolkit env with status, mark-staging, unmark-staging and set-live-domain.
+* Change: Staging protection replaces the environment indicator. A development host name entered there is carried over to "Addresses marked as staging" only when it is itself a staging or temporary address (wildcard entries are not carried over), so a site that had entered its own live domain is not marked as staging. The environment indicator's settings are then removed, so going back to 1.0.44 leaves the environment indicator off.
+* New: The settings REST route's response now includes what staging detection decided for the site, under effective.staging.
+* Change: While Staging protection is on, the payment test-mode check no longer emails on staging copies or temporary addresses, where test mode is expected.
 = 1.0.44 =
 * Change: The plugin is now named Inspry Toolkit, after the agency that builds it and runs it on the websites it manages. It has a new logo and the settings page uses Inspry's colors. It was previously named Agency Toolkit.
 * Change: Your settings are not affected. Every setting and its stored value, the settings page address, the REST routes and the plugin's WordPress.org address stay the same. There is nothing to do after updating.

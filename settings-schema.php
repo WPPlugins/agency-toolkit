@@ -16,8 +16,8 @@
  * options.php.
  *
  * Internal state the plugin keeps for itself (users_summary_default_applied,
- * last_seen_since, prev_payment_gateways, the payment-check memos) is not a
- * setting and is deliberately absent.
+ * last_seen_since, prev_payment_gateways, the payment-check memos,
+ * ai_last_rest_change) is not a setting and is deliberately absent.
  *
  * @package Agency_Toolkit
  */
@@ -31,7 +31,7 @@ defined( 'ABSPATH' ) || exit;
  * Built on first use from the option arrays options.php defines, so it must not be
  * called before options.php has loaded. The result is cached for the request.
  *
- * - type:          toggle | text | html | url | number | email | email_list |
+ * - type:          toggle | text | line | html | url | number | email | email_list |
  *                  user_list | plugin_list | key_list
  * - parent:        the toggle this sub-setting belongs to (full option name), or null
  * - tab:           general | security | performance | email_notifications
@@ -89,9 +89,12 @@ function inspry_toolkit_settings_schema() {
 		'backend_footer_agency_url'                   => array( 'url', 'backend_footer' ),
 		'backend_footer_agency_email'                 => array( 'email', 'backend_footer' ),
 		'backend_logo_image'                          => array( 'url', 'backend_logo' ),
-		'development_environment_user_list'           => array( 'user_list', 'manage_environment_indicator' ),
-		'development_environment_host_name'           => array( 'text', 'manage_environment_indicator' ),
-		'manage_development_environment_banner_color' => array( 'key_list', 'manage_environment_indicator' ),
+		'staging_protection_live_domain'              => array( 'text', 'staging_protection' ),
+		'staging_protection_marked_hosts'             => array( 'text', 'staging_protection' ),
+		'ai_readiness_llms_txt'                       => array( 'toggle', 'ai_readiness' ),
+		'ai_readiness_summary'                        => array( 'line', 'ai_readiness' ),
+		'ai_readiness_identity'                       => array( 'toggle', 'ai_readiness' ),
+		'ai_readiness_business_name'                  => array( 'line', 'ai_readiness' ),
 
 		// Security tab.
 		'disable_installs_and_updates_list'           => array( 'user_list', 'disable_installs_and_updates' ),
@@ -131,18 +134,47 @@ function inspry_toolkit_settings_schema() {
 	// One client's inbox must never travel to another site in a settings file (see tools.php).
 	$built['inspry_toolkit_comment_notification_recipients_list']['site_specific'] = true;
 
+	// A site's own addresses must never travel to another site either: an imported
+	// "marked as staging" address or live domain would misclassify the importing site.
+	$built['inspry_toolkit_staging_protection_live_domain']['site_specific']  = true;
+	$built['inspry_toolkit_staging_protection_marked_hosts']['site_specific'] = true;
+
+	// What one site says publicly about itself, its on/off switch included: a settings
+	// file used as a template must not start publishing on the next site.
+	$ai_readiness = array(
+		'ai_readiness',
+		'ai_readiness_llms_txt',
+		'ai_readiness_summary',
+		'ai_readiness_identity',
+		'ai_readiness_business_name',
+	);
+
+	foreach ( $ai_readiness as $name ) {
+		if ( isset( $built[ 'inspry_toolkit_' . $name ] ) ) {
+			$built[ 'inspry_toolkit_' . $name ]['site_specific'] = true;
+		}
+	}
+
 	/*
-	 * What the REST route may change. Deliberately small: these three have no side
-	 * effect beyond the email text they alter, and none can lock an administrator
-	 * out, take the site offline, disable updates, write to .htaccess, or stop a
-	 * user's own emails (disable_auto_update_emails replaces
+	 * What the REST route may change. Deliberately small: none of these can lock an
+	 * administrator out, take the site offline, disable updates, write to .htaccess,
+	 * or stop a user's own emails (disable_auto_update_emails replaces
 	 * wp_new_user_notification, so it is NOT here). Widening this list is a reviewed
 	 * change to this one place.
+	 *
+	 * The first three only alter email text. The AI readiness settings decide what the
+	 * public site says: two lines in robots.txt, /llms.txt, and the business's name and
+	 * logo on the front page. The two "line" settings are free text. An administrator
+	 * can already publish all of that from wp-admin; who last did it through this route
+	 * is recorded and shown on the settings page.
 	 */
-	$writable = array(
-		'change_user_notifications_email',
-		'change_user_notifications_email_sender',
-		'disable_admin_email_verification',
+	$writable = array_merge(
+		array(
+			'change_user_notifications_email',
+			'change_user_notifications_email_sender',
+			'disable_admin_email_verification',
+		),
+		$ai_readiness
 	);
 
 	foreach ( $writable as $name ) {
@@ -166,6 +198,7 @@ function inspry_toolkit_settings_sanitizer( $type ) {
 	$map = array(
 		'toggle'      => 'inspry_toolkit_sanitize_toggle',
 		'text'        => 'inspry_toolkit_sanitize_text',
+		'line'        => 'inspry_toolkit_sanitize_line',
 		'html'        => 'inspry_toolkit_sanitize_html',
 		'url'         => 'inspry_toolkit_sanitize_url',
 		'number'      => 'inspry_toolkit_sanitize_number',
@@ -283,7 +316,9 @@ function inspry_toolkit_settings_shape_error( $type, $raw, $parent_on ) {
  * Check a value sent to the REST route and return its canonical form.
  *
  * Stricter than the save path: nothing is coerced. A toggle must be a boolean,
- * 1/0, or '1'/'0'/''; an email must be empty or valid.
+ * 1/0, or '1'/'0'/''; an email must be empty or valid; a line must already be what
+ * the settings form would store, so nothing is published in words the caller did
+ * not send.
  *
  * @param string $type  Schema type.
  * @param mixed  $value Submitted value.
@@ -319,6 +354,22 @@ function inspry_toolkit_settings_validate_rest( $type, $value ) {
 			}
 
 			return array( 'error' => 'not a valid email address', 'value' => null );
+
+		case 'line':
+			if ( null === $value ) {
+				$value = '';
+			}
+			if ( ! is_string( $value ) ) {
+				return array( 'error' => 'must be a string', 'value' => null );
+			}
+
+			$value = trim( $value );
+
+			if ( inspry_toolkit_sanitize_line( $value ) === $value ) {
+				return array( 'error' => null, 'value' => $value );
+			}
+
+			return array( 'error' => 'must be one line of plain text (no HTML and no codes such as %20), at most 200 characters', 'value' => null );
 
 		default:
 			return array( 'error' => 'this setting cannot be changed through the REST route', 'value' => null );

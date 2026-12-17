@@ -207,10 +207,14 @@ $toolkit_options = array(
 
     ),
     array(
-        'name' => 'manage_environment_indicator',
-        'description' => 'Show Environment Indicator in Admin Bar',
-        'details' => 'Activates the environment indicator in the logged-in admin bar to clearly show if this is a staging or production website.'
-
+        'name' => 'staging_protection',
+        'description' => 'Staging protection',
+        'details' => 'On staging copies and on sites still on their host\'s temporary address, shows a small notice at the bottom of every page for every visitor, a label in the admin bar, [STAGING] in the browser tab title and a note on the login screen. On staging copies it also warns about live payment keys, WooCommerce Subscriptions outside staging mode and a connected Jetpack, and silences the payment test-mode email. Does nothing on the live site. Detection uses WordPress\'s environment type, known staging addresses of each host, and the two settings below. Replaces the environment indicator. On by default.'
+    ),
+    array(
+        'name' => 'ai_readiness',
+        'description' => 'AI readiness',
+        'details' => 'Tells search engines and AI answer tools ( such as ChatGPT search, Perplexity and Claude ) that they may use this site, with a line in the robots.txt WordPress builds.  Optionally publishes /llms.txt, a short guide to the site for AI assistants, and the business name and logo as structured data on the home page.  Uses only what the site already makes public, adds nothing on staging copies or sites hidden from search engines, and never changes what another plugin publishes.'
     ),
  );
 
@@ -304,7 +308,7 @@ function inspry_toolkit_sanitize_plugin_list( $value ) {
 }
 
 /**
- * A list of option keys from a select (the environment banner colour names).
+ * A list of option keys from a select. No setting uses this type since 1.0.45.
  *
  * @param mixed $value Submitted value.
  * @return string[]|string Keys, or '' when none.
@@ -331,6 +335,17 @@ function inspry_toolkit_sanitize_key_list( $value ) {
  */
 function inspry_toolkit_sanitize_text( $value ) {
 	return is_scalar( $value ) ? sanitize_text_field( (string) $value ) : '';
+}
+
+/**
+ * A single line of plain text that the public site shows, at most 200 characters.
+ *
+ * @param mixed $value Submitted value.
+ * @return string
+ */
+function inspry_toolkit_sanitize_line( $value ) {
+	// Trimmed again after the cut, so that cleaning a cleaned value changes nothing.
+	return trim( mb_substr( inspry_toolkit_sanitize_text( $value ), 0, 200, 'UTF-8' ) );
 }
 
 /**

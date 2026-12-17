@@ -3,7 +3,7 @@
 Plugin Name: Inspry Toolkit
 Plugin URI: https://wordpress.org/plugins/agency-toolkit/
 Description: Security hardening, admin clean-up, notifications and maintenance settings for WordPress sites, built and used by Inspry.
-Version: 1.0.44
+Version: 1.0.46
 Requires at least: 5.7
 Requires PHP: 7.2
 Author: Inspry
@@ -30,6 +30,7 @@ register_deactivation_hook( __FILE__, 'inspry_toolkit_deactivation' );
 function inspry_toolkit_deactivation() {
 	wp_clear_scheduled_hook( 'cron_called' );
 	wp_clear_scheduled_hook( 'check_gateway_test_mode_event' );
+	wp_clear_scheduled_hook( 'inspry_toolkit_cron_heartbeat' );
 	inspry_toolkit_htaccess_remove_rules();
 }
 
@@ -83,6 +84,18 @@ require plugin_dir_path( __FILE__ ) . 'tools.php';
 // The settings REST route; always loaded (the loop below includes only enabled features)
 require plugin_dir_path( __FILE__ ) . 'functions/settings-rest.php';
 
+// Staging detection; always loaded so every feature and the WP-CLI command get the same answer
+require plugin_dir_path( __FILE__ ) . 'functions/staging-detection.php';
+require plugin_dir_path( __FILE__ ) . 'functions/staging-cli.php';
+
+// What AI readiness would publish; always loaded for the REST route's preview. It registers
+// nothing on the front end: the hooks that publish are in ai-readiness.php, loaded below when on
+require plugin_dir_path( __FILE__ ) . 'functions/ai-readiness-core.php';
+
+// When WP-Cron last ran and whether outgoing email fails; always loaded, because the
+// mail counters must see every request that sends email, not only REST calls
+require plugin_dir_path( __FILE__ ) . 'functions/site-health.php';
+
 $plugin_data    = get_file_data( __FILE__, array( 'Version' => 'Version' ), false );
 $plugin_version = $plugin_data['Version'];
 define( 'INSPRY_TOOLKIT_CURRENT_VERSION', $plugin_version );
@@ -128,6 +141,71 @@ function inspry_toolkit_apply_users_summary_default() {
 // Before the loop below, so the summary loads on this same request.
 inspry_toolkit_apply_users_summary_default();
 
+/**
+ * Turn staging protection on by default, once, and carry over the old
+ * environment indicator's host name.
+ *
+ * Same pattern as the users summary above: the first load of 1.0.45 (or a new
+ * install) switches it on and records that it did; from then on the checkbox is
+ * the only authority. An explicit 0 stored before updating keeps it off.
+ *
+ * The old "Development Host Name" is carried over into "Addresses marked as
+ * staging" only when that address itself looks like a staging or temporary
+ * address. A site that typed its own live domain there (seen in the fleet) would
+ * otherwise mark its live site as staging. The old settings are then deleted.
+ *
+ * @return void
+ */
+function inspry_toolkit_apply_staging_protection_default() {
+	if ( function_exists( 'wp_installing' ) && wp_installing() ) {
+		return;
+	}
+
+	if ( get_option( 'inspry_toolkit_staging_protection_default_applied' ) ) {
+		return;
+	}
+
+	$current  = get_option( 'inspry_toolkit_staging_protection' );
+	$declined = ( 0 === $current || '0' === $current );
+
+	if ( ! $declined && 1 != $current ) { // phpcs:ignore Universal.Operators.StrictComparisons.LooseNotEqual -- stored as "1" or 1.
+		update_option( 'inspry_toolkit_staging_protection', 1 );
+	}
+
+	$old_value = (string) get_option( 'inspry_toolkit_development_environment_host_name', '' );
+	// The old field accepted wildcards (*.example.com); those cannot become an exact address.
+	$old_host  = false === strpos( $old_value, '*' ) ? inspry_toolkit_staging_normalize_host( $old_value ) : '';
+
+	if ( '' !== $old_host ) {
+		$looks = inspry_toolkit_staging_classify(
+			$old_host,
+			'production',
+			array(),
+			array(),
+			inspry_toolkit_staging_host_patterns(),
+			inspry_toolkit_temporary_host_patterns()
+		);
+
+		if ( 'production' !== $looks['state'] ) {
+			$marked = inspry_toolkit_staging_host_list( get_option( 'inspry_toolkit_staging_protection_marked_hosts', '' ) );
+			if ( ! in_array( $old_host, $marked, true ) ) {
+				$marked[] = $old_host;
+				update_option( 'inspry_toolkit_staging_protection_marked_hosts', implode( ', ', $marked ) );
+			}
+		}
+	}
+
+	update_option( 'inspry_toolkit_staging_protection_default_applied', 1 );
+
+	// The environment indicator's settings are no longer used by anything.
+	delete_option( 'inspry_toolkit_manage_environment_indicator' );
+	delete_option( 'inspry_toolkit_development_environment_host_name' );
+	delete_option( 'inspry_toolkit_development_environment_user_list' );
+	delete_option( 'inspry_toolkit_manage_development_environment_banner_color' );
+}
+
+inspry_toolkit_apply_staging_protection_default();
+
 $toolkit_all_options = array_merge(
 	$toolkit_options,
 	$toolkit_security_options,
@@ -154,67 +232,6 @@ foreach ( $toolkit_all_options as $option ) {
 			}
 
 			include $option_file;
-		}
-
-		// Set Default Host In Manage Environment Indicator
-		if ( $option['name'] == 'manage_environment_indicator' ) {
-
-			$dei_host_name = get_option( 'inspry_toolkit_development_environment_host_name' );
-
-
-			if ( $dei_host_name ) {
-
-				$default_host = $dei_host_name;
-
-			}
-
-			// DISPLAY ENVIRONMENT ON ADMIN BAR ITEMS
-			add_action( 'admin_bar_menu', 'inspry_toolkit_display_production_environment_on_admin_bar', 9999 );
-
-			if ( ! function_exists( 'inspry_toolkit_display_production_environment_on_admin_bar' ) ) {
-
-				function inspry_toolkit_display_production_environment_on_admin_bar( WP_Admin_Bar $admin_bar ) {
-					$agency_toolkit_access = get_option( 'inspry_toolkit_development_environment_user_list' );
-
-					if ( ! current_user_can( 'manage_options' ) ) {
-						return;
-					}
-
-					if ( in_array( get_current_user_id(), $agency_toolkit_access ) ) {
-
-						$admin_bar->add_menu(
-							array(
-								'id'     => 'production-environment-indicator',
-								'parent' => null,
-								'group'  => null,
-								'title'  => 'Production', // you can use img tag with image link. it will show the image icon Instead of the title.
-								'href'   => admin_url(
-									'admin.php?page=inspry-agency-toolkit'
-								),
-								'meta'   => array(
-									'title' => __( 'Production', 'agency-toolkit' ), // This title will show on hover
-								),
-							)
-						);
-					}
-				}
-			}
-
-			// Environment Indicator CSS ( Backend/Frontend )
-			add_action( 'admin_head', 'inspry_toolkit_environment_indicator_custom_css' );
-			add_action( 'wp_head', 'inspry_toolkit_environment_indicator_custom_css' );
-			if ( ! function_exists( 'inspry_toolkit_environment_indicator_custom_css' ) ) {
-
-				function inspry_toolkit_environment_indicator_custom_css() {
-					?>
-					<style>
-						#wp-admin-bar-production-environment-indicator {
-							background-color: #008000 !important;
-						}
-					</style>
-					<?php
-				}
-			}
 		}
 	} else {
 		// Check for hard-coded options that we need to disable.

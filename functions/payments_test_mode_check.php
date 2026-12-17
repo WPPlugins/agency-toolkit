@@ -23,6 +23,12 @@ function inspry_toolkit_schedule_gateway_test_mode_check() {
 // Cron event callback to check test mode settings and email admin
 add_action( 'check_gateway_test_mode_event', 'inspry_toolkit_check_gateways_and_email_admins' );
 function inspry_toolkit_check_gateways_and_email_admins() {
+    // Test mode is expected on staging copies and sites not yet live, so while Staging
+    // protection is on, only the live site is checked. With it off, every site is checked.
+    if ( function_exists( 'inspry_toolkit_is_not_live' ) && inspry_toolkit_settings_is_on( get_option( 'inspry_toolkit_staging_protection' ) ) && inspry_toolkit_is_not_live() ) {
+        return;
+    }
+
     $gateways_in_test = [];
 
     // Stripe
