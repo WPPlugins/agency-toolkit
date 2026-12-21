@@ -1,8 +1,6 @@
 <?php
 // Standard WP check if direct
-if ( ! function_exists( 'add_action' ) ) {
-    exit();
-}
+defined( 'ABSPATH' ) || exit;
 
 // Disable Override Admin notices individually and set to hide all the notices
 function inspry_toolkit_disable_override_disable_admin_notice() {

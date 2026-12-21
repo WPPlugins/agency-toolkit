@@ -1,8 +1,6 @@
 <?php
 // Standard WP check if direct
-if (!function_exists('add_action')) {
-    exit();
-}
+defined( 'ABSPATH' ) || exit;
 
 function inspry_toolkit_performance_options_html(){
 
@@ -41,7 +39,7 @@ function inspry_toolkit_performance_options_html(){
                     <input type="checkbox" id="<?php echo esc_attr( 'inspry_toolkit_' . $option["name"] ); ?>" name="<?php echo esc_attr( 'inspry_toolkit_' . $option["name"] ); ?>" value="1" <?php checked( 1, get_option( 'inspry_toolkit_' . $option["name"] ), false ); ?> <?php echo esc_html( $checked ); ?> />
                     <label for="<?php echo esc_attr( 'inspry_toolkit_' . $option["name"] ); ?>"> Enabled </label>
                 </div>
-                <?php 
+                <?php
                     switch ( $option['name'] ){
 
                         case 'limit_post_revisions':?>

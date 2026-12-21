@@ -1,16 +1,14 @@
 <?php
 
 // Standard WP check if direct
-if ( ! function_exists( 'add_action' ) ) {
-	exit;
-}
+defined( 'ABSPATH' ) || exit;
 
 add_action( 'cron_called', 'inspry_toolkit_verify_files' );
 
 add_filter( 'cron_schedules', function ( $schedules ) {
 	$schedules['three_minute'] = [
 		'interval' => 180,
-		'display'  => __( 'three Minute', 'inspry-toolkit' ),
+		'display'  => __( 'three Minute', 'agency-toolkit' ),
 	];
 	return $schedules;
 } );
@@ -112,6 +110,7 @@ function inspry_toolkit_match_checksums( $checksums ) {
 
 	// Ignore files filter.
 	$ignore_files = (array) apply_filters(
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- public filter name since 1.0; renaming it would break sites hooked to it.
 		'checksum_verifier_ignore_files',
 		[
 			'wp-config-sample.php',
@@ -174,7 +173,7 @@ function inspry_toolkit_notify_admin( $matches )
 
             get_bloginfo("name"),
 
-            esc_html__( "Checksum Verifier Alert" )
+            esc_html__( "Checksum Verifier Alert", 'agency-toolkit' )
         ),
         ENT_QUOTES
     );
@@ -185,7 +184,8 @@ function inspry_toolkit_notify_admin( $matches )
             "%s:\r\n\r\n- %s",
 
             esc_html__(
-                "Official checksums do not match for the following files"
+                "Official checksums do not match for the following files",
+                'agency-toolkit'
             ),
 
             implode("\r\n- ", $matches)
@@ -203,7 +203,7 @@ function inspry_toolkit_notify_admin( $matches )
             sprintf(
                 "%s: %s",
 
-                esc_html__("Checksums do not match for the following files"),
+                esc_html__("Checksums do not match for the following files", 'agency-toolkit'),
 
                 implode(", ", $matches)
             )

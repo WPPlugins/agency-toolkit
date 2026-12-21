@@ -1,15 +1,13 @@
 <?php
 
 // Standard WP check if direct
-if ( !function_exists( "add_action" ) ) {
-    exit(  );
-}
+defined( 'ABSPATH' ) || exit;
 
 // Send users email notification on plugin updates
 function inspry_toolkit_send_admin_notification( $plugins_list_arr, $users_ids )
 {
     if ( !empty( $plugins_list_arr ) && !empty( $users_ids ) ) {
-       
+
         $all_admins = get_users( [
             "role" => "administrator",
             "order" => "ASC",
@@ -18,7 +16,7 @@ function inspry_toolkit_send_admin_notification( $plugins_list_arr, $users_ids )
 
         //Loop through all admins
         foreach ( $all_admins as $admin_user ) {
-            
+
             //Keep those are selected from sending the notification
             if ( in_array( $admin_user->ID, $users_ids ) ) {
                 $to = $admin_user->user_email;
@@ -74,7 +72,7 @@ function inspry_toolkit_plugin_update_admin_notification( $upgrader_object, $opt
                     //Loop through all the updated plugins
                     foreach ( $get_plugin_lists as $each_plugin ) {
                         //Check for plugin details
-                        $plugin_data = get_plugin_data( 
+                        $plugin_data = get_plugin_data(
                             WP_PLUGIN_DIR . "/" . $each_plugin
                          );
 
@@ -88,7 +86,7 @@ function inspry_toolkit_plugin_update_admin_notification( $upgrader_object, $opt
                     }
 
                     //Send notifcation email though the function
-                    inspry_toolkit_send_admin_notification( 
+                    inspry_toolkit_send_admin_notification(
                         $plugins_list_arr,
                         $users_ids
                      );
