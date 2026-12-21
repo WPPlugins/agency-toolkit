@@ -324,8 +324,7 @@ function inspry_toolkit_staging_live_payment_gateways() {
 		$live[] = 'Braintree';
 	}
 
-	$paypal = get_option( 'woocommerce-ppcp-data-common' );
-	if ( is_array( $paypal ) && array_key_exists( 'use_sandbox', $paypal ) && ! $paypal['use_sandbox'] && ( ! empty( $paypal['merchant_id'] ) || ! empty( $paypal['client_id'] ) ) ) {
+	if ( inspry_toolkit_staging_paypal_is_live( get_option( 'woocommerce-ppcp-data-common' ) ) ) {
 		$live[] = 'PayPal';
 	}
 
@@ -335,4 +334,27 @@ function inspry_toolkit_staging_live_payment_gateways() {
 	}
 
 	return $live;
+}
+
+/**
+ * Whether PayPal Payments (4.x) is connected to a live PayPal account.
+ *
+ * The plugin builds its environment from sandbox_merchant, set when an account is
+ * connected. use_sandbox is only the setup screen's switch and can stay off after a
+ * sandbox account is connected. Connected means all four details are saved, as in
+ * the plugin's GeneralSettings::is_merchant_connected().
+ *
+ * @param mixed $settings The woocommerce-ppcp-data-common option.
+ * @return bool
+ */
+function inspry_toolkit_staging_paypal_is_live( $settings ) {
+	if ( ! is_array( $settings ) ) {
+		return false;
+	}
+	foreach ( array( 'merchant_email', 'merchant_id', 'client_id', 'client_secret' ) as $key ) {
+		if ( empty( $settings[ $key ] ) ) {
+			return false;
+		}
+	}
+	return empty( $settings['sandbox_merchant'] );
 }

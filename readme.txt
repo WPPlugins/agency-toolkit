@@ -4,7 +4,7 @@ Tags: maintenance, security, admin, notifications, xml-rpc
 Tested up to: 7.2
 Requires at least: 5.7
 Requires PHP: 7.2
-Stable tag: 1.0.46
+Stable tag: 1.0.47
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -79,6 +79,8 @@ Enjoy!
 3. Customize to your needs in your WordPress Dashboard's left sidebar under 'Inspry Toolkit'.
 
 == Changelog ==
+= 1.0.47 =
+* Fix: The staging warning for PayPal Payments 4.x now reads which PayPal environment the plugin actually uses. It had read the sandbox switch on PayPal's setup screen, which can stay off after a sandbox account is connected, so a staging copy correctly on the sandbox was reported as live, and one connected to a live account with that switch on was not reported. Sites on PayPal Payments 3.x are still not checked.
 = 1.0.46 =
 * New: AI readiness, off by default. Adds a Content-Signal line to the robots.txt WordPress builds, saying search engines and AI answer tools may use the site. It says nothing about AI training. Nothing is added when the site has its own robots.txt file, when another plugin already publishes such a line, when the file keeps an AI answer tool off the site, on staging copies, or when the site is hidden from search engines.
 * New: AI readiness can also publish /llms.txt, a short guide to the site for AI assistants: the main menu's pages (the top-level pages when the menu names none), the latest posts and the product categories. Pages kept out of search results in Yoast SEO or Rank Math, password protected pages and account pages are left out. With a membership, course or wholesale plugin, or another SEO plugin, only the home page is listed.

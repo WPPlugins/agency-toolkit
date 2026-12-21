@@ -3,7 +3,7 @@
 Plugin Name: Inspry Toolkit
 Plugin URI: https://wordpress.org/plugins/agency-toolkit/
 Description: Security hardening, admin clean-up, notifications and maintenance settings for WordPress sites, built and used by Inspry.
-Version: 1.0.46
+Version: 1.0.47
 Requires at least: 5.7
 Requires PHP: 7.2
 Author: Inspry
