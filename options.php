@@ -167,7 +167,7 @@ $toolkit_email_notification_options = array(
     array(
         'name' => 'payments_test_mode_check',
         'description' => 'Check WooCommerce payment gateways for test mode',
-        'details' => 'Checks WooCommerce payment gateways for test mode and sends an email notification to the admin if any are found. Currently only compatible with Stripe, Authorize.Net, and PayPal Payments. Runs every 5 minutes.'
+        'details' => 'Checks WooCommerce payment gateways for test mode and sends an email notification to the admin if any are found. Covers Stripe, PayPal Payments, Authorize.Net, Braintree (Payment Plugins), Payment Plugins for PayPal, Affirm, Katapult, Afterpay, Sezzle, PayTrace, Square and Payment Gateway of Stripe for WooCommerce. Runs every 5 minutes.'
     ),
     array(
         'name' => 'payments_disable_check',
@@ -209,7 +209,7 @@ $toolkit_options = array(
     array(
         'name' => 'staging_protection',
         'description' => 'Staging protection',
-        'details' => 'On staging copies and on sites still on their host\'s temporary address, shows a small notice at the bottom of every page for every visitor, a label in the admin bar, [STAGING] in the browser tab title and a note on the login screen. On staging copies it also warns about live payment keys, WooCommerce Subscriptions outside staging mode and a connected Jetpack, and silences the payment test-mode email. Does nothing on the live site. Detection uses WordPress\'s environment type, known staging addresses of each host, and the two settings below. Replaces the environment indicator. On by default.'
+        'details' => 'On staging copies and on sites still on their host\'s temporary address, shows a small notice at the bottom of every page for every visitor, a label in the admin bar, [STAGING] in the browser tab title and a note on the login screen. On staging copies it also warns about live payment keys, WooCommerce Subscriptions outside staging mode and a connected Jetpack, and silences the payment test-mode and disabled-gateway emails. Does nothing on the live site. Detection uses WordPress\'s environment type, known staging addresses of each host, and the two settings below. Replaces the environment indicator. On by default.'
     ),
     array(
         'name' => 'ai_readiness',

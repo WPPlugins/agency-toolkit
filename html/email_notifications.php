@@ -81,7 +81,7 @@ function inspry_toolkit_email_notification_options_html(){
                                     foreach ( $admins as $admin ) {
                                     ?>
                                         <option value="<?php echo esc_attr( $admin->ID ); ?>" <?php if ( !empty( get_option( 'inspry_toolkit_enable_plugin_update_admin_notifications_list' ) ) ) {
-                                                if ( in_array( $admin->ID, get_option( 'inspry_toolkit_enable_plugin_update_admin_notifications_list' ) ) ) {
+                                                if ( in_array( $admin->ID, (array) get_option( 'inspry_toolkit_enable_plugin_update_admin_notifications_list' ) ) ) {
                                                     echo esc_attr( 'selected="selected"' );
                                                 }
                                             } ?>><?php echo esc_html( $admin->user_login ); ?></option>
@@ -126,7 +126,7 @@ function inspry_toolkit_email_notification_options_html(){
                                     foreach ( $admins as $admin ) {
                                     ?>
                                         <option value="<?php echo esc_attr( $admin->ID ); ?>" <?php if ( !empty( get_option( 'inspry_toolkit_enable_plugin_activations_admin_notifications_list' ) ) ) {
-                                                if ( in_array( $admin->ID, get_option( 'inspry_toolkit_enable_plugin_activations_admin_notifications_list' ) ) ) {
+                                                if ( in_array( $admin->ID, (array) get_option( 'inspry_toolkit_enable_plugin_activations_admin_notifications_list' ) ) ) {
                                                     echo esc_attr( 'selected="selected"' );
                                                 }
                                             } ?>><?php echo esc_html( $admin->user_login ); ?></option>
@@ -171,7 +171,7 @@ function inspry_toolkit_email_notification_options_html(){
                                     foreach ( $admins as $admin ) {
                                     ?>
                                         <option value="<?php echo esc_attr( $admin->ID ); ?>" <?php if ( !empty( get_option( 'inspry_toolkit_payments_test_mode_check_admin_notifications_list' ) ) ) {
-                                                if ( in_array( $admin->ID, get_option( 'inspry_toolkit_payments_test_mode_check_admin_notifications_list' ) ) ) {
+                                                if ( in_array( $admin->ID, (array) get_option( 'inspry_toolkit_payments_test_mode_check_admin_notifications_list' ) ) ) {
                                                     echo esc_attr( 'selected="selected"' );
                                                 }
                                             } ?>><?php echo esc_html( $admin->user_login ); ?></option>
@@ -193,7 +193,7 @@ function inspry_toolkit_email_notification_options_html(){
                                     foreach ( $admins as $admin ) {
                                     ?>
                                         <option value="<?php echo esc_attr( $admin->ID ); ?>" <?php if ( !empty( get_option( 'inspry_toolkit_payments_disable_check_admin_notifications_list' ) ) ) {
-                                                if ( in_array( $admin->ID, get_option( 'inspry_toolkit_payments_disable_check_admin_notifications_list' ) ) ) {
+                                                if ( in_array( $admin->ID, (array) get_option( 'inspry_toolkit_payments_disable_check_admin_notifications_list' ) ) ) {
                                                     echo esc_attr( 'selected="selected"' );
                                                 }
                                             } ?>><?php echo esc_html( $admin->user_login ); ?></option>

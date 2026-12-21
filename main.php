@@ -3,7 +3,7 @@
 Plugin Name: Inspry Toolkit
 Plugin URI: https://wordpress.org/plugins/agency-toolkit/
 Description: Security hardening, admin clean-up, notifications and maintenance settings for WordPress sites, built and used by Inspry.
-Version: 1.0.47
+Version: 1.0.48
 Requires at least: 5.7
 Requires PHP: 7.2
 Author: Inspry
@@ -255,6 +255,10 @@ foreach ( $toolkit_all_options as $option ) {
 			// Include the disable function file
 			include plugin_dir_path( __FILE__ ) .
 				'functions/disable_override_admin_notices.php';
+		}
+		// The test mode check schedules a 5-minute event; drop it once the check is off.
+		if ( $option['name'] == 'payments_test_mode_check' && wp_next_scheduled( 'check_gateway_test_mode_event' ) ) {
+			wp_clear_scheduled_hook( 'check_gateway_test_mode_event' );
 		}
 	}
 }

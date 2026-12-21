@@ -306,55 +306,13 @@ function inspry_toolkit_staging_warnings() {
 }
 
 /**
- * Payment gateways whose saved settings are in live mode.
- *
- * Reads saved settings only, so it never calls a payment provider.
+ * Payment gateways whose saved settings are in live mode, from
+ * inspry_toolkit_payment_gateway_modes(): only active, switched-on gateways count.
  *
  * @return string[] Gateway names.
  */
 function inspry_toolkit_staging_live_payment_gateways() {
-	$live = array();
-
-	$stripe = get_option( 'woocommerce_stripe_settings' );
-	if ( is_array( $stripe ) && isset( $stripe['enabled'] ) && 'yes' === $stripe['enabled'] && ( ! isset( $stripe['testmode'] ) || 'yes' !== $stripe['testmode'] ) ) {
-		$live[] = 'Stripe';
-	}
-
-	if ( function_exists( 'wc_braintree_environment' ) && 'production' === wc_braintree_environment() ) {
-		$live[] = 'Braintree';
-	}
-
-	if ( inspry_toolkit_staging_paypal_is_live( get_option( 'woocommerce-ppcp-data-common' ) ) ) {
-		$live[] = 'PayPal';
-	}
-
-	$authnet = get_option( 'woocommerce_authorize_net_cim_credit_card_settings' );
-	if ( is_array( $authnet ) && isset( $authnet['enabled'] ) && 'yes' === $authnet['enabled'] && isset( $authnet['environment'] ) && 'test' !== $authnet['environment'] ) {
-		$live[] = 'Authorize.net';
-	}
-
-	return $live;
-}
-
-/**
- * Whether PayPal Payments (4.x) is connected to a live PayPal account.
- *
- * The plugin builds its environment from sandbox_merchant, set when an account is
- * connected. use_sandbox is only the setup screen's switch and can stay off after a
- * sandbox account is connected. Connected means all four details are saved, as in
- * the plugin's GeneralSettings::is_merchant_connected().
- *
- * @param mixed $settings The woocommerce-ppcp-data-common option.
- * @return bool
- */
-function inspry_toolkit_staging_paypal_is_live( $settings ) {
-	if ( ! is_array( $settings ) ) {
-		return false;
-	}
-	foreach ( array( 'merchant_email', 'merchant_id', 'client_id', 'client_secret' ) as $key ) {
-		if ( empty( $settings[ $key ] ) ) {
-			return false;
-		}
-	}
-	return empty( $settings['sandbox_merchant'] );
+	return array_keys( array_filter( inspry_toolkit_payment_gateway_modes(), function ( $mode ) {
+		return 'live' === $mode;
+	} ) );
 }

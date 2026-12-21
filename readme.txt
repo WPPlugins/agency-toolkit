@@ -4,7 +4,7 @@ Tags: maintenance, security, admin, notifications, xml-rpc
 Tested up to: 7.2
 Requires at least: 5.7
 Requires PHP: 7.2
-Stable tag: 1.0.47
+Stable tag: 1.0.48
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -58,7 +58,7 @@ Each setting can be enabled or disabled as needed to keep things light and custo
 * Change admin email address shared in user emails 
 * Receive email notifications when specific plugins are updated
 * Receive email notifications when specific plugins are activated and deactivated
-* Receive email notifications for WooCommerce payment gateways set in test mode (only works with Stripe, Authorize.Net, and PayPal Payments)
+* Receive email notifications for WooCommerce payment gateways set in test mode (Stripe, PayPal Payments, Authorize.Net, Braintree, Payment Plugins for PayPal, Affirm, Katapult, Afterpay, Sezzle, PayTrace, Square and Payment Gateway of Stripe for WooCommerce)
 * Receive email notifications if WooCommerce payment gateways have been disabled
 * Send comment notification emails (including WooCommerce product reviews) to specified addresses instead of the post author and admin email; editorial notes, pingbacks, trackbacks and other comment types are not redirected
 
@@ -79,6 +79,17 @@ Enjoy!
 3. Customize to your needs in your WordPress Dashboard's left sidebar under 'Inspry Toolkit'.
 
 == Changelog ==
+= 1.0.48 =
+* New: The test mode email and the staging live-payment warning now cover Braintree (Payment Plugins), Payment Plugins for PayPal, Affirm, Katapult, Afterpay, Sezzle, PayTrace, Square and Payment Gateway of Stripe for WooCommerce, besides Stripe, PayPal Payments and Authorize.net. Both now read one shared list, so they always agree. A gateway counts only when its plugin is active and at least one of its payment methods is switched on. NMI keeps test mode in the merchant's NMI account, so it cannot be checked.
+* Fix: The test mode email now reads which PayPal environment PayPal Payments 4.x actually uses, as the staging warning does since 1.0.47. A live site connected to a PayPal sandbox account is now reported. A site on a live PayPal account is no longer reported because the sandbox switch on PayPal's setup screen is on.
+* Fix: The test mode email no longer reports Stripe or Authorize.net when that gateway is switched off.
+* Fix: The alert for a disabled payment gateway now goes to the users chosen for it. It had used the test mode email's list, which is now its fallback.
+* Fix: The test mode, disabled gateway and plugin activation emails skip users who no longer exist. When none are left they go to the next list, then the site's admin email. A list of only deleted users had sent the email to nobody.
+* Fix: The alert for a disabled payment gateway now also covers gateways turned off through the REST API or WP-CLI, and says who, if anyone, was logged in when it happened.
+* Change: Like the test mode email, the disabled gateway alert is not sent from staging copies while Staging protection is on.
+* Fix: On staging copies, the live-payment warning skips a gateway whose plugin is inactive. Its settings stay behind after deactivation and were reported as live.
+* Fix: Turning the test mode check off now removes its 5-minute scheduled task.
+* Fix: The payment checks no longer depend on WordPress 6.7 loading is_plugin_active() outside wp-admin.
 = 1.0.47 =
 * Fix: The staging warning for PayPal Payments 4.x now reads which PayPal environment the plugin actually uses. It had read the sandbox switch on PayPal's setup screen, which can stay off after a sandbox account is connected, so a staging copy correctly on the sandbox was reported as live, and one connected to a live account with that switch on was not reported. Sites on PayPal Payments 3.x are still not checked.
 = 1.0.46 =

@@ -19,22 +19,7 @@ function inspry_toolkit_plugin_activations_admin_notifications( $plugin, $status
         $user_email   = $current_user->user_email;
         $user_name    = $current_user->display_name;
 
-        // Get the admins that were set to receive notifications
-        $users_ids = get_option( 'inspry_toolkit_enable_plugin_activations_admin_notifications_list' );
-
-        // Loop through users to get emails
-        $to = [];
-        if ( ! empty( $users_ids ) ) {
-            foreach ( $users_ids as $user_id ) {
-                $user_info = get_userdata( $user_id );
-                if ( $user_info && ! empty( $user_info->user_email ) ) {
-                    $to[] = $user_info->user_email;
-                }
-            }
-        } else {
-            // Fallback to admin email if no users are selected
-            $to[] = get_option( 'admin_email' );
-        }
+        $to = inspry_toolkit_alert_recipients( array( 'inspry_toolkit_enable_plugin_activations_admin_notifications_list' ) );
 
         // Set up and send the email
         $subject = '⚠️ Plugin ' . ucfirst( $status );

@@ -29,31 +29,9 @@ function inspry_toolkit_check_gateways_and_email_admins() {
         return;
     }
 
-    $gateways_in_test = [];
-
-    // Stripe
-    if ( is_plugin_active( 'woocommerce-gateway-stripe/woocommerce-gateway-stripe.php' ) ) {
-        $stripe_settings = get_option( 'woocommerce_stripe_settings' );
-        if ( isset( $stripe_settings['testmode'] ) && $stripe_settings['testmode'] === 'yes' ) {
-            $gateways_in_test[] = 'Stripe';
-        }
-    }
-
-    // PayPal Standard
-    if ( is_plugin_active( 'woocommerce-paypal-payments/woocommerce-paypal-payments.php' ) ) {
-        $paypal_settings = get_option( 'woocommerce-ppcp-data-common' );
-        if ( isset( $paypal_settings['use_sandbox'] ) && $paypal_settings['use_sandbox'] === true ) {
-            $gateways_in_test[] = 'PayPal';
-        }
-    }
-
-    // Authorize.Net AIM
-    if ( is_plugin_active( 'woocommerce-gateway-authorize-net-cim/woocommerce-gateway-authorize-net-cim.php' ) ) {
-        $auth_settings = get_option( 'woocommerce_authorize_net_cim_credit_card_settings' );
-        if ( isset( $auth_settings['environment'] ) && $auth_settings['environment'] === 'test' ) {
-            $gateways_in_test[] = 'Authorize.net';
-        }
-    }
+    $gateways_in_test = array_keys( array_filter( inspry_toolkit_payment_gateway_modes(), function ( $mode ) {
+        return 'test' === $mode;
+    } ) );
 
     $last_alert = get_option( 'last_test_mode_gateways', [] );
     $last_email_sent = get_option( 'last_test_mode_email_sent', 0 );
@@ -61,22 +39,7 @@ function inspry_toolkit_check_gateways_and_email_admins() {
 
     if ( $gateways_in_test !== $last_alert || ( ! empty( $gateways_in_test ) && ( $now - $last_email_sent ) > HOUR_IN_SECONDS ) ) {
         if ( ! empty( $gateways_in_test ) ) {
-            // Get the list of selected users
-            $users_ids = get_option( 'inspry_toolkit_payments_test_mode_check_admin_notifications_list' );
-
-            // Loop through users to get emails
-            $to = [];
-            if ( ! empty( $users_ids ) ) {
-                foreach ( $users_ids as $user_id ) {
-                    $user_info = get_userdata( $user_id );
-                    if ( $user_info && ! empty( $user_info->user_email ) ) {
-                        $to[] = $user_info->user_email;
-                    }
-                }
-            } else {
-                // Fallback to admin email if no users are selected
-                $to[] = get_option( 'admin_email' );
-            }
+            $to = inspry_toolkit_alert_recipients( array( 'inspry_toolkit_payments_test_mode_check_admin_notifications_list' ) );
 
             // Set up and send the email
             $subject = '⚠️ WooCommerce Gateway(s) in Test Mode';

@@ -16,7 +16,8 @@
  * options.php.
  *
  * Internal state the plugin keeps for itself (users_summary_default_applied,
- * last_seen_since, prev_payment_gateways, the payment-check memos,
+ * last_seen_since, the payment-check memos (last_test_mode_gateways,
+ * last_test_mode_email_sent),
  * ai_last_rest_change) is not a setting and is deliberately absent.
  *
  * @package Agency_Toolkit
